@@ -1,0 +1,1367 @@
+{
+  "seo": {
+    "title": {
+      "es": "Felipe Marti | Automatización con n8n, Google Sheets y APIs",
+      "en": "Felipe Marti | Automation with n8n, Google Sheets and APIs"
+    },
+    "description": {
+      "es": "Especialista freelance en automatización empresarial: flujos con n8n, Google Sheets, webhooks y APIs REST para pedidos, inventario, notificaciones y dashboards.",
+      "en": "Freelance business automation specialist: n8n, Google Sheets, webhook and REST API workflows for orders, inventory, notifications and dashboards."
+    }
+  },
+  "hero": {
+    "title": {
+      "es": "Del caos a un sistema que trabaja solo.",
+      "en": "From chaos to a system that runs itself."
+    },
+    "lead": {
+      "es": "Automatizo pedidos, stock, avisos y reportes con n8n y Google Sheets, para que tu negocio deje de depender de copiar y pegar.",
+      "en": "I automate orders, stock, alerts and reports with n8n and Google Sheets, so your business stops depending on copy and paste."
+    },
+    "primaryCta": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    },
+    "secondaryCta": {
+      "es": "Ver cómo funciona",
+      "en": "See how it works"
+    },
+    "desk": {
+      "columns": [
+        {
+          "id": "in",
+          "label": {
+            "es": "Llega",
+            "en": "Arrives"
+          }
+        },
+        {
+          "id": "check",
+          "label": {
+            "es": "Se valida",
+            "en": "Checked"
+          },
+          "badge": {
+            "es": "Validado",
+            "en": "Checked"
+          }
+        },
+        {
+          "id": "save",
+          "label": {
+            "es": "Se registra",
+            "en": "Recorded"
+          },
+          "badge": {
+            "es": "Registrado",
+            "en": "Recorded"
+          }
+        },
+        {
+          "id": "notify",
+          "label": {
+            "es": "Se avisa",
+            "en": "Notified"
+          },
+          "badge": {
+            "es": "Avisado",
+            "en": "Notified"
+          }
+        }
+      ],
+      "cards": [
+        {
+          "kind": "order",
+          "icon": "inbox",
+          "label": {
+            "es": "Pedido",
+            "en": "Order"
+          },
+          "title": {
+            "es": "Pedido 1042",
+            "en": "Order 1042"
+          },
+          "meta": {
+            "es": "2 unidades de SKU-204",
+            "en": "2 units of SKU-204"
+          }
+        },
+        {
+          "kind": "chat",
+          "icon": "chat",
+          "label": {
+            "es": "Mensaje",
+            "en": "Message"
+          },
+          "title": {
+            "es": "¿Tienen el modelo azul?",
+            "en": "Is the blue model in stock?"
+          },
+          "meta": {
+            "es": "Hace 2 minutos",
+            "en": "2 minutes ago"
+          }
+        },
+        {
+          "kind": "mail",
+          "icon": "mail",
+          "label": {
+            "es": "Email",
+            "en": "Email"
+          },
+          "title": {
+            "es": "Consulta por un depto",
+            "en": "Apartment inquiry"
+          },
+          "meta": {
+            "es": "2 ambientes, zona norte",
+            "en": "Two rooms, north side"
+          }
+        },
+        {
+          "kind": "lead",
+          "icon": "user",
+          "label": {
+            "es": "Lead",
+            "en": "Lead"
+          },
+          "title": {
+            "es": "Martín R.",
+            "en": "Martin R."
+          },
+          "meta": {
+            "es": "Presupuesto: USD 120.000",
+            "en": "Budget: USD 120,000"
+          }
+        },
+        {
+          "kind": "sheet",
+          "icon": "table",
+          "label": {
+            "es": "Planilla",
+            "en": "Sheet"
+          },
+          "title": {
+            "es": "Stock del día",
+            "en": "Today’s stock"
+          },
+          "meta": {
+            "es": "SKU-118: quedan 3",
+            "en": "SKU-118: 3 left"
+          }
+        },
+        {
+          "kind": "form",
+          "icon": "file",
+          "label": {
+            "es": "Formulario web",
+            "en": "Web form"
+          },
+          "title": {
+            "es": "Pedido de visita",
+            "en": "Viewing request"
+          },
+          "meta": {
+            "es": "Desde la web",
+            "en": "From the website"
+          }
+        },
+        {
+          "kind": "note",
+          "icon": "note",
+          "label": {
+            "es": "Nota",
+            "en": "Note"
+          },
+          "title": {
+            "es": "Llamar a Ana el lunes",
+            "en": "Call Ana on Monday"
+          },
+          "meta": {
+            "es": "Que no se olvide",
+            "en": "Do not forget"
+          }
+        },
+        {
+          "kind": "calendar",
+          "icon": "calendar",
+          "label": {
+            "es": "Agenda",
+            "en": "Calendar"
+          },
+          "title": {
+            "es": "Visita agendada",
+            "en": "Viewing booked"
+          },
+          "meta": {
+            "es": "Jueves 10:00",
+            "en": "Thursday 10:00"
+          }
+        },
+        {
+          "kind": "report",
+          "icon": "chart",
+          "label": {
+            "es": "Reporte",
+            "en": "Report"
+          },
+          "title": {
+            "es": "Ventas de la semana",
+            "en": "Sales this week"
+          },
+          "meta": {
+            "es": "Por canal",
+            "en": "By channel"
+          }
+        },
+        {
+          "kind": "alert",
+          "icon": "bell",
+          "label": {
+            "es": "Alerta",
+            "en": "Alert"
+          },
+          "title": {
+            "es": "Stock bajo",
+            "en": "Low stock"
+          },
+          "meta": {
+            "es": "Reponer SKU-118",
+            "en": "Restock SKU-118"
+          }
+        },
+        {
+          "kind": "json",
+          "icon": "code",
+          "label": {
+            "es": "Webhook",
+            "en": "Webhook"
+          },
+          "title": {
+            "es": "{\"estado\": \"nuevo\"}",
+            "en": "{\"status\": \"new\"}"
+          },
+          "meta": {
+            "es": "POST /pedidos",
+            "en": "POST /orders"
+          }
+        },
+        {
+          "kind": "invoice",
+          "icon": "file",
+          "label": {
+            "es": "Factura",
+            "en": "Invoice"
+          },
+          "title": {
+            "es": "Factura B-0031",
+            "en": "Invoice B-0031"
+          },
+          "meta": {
+            "es": "Pendiente de envío",
+            "en": "Not sent yet"
+          }
+        },
+        {
+          "kind": "lead",
+          "icon": "users",
+          "label": {
+            "es": "Lead",
+            "en": "Lead"
+          },
+          "title": {
+            "es": "Lucía P.",
+            "en": "Lucia P."
+          },
+          "meta": {
+            "es": "Quiere visitar esta semana",
+            "en": "Wants a viewing this week"
+          }
+        },
+        {
+          "kind": "order",
+          "icon": "inbox",
+          "label": {
+            "es": "Pedido",
+            "en": "Order"
+          },
+          "title": {
+            "es": "Pedido 1043",
+            "en": "Order 1043"
+          },
+          "meta": {
+            "es": "1 unidad de SKU-090",
+            "en": "1 unit of SKU-090"
+          }
+        }
+      ]
+    },
+    "pause": {
+      "es": "Pausar la animación de la portada",
+      "en": "Pause the hero animation"
+    },
+    "play": {
+      "es": "Reanudar la animación de la portada",
+      "en": "Play the hero animation"
+    },
+    "toolsLabel": {
+      "es": "Trabajo con",
+      "en": "I work with"
+    },
+    "tools": {
+      "es": [
+        "n8n",
+        "Google Sheets",
+        "Webhooks",
+        "APIs REST",
+        "JSON",
+        "JavaScript"
+      ],
+      "en": [
+        "n8n",
+        "Google Sheets",
+        "Webhooks",
+        "REST APIs",
+        "JSON",
+        "JavaScript"
+      ]
+    }
+  },
+  "story": {
+    "title": {
+      "es": "Así funciona un pedido",
+      "en": "How an order flows"
+    },
+    "lead": {
+      "es": "Del formulario al reporte, sin que nadie toque una planilla. Baja para recorrer cada parte del sistema.",
+      "en": "From the form to the report, without anyone touching a spreadsheet. Scroll to walk through each part of the system."
+    },
+    "chapters": [
+      {
+        "number": 24,
+        "from": 0,
+        "suffix": "/7",
+        "title": {
+          "es": "Recibe pedidos a cualquier hora.",
+          "en": "Takes orders at any hour."
+        },
+        "text": {
+          "es": "Un webhook de n8n escucha tu formulario o tu tienda online. Cada pedido entra con sus datos en JSON, también a las tres de la mañana.",
+          "en": "An n8n webhook listens to your form or online store. Every order comes in with its data in JSON, even at three in the morning."
+        },
+        "focus": [
+          "webhook"
+        ],
+        "light": [
+          "webhook"
+        ],
+        "card": "order"
+      },
+      {
+        "number": 4,
+        "from": 0,
+        "unit": {
+          "es": "controles",
+          "en": "checks"
+        },
+        "title": {
+          "es": "Nada se guarda sin revisar.",
+          "en": "Nothing is saved unchecked."
+        },
+        "text": {
+          "es": "Datos completos, cantidad válida, producto existente y stock suficiente. Si algo falla, el pedido se frena y la respuesta explica el motivo.",
+          "en": "Complete data, a valid quantity, an existing product and enough stock. If something fails, the order stops and the reply explains why."
+        },
+        "focus": [
+          "validar",
+          "stock",
+          "rechazo"
+        ],
+        "light": [
+          "webhook",
+          "validar",
+          "rechazo",
+          "stock"
+        ],
+        "card": "checks"
+      },
+      {
+        "number": 0,
+        "from": 10,
+        "unit": {
+          "es": "copias a mano",
+          "en": "manual copies"
+        },
+        "title": {
+          "es": "Cada pedido se registra solo.",
+          "en": "Every order records itself."
+        },
+        "text": {
+          "es": "El pedido válido se guarda en Google Sheets con número, producto, cantidad y estado. Nadie tiene que pasarlo de un lado a otro.",
+          "en": "A valid order is saved in Google Sheets with its number, product, quantity and status. Nobody has to move it by hand."
+        },
+        "focus": [
+          "registrar"
+        ],
+        "light": [
+          "webhook",
+          "validar",
+          "stock",
+          "registrar"
+        ],
+        "card": "sheet"
+      },
+      {
+        "number": 2,
+        "from": 0,
+        "unit": {
+          "es": "avisos automáticos",
+          "en": "automatic notifications"
+        },
+        "title": {
+          "es": "El cliente y tu equipo, al tanto.",
+          "en": "Customer and team, in the loop."
+        },
+        "text": {
+          "es": "El cliente recibe la confirmación por email y, si el stock no alcanza, el equipo recibe una alerta para reponer a tiempo.",
+          "en": "The customer gets an email confirmation and, if stock runs short, the team gets an alert to restock in time."
+        },
+        "focus": [
+          "notificar",
+          "alerta"
+        ],
+        "light": [
+          "webhook",
+          "validar",
+          "stock",
+          "alerta",
+          "registrar",
+          "notificar"
+        ],
+        "card": "mail"
+      },
+      {
+        "text_value": {
+          "es": "En vivo",
+          "en": "Live"
+        },
+        "title": {
+          "es": "Reportes siempre al día.",
+          "en": "Reports, always up to date."
+        },
+        "text": {
+          "es": "Cada pedido actualiza el dashboard de ventas y stock. Cuando quieras ver cómo va el negocio, ya está armado.",
+          "en": "Every order updates the sales and stock dashboard. Whenever you want to see how the business is doing, it is already there."
+        },
+        "focus": [
+          "dashboard"
+        ],
+        "light": [
+          "webhook",
+          "validar",
+          "stock",
+          "registrar",
+          "notificar",
+          "dashboard"
+        ],
+        "card": "chart"
+      }
+    ],
+    "cards": {
+      "order": {
+        "label": {
+          "es": "Pedido entrante",
+          "en": "Incoming order"
+        },
+        "code": {
+          "es": "{\n  \"pedido\": 1042,\n  \"producto\": \"SKU-204\",\n  \"cantidad\": 2,\n  \"cliente\": \"ana@ejemplo.com\"\n}",
+          "en": "{\n  \"order\": 1042,\n  \"product\": \"SKU-204\",\n  \"quantity\": 2,\n  \"customer\": \"ana@example.com\"\n}"
+        }
+      },
+      "checks": {
+        "label": {
+          "es": "Controles",
+          "en": "Checks"
+        },
+        "items": {
+          "es": [
+            "Datos completos",
+            "Cantidad válida",
+            "Producto existente",
+            "Stock suficiente"
+          ],
+          "en": [
+            "Complete data",
+            "Valid quantity",
+            "Product exists",
+            "Enough stock"
+          ]
+        }
+      },
+      "sheet": {
+        "label": {
+          "es": "Hoja de pedidos",
+          "en": "Orders sheet"
+        },
+        "columns": {
+          "es": [
+            "N.º",
+            "Producto",
+            "Cant.",
+            "Estado"
+          ],
+          "en": [
+            "No.",
+            "Product",
+            "Qty",
+            "Status"
+          ]
+        },
+        "rows": {
+          "es": [
+            [
+              "1040",
+              "SKU-118",
+              "1",
+              "Enviado"
+            ],
+            [
+              "1041",
+              "SKU-090",
+              "3",
+              "Preparando"
+            ],
+            [
+              "1042",
+              "SKU-204",
+              "2",
+              "Confirmado"
+            ]
+          ],
+          "en": [
+            [
+              "1040",
+              "SKU-118",
+              "1",
+              "Shipped"
+            ],
+            [
+              "1041",
+              "SKU-090",
+              "3",
+              "Preparing"
+            ],
+            [
+              "1042",
+              "SKU-204",
+              "2",
+              "Confirmed"
+            ]
+          ]
+        }
+      },
+      "mail": {
+        "label": {
+          "es": "Email al cliente",
+          "en": "Customer email"
+        },
+        "subject": {
+          "es": "Pedido 1042 confirmado",
+          "en": "Order 1042 confirmed"
+        },
+        "body": {
+          "es": "Hola, Ana. Recibimos tu pedido de 2 unidades de SKU-204. Te avisamos cuando salga.",
+          "en": "Hi Ana, we got your order for 2 units of SKU-204. We will let you know when it ships."
+        }
+      },
+      "chart": {
+        "label": {
+          "es": "Ventas de la semana",
+          "en": "Sales this week"
+        },
+        "days": {
+          "es": [
+            "L",
+            "M",
+            "M",
+            "J",
+            "V"
+          ],
+          "en": [
+            "M",
+            "T",
+            "W",
+            "T",
+            "F"
+          ]
+        },
+        "values": [
+          6,
+          9,
+          7,
+          11,
+          13
+        ]
+      }
+    },
+    "try": {
+      "title": {
+        "es": "Pruébalo tú.",
+        "en": "Try it yourself."
+      },
+      "text": {
+        "es": "Elige un caso y mira cómo responde el sistema completo: un pedido válido, uno sin stock o uno con datos incompletos.",
+        "en": "Pick a case and watch the whole system respond: a valid order, one without stock or one with missing data."
+      }
+    }
+  },
+  "demo": {
+    "title": {
+      "es": "Simulación del flujo de pedidos",
+      "en": "Order flow simulation"
+    },
+    "intro": {
+      "es": "Basada en mi primer proyecto. Elige un caso para ver cómo responde el sistema.",
+      "en": "Based on my first project. Pick a case to see how the system responds."
+    },
+    "casesLabel": {
+      "es": "Casos de prueba",
+      "en": "Test cases"
+    },
+    "logTitle": {
+      "es": "Registro de ejecución",
+      "en": "Execution log"
+    },
+    "sheet": {
+      "sheetLabel": {
+        "es": "Hoja",
+        "en": "Sheet"
+      },
+      "sheetValue": {
+        "es": "Flujo de pedidos",
+        "en": "Order flow"
+      },
+      "caseLabel": {
+        "es": "Caso",
+        "en": "Case"
+      },
+      "statusLabel": {
+        "es": "Estado",
+        "en": "Status"
+      }
+    },
+    "controls": {
+      "pause": {
+        "es": "Pausar",
+        "en": "Pause"
+      },
+      "play": {
+        "es": "Reproducir",
+        "en": "Play"
+      },
+      "pauseLabel": {
+        "es": "Pausar el ciclo automático de la simulación",
+        "en": "Pause the automatic simulation cycle"
+      },
+      "playLabel": {
+        "es": "Reproducir el ciclo automático de la simulación",
+        "en": "Play the automatic simulation cycle"
+      }
+    },
+    "statuses": {
+      "lamptest": {
+        "es": "Prueba de lámparas",
+        "en": "Lamp test"
+      },
+      "idle": {
+        "es": "En espera",
+        "en": "Waiting"
+      },
+      "running": {
+        "es": "Ejecutando…",
+        "en": "Running…"
+      },
+      "ok": {
+        "es": "Completado",
+        "en": "Completed"
+      },
+      "warn": {
+        "es": "Detenido: sin stock",
+        "en": "Stopped: out of stock"
+      },
+      "fault": {
+        "es": "Rechazado",
+        "en": "Rejected"
+      }
+    },
+    "diagram": {
+      "title": {
+        "es": "Flujo de un pedido",
+        "en": "Order workflow"
+      },
+      "description": {
+        "es": "El pedido entra por un webhook, se validan los datos y el stock; si todo está bien se registra, se confirma al cliente y se actualiza el dashboard. Si los datos fallan se rechaza, y si falta stock se avisa al equipo.",
+        "en": "The order arrives through a webhook, then data and stock are checked; if everything is fine it is recorded, confirmed to the customer and added to the dashboard. Invalid data is rejected, and missing stock triggers a team alert."
+      },
+      "nodes": [
+        {
+          "id": "webhook",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "inbox",
+          "label": {
+            "es": "Pedido recibido",
+            "en": "Order received"
+          }
+        },
+        {
+          "id": "validar",
+          "step": 1,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "shield",
+          "label": {
+            "es": "Validar datos",
+            "en": "Validate data"
+          }
+        },
+        {
+          "id": "rechazo",
+          "step": 1,
+          "lane": 1,
+          "kind": "output",
+          "tone": "fault",
+          "icon": "xcircle",
+          "label": {
+            "es": "Rechazar pedido",
+            "en": "Reject order"
+          }
+        },
+        {
+          "id": "stock",
+          "step": 2,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "box",
+          "label": {
+            "es": "¿Hay stock?",
+            "en": "In stock?"
+          }
+        },
+        {
+          "id": "alerta",
+          "step": 2,
+          "lane": 1,
+          "kind": "output",
+          "tone": "warn",
+          "icon": "alert",
+          "label": {
+            "es": "Avisar falta de stock",
+            "en": "Send stock alert"
+          }
+        },
+        {
+          "id": "registrar",
+          "step": 3,
+          "lane": 0,
+          "kind": "storage",
+          "icon": "table",
+          "label": {
+            "es": "Registrar pedido",
+            "en": "Record order"
+          }
+        },
+        {
+          "id": "notificar",
+          "step": 4,
+          "lane": 0,
+          "kind": "output",
+          "icon": "mail",
+          "label": {
+            "es": "Confirmar al cliente",
+            "en": "Confirm to customer"
+          }
+        },
+        {
+          "id": "dashboard",
+          "step": 5,
+          "lane": 0,
+          "kind": "output",
+          "icon": "chart",
+          "label": {
+            "es": "Actualizar dashboard",
+            "en": "Update dashboard"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "webhook",
+          "to": "validar"
+        },
+        {
+          "from": "validar",
+          "to": "rechazo",
+          "tone": "fault",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "validar",
+          "to": "stock",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "alerta",
+          "tone": "warn",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "registrar",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "registrar",
+          "to": "notificar"
+        },
+        {
+          "from": "notificar",
+          "to": "dashboard"
+        }
+      ]
+    },
+    "cases": [
+      {
+        "id": "ok",
+        "label": {
+          "es": "Pedido válido",
+          "en": "Valid order"
+        },
+        "result": "ok",
+        "steps": [
+          {
+            "node": "webhook",
+            "state": "ok",
+            "tag": "webhook",
+            "log": {
+              "es": "POST /webhook/pedidos {\"producto\":\"SKU-204\",\"cantidad\":2}",
+              "en": "POST /webhook/orders {\"product\":\"SKU-204\",\"quantity\":2}"
+            }
+          },
+          {
+            "node": "validar",
+            "state": "ok",
+            "tag": {
+              "es": "validar",
+              "en": "validate"
+            },
+            "log": {
+              "es": "campos completos, cantidad válida",
+              "en": "all fields present, valid quantity"
+            }
+          },
+          {
+            "node": "stock",
+            "state": "ok",
+            "tag": "stock",
+            "log": {
+              "es": "SKU-204 tiene 12 unidades",
+              "en": "SKU-204 has 12 units"
+            }
+          },
+          {
+            "node": "registrar",
+            "state": "ok",
+            "tag": "sheets",
+            "log": {
+              "es": "pedido PED-1042 registrado, stock 12 -> 10",
+              "en": "order ORD-1042 recorded, stock 12 -> 10"
+            }
+          },
+          {
+            "node": "notificar",
+            "state": "ok",
+            "tag": "email",
+            "log": {
+              "es": "confirmación enviada a ana@ejemplo.com",
+              "en": "confirmation sent to ana@example.com"
+            }
+          },
+          {
+            "node": "dashboard",
+            "state": "ok",
+            "tag": "dashboard",
+            "log": {
+              "es": "ventas del día actualizadas",
+              "en": "today's sales updated"
+            }
+          }
+        ]
+      },
+      {
+        "id": "nostock",
+        "label": {
+          "es": "Sin stock",
+          "en": "Out of stock"
+        },
+        "result": "warn",
+        "steps": [
+          {
+            "node": "webhook",
+            "state": "ok",
+            "tag": "webhook",
+            "log": {
+              "es": "POST /webhook/pedidos {\"producto\":\"SKU-318\",\"cantidad\":5}",
+              "en": "POST /webhook/orders {\"product\":\"SKU-318\",\"quantity\":5}"
+            }
+          },
+          {
+            "node": "validar",
+            "state": "ok",
+            "tag": {
+              "es": "validar",
+              "en": "validate"
+            },
+            "log": {
+              "es": "campos completos, cantidad válida",
+              "en": "all fields present, valid quantity"
+            }
+          },
+          {
+            "node": "stock",
+            "state": "warn",
+            "tag": "stock",
+            "log": {
+              "es": "SKU-318 tiene 2 unidades y se piden 5",
+              "en": "SKU-318 has 2 units, 5 requested"
+            }
+          },
+          {
+            "node": "alerta",
+            "state": "warn",
+            "tag": "email",
+            "log": {
+              "es": "alerta de stock enviada al equipo",
+              "en": "stock alert sent to the team"
+            }
+          }
+        ]
+      },
+      {
+        "id": "invalid",
+        "label": {
+          "es": "Datos incompletos",
+          "en": "Missing data"
+        },
+        "result": "fault",
+        "steps": [
+          {
+            "node": "webhook",
+            "state": "ok",
+            "tag": "webhook",
+            "log": {
+              "es": "POST /webhook/pedidos {\"producto\":\"SKU-204\",\"cantidad\":0}",
+              "en": "POST /webhook/orders {\"product\":\"SKU-204\",\"quantity\":0}"
+            }
+          },
+          {
+            "node": "validar",
+            "state": "fault",
+            "tag": {
+              "es": "validar",
+              "en": "validate"
+            },
+            "log": {
+              "es": "falta el email del cliente, cantidad inválida",
+              "en": "customer email missing, invalid quantity"
+            }
+          },
+          {
+            "node": "rechazo",
+            "state": "fault",
+            "tag": {
+              "es": "respuesta",
+              "en": "response"
+            },
+            "log": {
+              "es": "400: pedido rechazado, error registrado",
+              "en": "400: order rejected, error logged"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ticker": {
+    "label": {
+      "es": "Ejemplos de flujos",
+      "en": "Workflow examples"
+    },
+    "pause": {
+      "es": "Pausar la cinta de ejemplos",
+      "en": "Pause the examples ticker"
+    },
+    "play": {
+      "es": "Reanudar la cinta de ejemplos",
+      "en": "Resume the examples ticker"
+    },
+    "items": [
+      {
+        "es": [
+          "Formulario web",
+          "Google Sheets",
+          "Email al responsable"
+        ],
+        "en": [
+          "Web form",
+          "Google Sheets",
+          "Email to the owner"
+        ]
+      },
+      {
+        "es": [
+          "Pedido nuevo",
+          "Control de stock",
+          "Confirmación al cliente"
+        ],
+        "en": [
+          "New order",
+          "Stock check",
+          "Customer confirmation"
+        ]
+      },
+      {
+        "es": [
+          "Stock bajo",
+          "Alerta al equipo"
+        ],
+        "en": [
+          "Low stock",
+          "Team alert"
+        ]
+      },
+      {
+        "es": [
+          "Webhook",
+          "Validación",
+          "Registro en planilla"
+        ],
+        "en": [
+          "Webhook",
+          "Validation",
+          "Spreadsheet record"
+        ]
+      },
+      {
+        "es": [
+          "Ventas del día",
+          "Dashboard comercial"
+        ],
+        "en": [
+          "Daily sales",
+          "Sales dashboard"
+        ]
+      },
+      {
+        "es": [
+          "Tienda online",
+          "Planilla",
+          "CRM"
+        ],
+        "en": [
+          "Online store",
+          "Spreadsheet",
+          "CRM"
+        ]
+      },
+      {
+        "es": [
+          "Solicitud",
+          "Clasificación",
+          "Responsable"
+        ],
+        "en": [
+          "Request",
+          "Routing",
+          "Right person"
+        ]
+      },
+      {
+        "es": [
+          "Cada lunes",
+          "Resumen semanal por email"
+        ],
+        "en": [
+          "Every Monday",
+          "Weekly email summary"
+        ]
+      }
+    ]
+  },
+  "compare": {
+    "title": {
+      "es": "La diferencia, fila por fila.",
+      "en": "The difference, row by row."
+    },
+    "lead": {
+      "es": "Las mismas tareas de todos los días, sin depender de que alguien se acuerde de hacerlas.",
+      "en": "The same everyday tasks, without depending on someone remembering to do them."
+    },
+    "columns": {
+      "es": [
+        "Tarea",
+        "A mano",
+        "Automatizado"
+      ],
+      "en": [
+        "Task",
+        "By hand",
+        "Automated"
+      ]
+    },
+    "rows": [
+      {
+        "es": [
+          "Cargar un pedido",
+          "Copiarlo del mail o del chat a la planilla",
+          "Entra por webhook y se guarda solo"
+        ],
+        "en": [
+          "Entering an order",
+          "Copying it from email or chat into the sheet",
+          "Arrives by webhook and saves itself"
+        ]
+      },
+      {
+        "es": [
+          "Revisar los datos",
+          "A ojo, cuando hay tiempo",
+          "4 controles antes de guardar"
+        ],
+        "en": [
+          "Checking the data",
+          "By eye, when there is time",
+          "4 checks before saving"
+        ]
+      },
+      {
+        "es": [
+          "Controlar el stock",
+          "Contar o revisar la planilla",
+          "Se descuenta en cada pedido"
+        ],
+        "en": [
+          "Tracking stock",
+          "Counting or scanning the sheet",
+          "Deducted with every order"
+        ]
+      },
+      {
+        "es": [
+          "Confirmar al cliente",
+          "Escribirle uno por uno",
+          "Email de confirmación automático"
+        ],
+        "en": [
+          "Confirming to the customer",
+          "Writing to each one",
+          "Automatic confirmation email"
+        ]
+      },
+      {
+        "es": [
+          "Saber que falta stock",
+          "Cuando ya no queda",
+          "Alerta al equipo a tiempo"
+        ],
+        "en": [
+          "Knowing stock is low",
+          "When it has already run out",
+          "Team alert in time"
+        ]
+      },
+      {
+        "es": [
+          "Armar el reporte",
+          "Cada semana, a mano",
+          "Dashboard siempre al día"
+        ],
+        "en": [
+          "Building the report",
+          "Every week, by hand",
+          "Dashboard always up to date"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "title": {
+      "es": "Servicios",
+      "en": "Services"
+    },
+    "lead": {
+      "es": "Si tu equipo copia datos entre planillas, se entera tarde de que falta stock o arma reportes a mano cada semana, una parte de ese trabajo puede hacerse sola.",
+      "en": "If your team copies data between spreadsheets, finds out too late that stock ran out or builds reports by hand every week, part of that work can run on its own."
+    }
+  },
+  "projects": {
+    "title": {
+      "es": "Proyectos",
+      "en": "Projects"
+    },
+    "lead": {
+      "es": "Cada caso de estudio muestra el diagrama del flujo, las decisiones técnicas y el estado real del proyecto.",
+      "en": "Each case study shows the workflow diagram, the technical decisions and the actual status of the project."
+    }
+  },
+  "process": {
+    "title": {
+      "es": "Cómo trabajo",
+      "en": "How I work"
+    },
+    "lead": {
+      "es": "Un proceso corto y claro, para que sepas qué recibes en cada etapa.",
+      "en": "A short, clear process, so you know what you get at each stage."
+    },
+    "steps": [
+      {
+        "title": {
+          "es": "Diagnóstico",
+          "en": "Discovery"
+        },
+        "text": {
+          "es": "Hablamos sobre cómo funciona hoy tu proceso, qué herramientas usas y dónde se pierde tiempo o aparecen errores.",
+          "en": "We go over how your process works today, which tools you use and where time is lost or errors appear."
+        }
+      },
+      {
+        "title": {
+          "es": "Diseño del flujo",
+          "en": "Workflow design"
+        },
+        "text": {
+          "es": "Te muestro un diagrama con lo que hará la automatización y acordamos el alcance antes de empezar a construir.",
+          "en": "I show you a diagram of what the automation will do, and we agree on the scope before I start building."
+        }
+      },
+      {
+        "title": {
+          "es": "Construcción y pruebas",
+          "en": "Build and test"
+        },
+        "text": {
+          "es": "Desarrollo el flujo y lo pruebo con casos normales y con casos de error: datos incompletos, faltantes de stock, fallas de conexión.",
+          "en": "I build the workflow and test it with normal cases and failure cases: missing data, stock shortages, connection errors."
+        }
+      },
+      {
+        "title": {
+          "es": "Entrega",
+          "en": "Handover"
+        },
+        "text": {
+          "es": "Recibes la automatización funcionando, con documentación y un video que explica cómo usarla.",
+          "en": "You get the automation up and running, with documentation and a video explaining how to use it."
+        }
+      },
+      {
+        "title": {
+          "es": "Ajustes",
+          "en": "Fine-tuning"
+        },
+        "text": {
+          "es": "Revisamos cómo funciona con el uso real y aplico los ajustes que acordamos.",
+          "en": "We review how it performs in real use and I apply the adjustments we agreed on."
+        }
+      }
+    ]
+  },
+  "about": {
+    "title": {
+      "es": "Sobre mí",
+      "en": "About me"
+    },
+    "paragraphs": {
+      "es": [
+        "Soy Felipe Marti, de Hurlingham, Buenos Aires. Me especializo en automatización de procesos con n8n, Google Sheets, webhooks y APIs REST.",
+        "Vengo del mantenimiento técnico de instalaciones, donde el trabajo de todos los días es recorrer sistemas, detectar fallas antes de que se conviertan en problemas y dejar todo funcionando. Aplico esa misma lógica a los procesos de un negocio: entender por dónde circula la información, encontrar dónde se traba y construir flujos que avisen cuando algo no está bien.",
+        "Estoy comenzando mi actividad como freelance, por eso documento cada proyecto en detalle: puedes ver exactamente cómo pienso y cómo construyo antes de trabajar juntos."
+      ],
+      "en": [
+        "I'm Felipe Marti, based in Hurlingham, Buenos Aires, Argentina. I specialize in process automation with n8n, Google Sheets, webhooks and REST APIs.",
+        "My background is in technical facilities maintenance, where the everyday job is inspecting systems, catching faults before they turn into problems and keeping everything running. I bring the same approach to business processes: understand how information moves, find where it gets stuck and build workflows that raise a flag when something is off.",
+        "I'm starting out as a freelancer, so I document every project in detail: you can see exactly how I think and build before we work together."
+      ]
+    },
+    "facts": [
+      {
+        "label": {
+          "es": "Base",
+          "en": "Based in"
+        },
+        "value": {
+          "es": "Hurlingham, Buenos Aires, Argentina (UTC−3)",
+          "en": "Hurlingham, Buenos Aires, Argentina (UTC−3)"
+        }
+      },
+      {
+        "label": {
+          "es": "Modalidad",
+          "en": "Work mode"
+        },
+        "value": {
+          "es": "Remoto, por proyecto",
+          "en": "Remote, project-based"
+        }
+      },
+      {
+        "label": {
+          "es": "Idiomas",
+          "en": "Languages"
+        },
+        "value": {
+          "es": "Español (nativo), inglés (intermedio-avanzado)",
+          "en": "Spanish (native), English (upper-intermediate)"
+        }
+      },
+      {
+        "label": {
+          "es": "Herramientas",
+          "en": "Tools"
+        },
+        "value": {
+          "es": "n8n, Google Sheets, webhooks, APIs REST, JSON, JavaScript",
+          "en": "n8n, Google Sheets, webhooks, REST APIs, JSON, JavaScript"
+        }
+      }
+    ]
+  },
+  "contact": {
+    "title": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "lead": {
+      "es": "Cuéntame qué tarea quieres automatizar. Te respondo por email con preguntas o con una primera propuesta.",
+      "en": "Tell me what you'd like to automate. I'll reply by email with questions or a first proposal."
+    },
+    "channelsTitle": {
+      "es": "Otros canales",
+      "en": "Other channels"
+    }
+  }
+}

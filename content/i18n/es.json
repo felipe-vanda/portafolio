@@ -1,0 +1,151 @@
+{
+  "langName": "Español",
+  "langShort": "ES",
+  "ogLocale": "es_AR",
+  "routes": {
+    "projects": "proyectos"
+  },
+  "sections": {
+    "services": "servicios",
+    "projects": "proyectos",
+    "process": "proceso",
+    "about": "sobre-mi",
+    "contact": "contacto",
+    "howItWorks": "como-funciona"
+  },
+  "nav": {
+    "main": "Navegación principal",
+    "services": "Servicios",
+    "projects": "Proyectos",
+    "process": "Proceso",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Idioma",
+    "skip": "Saltar al contenido",
+    "home": "Inicio"
+  },
+  "common": {
+    "available": "Disponible para nuevos proyectos",
+    "viewCaseStudy": "Ver caso de estudio",
+    "backToProjects": "Volver a proyectos",
+    "tools": "Herramientas",
+    "examples": "Ejemplos",
+    "uses": "Usa",
+    "type": "Tipo",
+    "status": "Estado",
+    "year": "Año",
+    "author": "Autor",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Selecciona el texto para copiarlo",
+    "otherProjects": "Otros proyectos",
+    "example": "Ejemplo",
+    "company": "Empresa",
+    "category": "Categoría",
+    "simulation": "Simulación",
+    "sampleData": "Datos de ejemplo",
+    "soon": "Próximamente",
+    "screenshotSoon": "Captura en preparación",
+    "pauseSim": "Pausar la simulación",
+    "playSim": "Reanudar la simulación",
+    "project": "Proyecto",
+    "expected": "Esperado",
+    "simulationNote": "Simulación con datos de ejemplo",
+    "simulationText": "Ver la simulación como texto"
+  },
+  "status": {
+    "in-progress": "En desarrollo",
+    "completed": "Completado"
+  },
+  "diagram": {
+    "legend": "Referencias",
+    "step": "Paso del flujo",
+    "decision": "Decisión",
+    "flow": "Flujo normal",
+    "warn": "Alerta",
+    "fault": "Error",
+    "asText": "Ver el flujo como texto",
+    "next": "Siguiente",
+    "end": "Fin del flujo.",
+    "scrollHint": "Diagrama del flujo",
+    "run": "Ejecutar flujo",
+    "running": "Ejecutando…",
+    "runAgain": "Ejecutar de nuevo",
+    "hint": "Toca un paso del diagrama para ver qué hace y qué datos pasan por ahí.",
+    "seeDetail": "ver detalle",
+    "dataLabel": "Datos en este paso (ejemplo)",
+    "close": "Cerrar detalle",
+    "kinds": {
+      "trigger": "Disparador",
+      "process": "Paso",
+      "decision": "Decisión",
+      "storage": "Registro de datos",
+      "output": "Salida",
+      "warn": "Alerta",
+      "fault": "Error"
+    }
+  },
+  "video": {
+    "play": "Reproducir: {title}",
+    "soon": "Video en preparación",
+    "loadsFrom": "El video se carga desde {provider} al reproducirlo."
+  },
+  "form": {
+    "name": "Nombre",
+    "email": "Email",
+    "company": "Empresa",
+    "optional": "opcional",
+    "topic": "¿Qué quieres automatizar?",
+    "topicPlaceholder": "Elige una opción",
+    "topicOther": "Otro proceso",
+    "topicUnsure": "Todavía no lo sé",
+    "message": "Mensaje",
+    "messageHint": "Describe el proceso actual: qué herramientas usas, qué tareas se repiten y qué resultado esperas.",
+    "submit": "Enviar mensaje",
+    "submitMailto": "Abrir mi correo para enviar",
+    "sending": "Enviando…",
+    "privacy": "Uso tus datos solo para responder tu consulta.",
+    "successTitle": "Mensaje enviado",
+    "successText": "Gracias. Te respondo por email a la dirección que indicaste.",
+    "mailtoTitle": "Tu aplicación de correo se abrió",
+    "mailtoText": "Revisa el mensaje y envíalo desde ahí. Si no se abrió, escríbeme a {email}.",
+    "errorTitle": "No se pudo enviar el mensaje",
+    "errorText": "Revisa tu conexión e inténtalo de nuevo.",
+    "errorTextEmail": "Revisa tu conexión e inténtalo de nuevo, o escríbeme a {email}.",
+    "notConfigured": "El formulario todavía no está conectado. Mientras tanto, usa los canales de contacto de esta sección.",
+    "errName": "Escribe tu nombre.",
+    "errEmail": "Escribe un email válido, por ejemplo nombre@empresa.com.",
+    "errMessage": "Cuéntame un poco más: al menos 20 caracteres.",
+    "errSummary": "Revisa los campos marcados.",
+    "subject": "Nueva consulta desde el portafolio",
+    "mailSubject": "Consulta por automatización"
+  },
+  "channels": {
+    "email": "Email",
+    "upwork": "Upwork",
+    "workana": "Workana",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "whatsapp": "WhatsApp"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección no existe o cambió de lugar.",
+    "cta": "Ir al inicio"
+  },
+  "root": {
+    "title": "Elige un idioma",
+    "text": "Selecciona el idioma del sitio."
+  },
+  "theme": {
+    "dark": "Modo oscuro"
+  },
+  "roadmap": {
+    "planned": "Planificado",
+    "in-progress": "En desarrollo",
+    "done": "Listo",
+    "summary": "{done} de {total} funciones listas, {progress} en desarrollo."
+  }
+}

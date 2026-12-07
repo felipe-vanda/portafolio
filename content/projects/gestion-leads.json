@@ -1,0 +1,1432 @@
+{
+  "id": "gestion-leads",
+  "order": 2,
+  "slug": {
+    "es": "gestion-automatizada-de-leads",
+    "en": "automated-lead-management"
+  },
+  "status": "in-progress",
+  "year": 2026,
+  "type": {
+    "es": "Proyecto de portafolio",
+    "en": "Portfolio project"
+  },
+  "title": {
+    "es": "Sistema automatizado de gestión de leads",
+    "en": "Automated Lead Management System"
+  },
+  "company": {
+    "name": "NEXORA Real Estate",
+    "note": {
+      "es": "empresa ficticia",
+      "en": "fictional company"
+    }
+  },
+  "category": {
+    "es": "CRM, automatización comercial e inteligencia artificial",
+    "en": "CRM, sales automation and artificial intelligence"
+  },
+  "summary": {
+    "es": "Cinco workflows en n8n para recibir, validar, clasificar y seguir a los prospectos de una inmobiliaria, integrados con HubSpot y con análisis de respuestas por inteligencia artificial.",
+    "en": "Five n8n workflows to receive, validate, score and follow up on a real estate agency’s prospects, integrated with HubSpot and with AI analysis of replies."
+  },
+  "seo": {
+    "title": {
+      "es": "Sistema automatizado de gestión de leads con n8n y HubSpot | Felipe Marti",
+      "en": "Automated lead management system with n8n and HubSpot | Felipe Marti"
+    },
+    "description": {
+      "es": "Caso de estudio en desarrollo: captación, validación, puntaje Hot, Warm y Cold, CRM HubSpot, seguimiento por email y análisis de respuestas con IA, con n8n.",
+      "en": "Case study in progress: capture, validation, Hot, Warm and Cold scoring, HubSpot CRM, email follow-up and AI reply analysis, built with n8n."
+    }
+  },
+  "stack": {
+    "es": [
+      "n8n",
+      "HubSpot CRM",
+      "APIs REST",
+      "Webhooks",
+      "JavaScript",
+      "JSON",
+      "Gmail",
+      "Google Sheets",
+      "IA"
+    ],
+    "en": [
+      "n8n",
+      "HubSpot CRM",
+      "REST APIs",
+      "Webhooks",
+      "JavaScript",
+      "JSON",
+      "Gmail",
+      "Google Sheets",
+      "AI"
+    ]
+  },
+  "cover": "leads",
+  "sections": [
+    {
+      "type": "text",
+      "id": {
+        "es": "contexto",
+        "en": "context"
+      },
+      "title": {
+        "es": "Contexto empresarial",
+        "en": "Business context"
+      },
+      "body": {
+        "es": [
+          "NEXORA Real Estate es una inmobiliaria ficticia que recibe consultas desde varios canales: el formulario de su web, landings de campañas y portales inmobiliarios.",
+          "Hoy cada consulta se carga a mano, no hay un criterio común para saber cuáles son prioritarias y el seguimiento depende de que alguien se acuerde. Así se pierden oportunidades que se enfrían sin respuesta y se van horas en trabajo administrativo que no vende."
+        ],
+        "en": [
+          "NEXORA Real Estate is a fictional agency that receives inquiries from several channels: its website form, campaign landing pages and property portals.",
+          "Today every inquiry is entered by hand, there is no shared way to tell which ones matter most, and follow-up depends on someone remembering. Opportunities go cold without a reply and hours go into admin work that does not sell."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": {
+        "es": "solucion",
+        "en": "solution"
+      },
+      "title": {
+        "es": "Solución propuesta",
+        "en": "Proposed solution"
+      },
+      "body": {
+        "es": [
+          "Un sistema de automatización comercial que recibe cada prospecto, valida y normaliza sus datos, evita duplicados, lo clasifica según presupuesto, urgencia e interés, lo registra en HubSpot y le hace seguimiento con correos programados.",
+          "Cuando el cliente responde, la inteligencia artificial analiza la intención, el seguimiento se detiene solo y el agente recibe un aviso para continuar la conversación. Todo queda medido para los reportes del equipo comercial."
+        ],
+        "en": [
+          "A sales automation system that receives every prospect, validates and normalizes their data, prevents duplicates, scores them by budget, urgency and interest, records them in HubSpot and follows up with scheduled emails.",
+          "When the customer replies, AI reads the intent, the follow-up stops on its own and the agent gets an alert to continue the conversation. Everything is measured for the sales team’s reports."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": {
+        "es": "arquitectura",
+        "en": "architecture"
+      },
+      "title": {
+        "es": "Arquitectura planificada",
+        "en": "Planned architecture"
+      },
+      "diagram": "arquitectura",
+      "caption": {
+        "es": "Cinco workflows independientes. Toca cada uno para ver qué hace y un ejemplo de los datos que maneja.",
+        "en": "Five independent workflows. Tap each one to see what it does and a sample of the data it handles."
+      }
+    },
+    {
+      "type": "leadflow",
+      "id": {
+        "es": "flujo-de-prospectos",
+        "en": "prospect-flow"
+      },
+      "title": {
+        "es": "Flujo de prospectos",
+        "en": "Prospect flow"
+      },
+      "intro": {
+        "es": "Cada consulta pasa por los mismos controles antes de llegar al CRM. Algunas se descartan, otras se unen a un contacto que ya existía y el resto llega clasificado.",
+        "en": "Every inquiry goes through the same checks before it reaches the CRM. Some are dropped, others are merged into an existing contact and the rest arrive already classified."
+      },
+      "stages": [
+        {
+          "id": "capture",
+          "icon": "inbox",
+          "label": {
+            "es": "Captura",
+            "en": "Capture"
+          }
+        },
+        {
+          "id": "normalize",
+          "icon": "sliders",
+          "label": {
+            "es": "Normalización",
+            "en": "Normalization"
+          }
+        },
+        {
+          "id": "validate",
+          "icon": "shield",
+          "label": {
+            "es": "Validación",
+            "en": "Validation"
+          }
+        },
+        {
+          "id": "dedupe",
+          "icon": "merge",
+          "label": {
+            "es": "Duplicados",
+            "en": "Duplicates"
+          }
+        },
+        {
+          "id": "score",
+          "icon": "gauge",
+          "label": {
+            "es": "Puntaje",
+            "en": "Scoring"
+          }
+        },
+        {
+          "id": "crm",
+          "icon": "database",
+          "label": {
+            "es": "CRM",
+            "en": "CRM"
+          }
+        }
+      ],
+      "leads": [
+        {
+          "name": "Martín R.",
+          "channel": {
+            "es": "Formulario web",
+            "en": "Web form"
+          },
+          "icon": "globe",
+          "outcome": "hot"
+        },
+        {
+          "name": "Lucía P.",
+          "channel": {
+            "es": "Landing",
+            "en": "Landing page"
+          },
+          "icon": "file",
+          "outcome": "warm"
+        },
+        {
+          "name": "Diego F.",
+          "channel": {
+            "es": "Portal",
+            "en": "Portal"
+          },
+          "icon": "home",
+          "outcome": "rejected",
+          "reason": {
+            "es": "Email inválido",
+            "en": "Invalid email"
+          }
+        },
+        {
+          "name": "Martín R.",
+          "channel": {
+            "es": "Portal",
+            "en": "Portal"
+          },
+          "icon": "home",
+          "outcome": "merged",
+          "reason": {
+            "es": "Duplicado",
+            "en": "Duplicate"
+          }
+        },
+        {
+          "name": "Sofía G.",
+          "channel": {
+            "es": "Formulario web",
+            "en": "Web form"
+          },
+          "icon": "globe",
+          "outcome": "cold"
+        },
+        {
+          "name": "Andrés M.",
+          "channel": {
+            "es": "Landing",
+            "en": "Landing page"
+          },
+          "icon": "file",
+          "outcome": "hot"
+        }
+      ],
+      "labels": {
+        "rejected": {
+          "es": "Descartado",
+          "en": "Rejected"
+        },
+        "merged": {
+          "es": "Duplicado: se une al registro existente",
+          "en": "Duplicate: merged into the existing record"
+        },
+        "crm": {
+          "es": "Llegaron al CRM",
+          "en": "Reached the CRM"
+        }
+      }
+    },
+    {
+      "type": "scoring",
+      "id": {
+        "es": "clasificacion",
+        "en": "scoring"
+      },
+      "title": {
+        "es": "Clasificación Hot, Warm y Cold",
+        "en": "Hot, Warm and Cold classification"
+      },
+      "intro": {
+        "es": "El puntaje combina presupuesto, urgencia e interés. Mueve los controles para ver cómo cambia la clasificación de un lead.",
+        "en": "The score combines budget, urgency and interest. Move the controls to see how a lead’s class changes."
+      },
+      "criteria": [
+        {
+          "id": "budget",
+          "label": {
+            "es": "Presupuesto",
+            "en": "Budget"
+          },
+          "weight": 40,
+          "default": 3,
+          "levels": {
+            "es": [
+              "Sin dato",
+              "Bajo",
+              "Medio",
+              "Alto"
+            ],
+            "en": [
+              "Unknown",
+              "Low",
+              "Medium",
+              "High"
+            ]
+          }
+        },
+        {
+          "id": "urgency",
+          "label": {
+            "es": "Urgencia",
+            "en": "Urgency"
+          },
+          "weight": 35,
+          "default": 2,
+          "levels": {
+            "es": [
+              "Sin apuro",
+              "En meses",
+              "En semanas",
+              "Inmediata"
+            ],
+            "en": [
+              "No rush",
+              "Within months",
+              "Within weeks",
+              "Right away"
+            ]
+          }
+        },
+        {
+          "id": "interest",
+          "label": {
+            "es": "Interés",
+            "en": "Interest"
+          },
+          "weight": 25,
+          "default": 2,
+          "levels": {
+            "es": [
+              "Consulta general",
+              "Zona definida",
+              "Propiedad concreta",
+              "Pidió visita"
+            ],
+            "en": [
+              "General question",
+              "Area chosen",
+              "Specific property",
+              "Asked for a viewing"
+            ]
+          }
+        }
+      ],
+      "thresholds": {
+        "hot": 70,
+        "warm": 40
+      },
+      "classes": {
+        "hot": {
+          "label": "Hot",
+          "text": {
+            "es": "Aviso inmediato al agente y seguimiento intensivo.",
+            "en": "Immediate alert to the agent and close follow-up."
+          }
+        },
+        "warm": {
+          "label": "Warm",
+          "text": {
+            "es": "Secuencia de emails y recordatorios cada pocos días.",
+            "en": "Email sequence with reminders every few days."
+          }
+        },
+        "cold": {
+          "label": "Cold",
+          "text": {
+            "es": "Contacto mensual con novedades, sin presionar.",
+            "en": "Monthly updates, no pressure."
+          }
+        }
+      },
+      "scoreLabel": {
+        "es": "Puntaje",
+        "en": "Score"
+      },
+      "note": {
+        "es": "Reglas de ejemplo: los pesos y los umbrales finales se definen con el equipo comercial.",
+        "en": "Sample rules: the final weights and thresholds are set with the sales team."
+      }
+    },
+    {
+      "type": "pipeline",
+      "id": {
+        "es": "crm",
+        "en": "crm"
+      },
+      "title": {
+        "es": "El CRM, en movimiento",
+        "en": "The CRM in motion"
+      },
+      "intro": {
+        "es": "Así se vería el pipeline de NEXORA con el sistema funcionando: los negocios avanzan solos cuando hay respuesta y cada acción automática queda registrada.",
+        "en": "This is how NEXORA’s pipeline would look with the system running: deals move on their own when there is a reply, and every automated action is logged."
+      },
+      "stages": [
+        {
+          "id": "new",
+          "label": {
+            "es": "Nuevo",
+            "en": "New"
+          }
+        },
+        {
+          "id": "contacted",
+          "label": {
+            "es": "Contactado",
+            "en": "Contacted"
+          }
+        },
+        {
+          "id": "qualified",
+          "label": {
+            "es": "Calificado",
+            "en": "Qualified"
+          }
+        },
+        {
+          "id": "visit",
+          "label": {
+            "es": "Visita agendada",
+            "en": "Viewing booked"
+          }
+        },
+        {
+          "id": "negotiation",
+          "label": {
+            "es": "Negociación",
+            "en": "Negotiation"
+          }
+        }
+      ],
+      "deals": [
+        {
+          "id": "d1",
+          "name": "Martín R.",
+          "property": {
+            "es": "Depto 2 amb., Palermo",
+            "en": "2-room apt, Palermo"
+          },
+          "budget": "USD 180.000",
+          "temp": "hot",
+          "stage": 0
+        },
+        {
+          "id": "d2",
+          "name": "Lucía P.",
+          "property": {
+            "es": "Casa 3 amb., Vicente López",
+            "en": "3-room house, Vicente López"
+          },
+          "budget": "USD 240.000",
+          "temp": "warm",
+          "stage": 1
+        },
+        {
+          "id": "d3",
+          "name": "Sofía G.",
+          "property": {
+            "es": "Monoambiente, Caballito",
+            "en": "Studio, Caballito"
+          },
+          "budget": "USD 85.000",
+          "temp": "cold",
+          "stage": 0
+        },
+        {
+          "id": "d4",
+          "name": "Andrés M.",
+          "property": {
+            "es": "PH 4 amb., Villa Urquiza",
+            "en": "4-room PH, Villa Urquiza"
+          },
+          "budget": "USD 310.000",
+          "temp": "hot",
+          "stage": 2
+        },
+        {
+          "id": "d5",
+          "name": "Carla B.",
+          "property": {
+            "es": "Depto 3 amb., Belgrano",
+            "en": "3-room apt, Belgrano"
+          },
+          "budget": "USD 205.000",
+          "temp": "warm",
+          "stage": 3
+        },
+        {
+          "id": "d6",
+          "name": "Tomás V.",
+          "property": {
+            "es": "Lote, Pilar",
+            "en": "Lot, Pilar"
+          },
+          "budget": "USD 60.000",
+          "temp": "cold",
+          "stage": 1
+        },
+        {
+          "id": "d7",
+          "name": "Valeria S.",
+          "property": {
+            "es": "Depto 4 amb., Núñez",
+            "en": "4-room apt, Núñez"
+          },
+          "budget": "USD 290.000",
+          "temp": "hot",
+          "stage": 4
+        }
+      ],
+      "events": [
+        {
+          "deal": "d1",
+          "to": 1,
+          "log": {
+            "es": "Email de bienvenida enviado a Martín R.",
+            "en": "Welcome email sent to Martín R."
+          }
+        },
+        {
+          "deal": "d3",
+          "to": 1,
+          "log": {
+            "es": "Sofía G. entra en la secuencia mensual",
+            "en": "Sofía G. joins the monthly sequence"
+          }
+        },
+        {
+          "deal": "d2",
+          "to": 2,
+          "log": {
+            "es": "Lucía P. respondió: la IA detecta que pide información",
+            "en": "Lucía P. replied: AI detects a request for information"
+          }
+        },
+        {
+          "deal": "d1",
+          "to": 2,
+          "log": {
+            "es": "Martín R. respondió: la IA detecta interés en visitar",
+            "en": "Martín R. replied: AI detects interest in a viewing"
+          }
+        },
+        {
+          "deal": "d4",
+          "to": 3,
+          "log": {
+            "es": "Visita agendada para Andrés M.: aviso al agente",
+            "en": "Viewing booked for Andrés M.: agent alerted"
+          }
+        },
+        {
+          "deal": "d1",
+          "to": 3,
+          "log": {
+            "es": "Seguimiento detenido para Martín R.: el agente toma la conversación",
+            "en": "Follow-up stopped for Martín R.: the agent takes over"
+          }
+        },
+        {
+          "deal": "d5",
+          "to": 4,
+          "log": {
+            "es": "Carla B. pasa a negociación",
+            "en": "Carla B. moves to negotiation"
+          }
+        }
+      ],
+      "logTitle": {
+        "es": "Acciones automáticas",
+        "en": "Automated actions"
+      }
+    },
+    {
+      "type": "sequence",
+      "id": {
+        "es": "seguimiento",
+        "en": "follow-up"
+      },
+      "title": {
+        "es": "Seguimiento automatizado",
+        "en": "Automated follow-up"
+      },
+      "intro": {
+        "es": "Cada lead recibe una secuencia de correos según su clasificación. Si responde, la secuencia se detiene y la IA decide qué hacer con la respuesta.",
+        "en": "Each lead gets an email sequence based on their class. If they reply, the sequence stops and AI decides what to do with the reply."
+      },
+      "steps": [
+        {
+          "day": 0,
+          "icon": "mail",
+          "title": {
+            "es": "Bienvenida",
+            "en": "Welcome"
+          },
+          "text": {
+            "es": "Gracias por la consulta y tres propiedades que coinciden con lo que busca.",
+            "en": "Thanks for the inquiry and three listings that match what they want."
+          }
+        },
+        {
+          "day": 2,
+          "icon": "home",
+          "title": {
+            "es": "Propiedades similares",
+            "en": "Similar listings"
+          },
+          "text": {
+            "es": "Opciones nuevas en la misma zona y rango de precio.",
+            "en": "New options in the same area and price range."
+          }
+        },
+        {
+          "day": 5,
+          "icon": "calendar",
+          "title": {
+            "es": "Invitación a visitar",
+            "en": "Viewing invitation"
+          },
+          "text": {
+            "es": "Propone horarios para conocer la propiedad.",
+            "en": "Suggests times to see the property."
+          }
+        },
+        {
+          "day": 9,
+          "icon": "repeat",
+          "title": {
+            "es": "Último contacto",
+            "en": "Last check-in"
+          },
+          "text": {
+            "es": "Pregunta si sigue buscando, sin insistir.",
+            "en": "Asks whether they are still looking, without pushing."
+          }
+        }
+      ],
+      "replyDay": 5,
+      "reply": {
+        "es": "“¿Puedo verlo el sábado a la mañana?”",
+        "en": "“Can I see it Saturday morning?”"
+      },
+      "intents": [
+        {
+          "id": "visit",
+          "label": {
+            "es": "Quiere visitar",
+            "en": "Wants a viewing"
+          },
+          "action": {
+            "es": "Se detiene la secuencia y el agente recibe un aviso para agendar.",
+            "en": "The sequence stops and the agent is alerted to book it."
+          }
+        },
+        {
+          "id": "info",
+          "label": {
+            "es": "Pide información",
+            "en": "Asks for information"
+          },
+          "action": {
+            "es": "Se detiene la secuencia y el agente responde con los datos.",
+            "en": "The sequence stops and the agent replies with the details."
+          }
+        },
+        {
+          "id": "no",
+          "label": {
+            "es": "No le interesa",
+            "en": "Not interested"
+          },
+          "action": {
+            "es": "Se cierra el seguimiento sin insistir.",
+            "en": "Follow-up closes without pushing."
+          }
+        },
+        {
+          "id": "auto",
+          "label": {
+            "es": "Respuesta automática",
+            "en": "Auto-reply"
+          },
+          "action": {
+            "es": "Se ignora y la secuencia sigue.",
+            "en": "It is ignored and the sequence goes on."
+          }
+        }
+      ],
+      "chosenIntent": "visit",
+      "labels": {
+        "day": {
+          "es": "Día",
+          "en": "Day"
+        },
+        "noReply": {
+          "es": "Sin respuesta",
+          "en": "No reply"
+        },
+        "withReply": {
+          "es": "Con respuesta",
+          "en": "With a reply"
+        },
+        "stopped": {
+          "es": "Detenido",
+          "en": "Stopped"
+        },
+        "replied": {
+          "es": "Respuesta detectada",
+          "en": "Reply detected"
+        },
+        "ai": {
+          "es": "La IA analiza la intención",
+          "en": "AI reads the intent"
+        },
+        "scenario": {
+          "es": "Escenario",
+          "en": "Scenario"
+        },
+        "ended": {
+          "es": "Sin respuesta: la secuencia termina el día {day} y no se envían más correos.",
+          "en": "No reply: the sequence ends on day {day} and no more emails go out."
+        }
+      }
+    },
+    {
+      "type": "stack",
+      "id": {
+        "es": "tecnologias",
+        "en": "technology"
+      },
+      "title": {
+        "es": "Tecnologías",
+        "en": "Technology"
+      },
+      "items": [
+        {
+          "name": "n8n",
+          "icon": "flow",
+          "role": {
+            "es": "Orquesta los cinco workflows y conecta todos los servicios.",
+            "en": "Orchestrates the five workflows and connects every service."
+          }
+        },
+        {
+          "name": "HubSpot CRM",
+          "icon": "database",
+          "role": {
+            "es": "Contactos, negocios y pipeline comercial.",
+            "en": "Contacts, deals and the sales pipeline."
+          }
+        },
+        {
+          "name": {
+            "es": "APIs REST",
+            "en": "REST APIs"
+          },
+          "icon": "link",
+          "role": {
+            "es": "Lectura y escritura en el CRM en los dos sentidos.",
+            "en": "Reading from and writing to the CRM, both ways."
+          }
+        },
+        {
+          "name": "Webhooks",
+          "icon": "bolt",
+          "role": {
+            "es": "Reciben las consultas de formularios y portales.",
+            "en": "Receive inquiries from forms and portals."
+          }
+        },
+        {
+          "name": "JavaScript",
+          "icon": "code",
+          "role": {
+            "es": "Normalización de datos y cálculo del puntaje.",
+            "en": "Data normalization and score calculation."
+          }
+        },
+        {
+          "name": "JSON",
+          "icon": "hash",
+          "role": {
+            "es": "Formato de los datos entre cada paso.",
+            "en": "The data format between steps."
+          }
+        },
+        {
+          "name": "Gmail",
+          "icon": "mail",
+          "role": {
+            "es": "Envío de la secuencia y lectura de respuestas.",
+            "en": "Sending the sequence and reading replies."
+          }
+        },
+        {
+          "name": "Google Sheets",
+          "icon": "table",
+          "role": {
+            "es": "Métricas para los reportes y respaldo.",
+            "en": "Metrics for reports and backup."
+          }
+        },
+        {
+          "name": {
+            "es": "Inteligencia artificial",
+            "en": "Artificial intelligence"
+          },
+          "icon": "sparkles",
+          "role": {
+            "es": "Análisis de la intención de cada respuesta.",
+            "en": "Intent analysis for every reply."
+          }
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "id": {
+        "es": "beneficios",
+        "en": "benefits"
+      },
+      "title": {
+        "es": "Beneficios esperados",
+        "en": "Expected benefits"
+      },
+      "intro": {
+        "es": "Lo que el sistema está pensado para lograr. Son objetivos de diseño: todavía no hay mediciones.",
+        "en": "What the system is designed to achieve. These are design goals: nothing has been measured yet."
+      },
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "es": "Respuesta al instante",
+            "en": "Instant reply"
+          },
+          "text": {
+            "es": "Cada consulta recibe una primera respuesta automática apenas llega.",
+            "en": "Every inquiry gets an automatic first reply as soon as it arrives."
+          }
+        },
+        {
+          "icon": "inbox",
+          "title": {
+            "es": "Ningún prospecto sin registrar",
+            "en": "No prospect left unrecorded"
+          },
+          "text": {
+            "es": "Todo lo que entra por la web, landings o portales queda en el CRM.",
+            "en": "Everything that comes in from the site, landings or portals ends up in the CRM."
+          }
+        },
+        {
+          "icon": "gauge",
+          "title": {
+            "es": "Prioridades claras",
+            "en": "Clear priorities"
+          },
+          "text": {
+            "es": "El equipo sabe a quién llamar primero gracias a la clasificación Hot, Warm y Cold.",
+            "en": "The team knows who to call first thanks to the Hot, Warm and Cold classes."
+          }
+        },
+        {
+          "icon": "repeat",
+          "title": {
+            "es": "Seguimiento constante",
+            "en": "Consistent follow-up"
+          },
+          "text": {
+            "es": "Los correos salen en fecha, sin depender de la memoria de nadie.",
+            "en": "Emails go out on time without depending on anyone’s memory."
+          }
+        },
+        {
+          "icon": "merge",
+          "title": {
+            "es": "Un CRM ordenado",
+            "en": "A tidy CRM"
+          },
+          "text": {
+            "es": "Sin contactos duplicados y con los datos normalizados.",
+            "en": "No duplicate contacts and normalized data."
+          }
+        },
+        {
+          "icon": "chart",
+          "title": {
+            "es": "Decisiones con datos",
+            "en": "Data-driven decisions"
+          },
+          "text": {
+            "es": "Reportes automáticos para ver qué canal y qué etapa funcionan mejor.",
+            "en": "Automatic reports to see which channel and stage work best."
+          }
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": {
+        "es": "estado",
+        "en": "status"
+      },
+      "title": {
+        "es": "Estado de desarrollo",
+        "en": "Development status"
+      },
+      "intro": {
+        "es": "El proyecto se construye por etapas. Esta lista se actualiza a medida que cada función queda lista.",
+        "en": "The project is being built in stages. This list is updated as each feature is finished."
+      },
+      "items": [
+        {
+          "workflow": 1,
+          "title": {
+            "es": "Captación de prospectos desde formularios y webhooks",
+            "en": "Prospect capture from forms and webhooks"
+          },
+          "status": "in-progress"
+        },
+        {
+          "workflow": 1,
+          "title": {
+            "es": "Validación y normalización de datos",
+            "en": "Data validation and normalization"
+          },
+          "status": "in-progress"
+        },
+        {
+          "workflow": 2,
+          "title": {
+            "es": "Prevención de registros duplicados",
+            "en": "Duplicate prevention"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 2,
+          "title": {
+            "es": "Clasificación por presupuesto, urgencia e interés",
+            "en": "Scoring by budget, urgency and interest"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 2,
+          "title": {
+            "es": "Integración bidireccional con HubSpot",
+            "en": "Two-way HubSpot integration"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 2,
+          "title": {
+            "es": "Notificaciones comerciales",
+            "en": "Sales notifications"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 3,
+          "title": {
+            "es": "Seguimiento automatizado por email",
+            "en": "Automated email follow-up"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 4,
+          "title": {
+            "es": "Detección de respuestas",
+            "en": "Reply detection"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 4,
+          "title": {
+            "es": "Análisis de intención con IA",
+            "en": "AI intent analysis"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 5,
+          "title": {
+            "es": "Dashboard de rendimiento comercial",
+            "en": "Sales performance dashboard"
+          },
+          "status": "planned"
+        },
+        {
+          "workflow": 0,
+          "title": {
+            "es": "Gestión de errores en todos los workflows",
+            "en": "Error handling across workflows"
+          },
+          "status": "planned"
+        }
+      ],
+      "workflowLabel": {
+        "es": "Workflow",
+        "en": "Workflow"
+      },
+      "allLabel": {
+        "es": "Todos",
+        "en": "All"
+      }
+    },
+    {
+      "type": "videos",
+      "id": {
+        "es": "video",
+        "en": "video"
+      },
+      "title": {
+        "es": "Video demostrativo",
+        "en": "Demo video"
+      },
+      "intro": {
+        "es": "Cuando el sistema esté funcionando, acá va a estar el recorrido completo: de la consulta al CRM y la respuesta detectada.",
+        "en": "Once the system is running, the full walkthrough will be here: from inquiry to CRM to detected reply."
+      },
+      "items": [
+        {
+          "provider": "youtube",
+          "id": "",
+          "title": {
+            "es": "Recorrido del sistema de leads",
+            "en": "Lead system walkthrough"
+          },
+          "description": {
+            "es": "Captura, clasificación, seguimiento y respuesta con IA.",
+            "en": "Capture, scoring, follow-up and AI replies."
+          }
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "id": {
+        "es": "capturas",
+        "en": "screenshots"
+      },
+      "title": {
+        "es": "Capturas y documentación",
+        "en": "Screenshots and documentation"
+      },
+      "intro": {
+        "es": "A medida que avance el desarrollo se suman capturas reales de n8n y HubSpot, y la documentación técnica.",
+        "en": "Real n8n and HubSpot screenshots and the technical documentation will be added as development moves forward."
+      },
+      "items": [
+        {
+          "src": "",
+          "alt": {
+            "es": "Workflow 1 en n8n",
+            "en": "Workflow 1 in n8n"
+          },
+          "caption": {
+            "es": "Workflow 1: captura y validación en n8n",
+            "en": "Workflow 1: capture and validation in n8n"
+          }
+        },
+        {
+          "src": "",
+          "alt": {
+            "es": "Pipeline en HubSpot",
+            "en": "HubSpot pipeline"
+          },
+          "caption": {
+            "es": "Pipeline comercial en HubSpot",
+            "en": "Sales pipeline in HubSpot"
+          }
+        },
+        {
+          "src": "",
+          "alt": {
+            "es": "Dashboard comercial",
+            "en": "Sales dashboard"
+          },
+          "caption": {
+            "es": "Dashboard de rendimiento comercial",
+            "en": "Sales performance dashboard"
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "es": "Documentación técnica",
+            "en": "Technical documentation"
+          },
+          "url": ""
+        },
+        {
+          "label": {
+            "es": "Workflows exportados (JSON)",
+            "en": "Exported workflows (JSON)"
+          },
+          "url": ""
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "title": {
+      "es": "¿Tu equipo comercial pierde consultas?",
+      "en": "Is your sales team losing inquiries?"
+    },
+    "text": {
+      "es": "Cuéntame cómo llegan hoy tus prospectos y te propongo cómo ordenarlos y darles seguimiento automático.",
+      "en": "Tell me how your prospects arrive today and I will suggest how to organize them and follow up automatically."
+    },
+    "button": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    }
+  },
+  "diagrams": {
+    "arquitectura": {
+      "title": {
+        "es": "Arquitectura planificada del sistema de leads",
+        "en": "Planned architecture of the lead system"
+      },
+      "description": {
+        "es": "Cinco workflows de n8n en cadena: captura y validación, CRM y puntaje, seguimiento, respuestas con IA y métricas, con los servicios externos que usa cada uno.",
+        "en": "Five chained n8n workflows: capture and validation, CRM and scoring, follow-up, AI replies and analytics, with the external services each one uses."
+      },
+      "nodes": [
+        {
+          "id": "entrada",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "globe",
+          "label": {
+            "es": "Formularios y webhooks",
+            "en": "Forms and webhooks"
+          },
+          "detail": {
+            "es": "Web, landings y portales",
+            "en": "Site, landings, portals"
+          },
+          "info": {
+            "es": "Recibe las consultas que llegan desde la web, las landings de campañas y los portales inmobiliarios, por formulario o por webhook.",
+            "en": "Receives inquiries from the website, campaign landing pages and property portals, through forms or webhooks."
+          },
+          "data": {
+            "es": "{\n  \"origen\": \"formulario_web\",\n  \"nombre\": \"  martín  rodríguez \",\n  \"email\": \"MARTIN.R@EJEMPLO.COM\",\n  \"telefono\": \"11 5555-0101\",\n  \"mensaje\": \"Busco depto de 2 ambientes\"\n}",
+            "en": "{\n  \"source\": \"web_form\",\n  \"name\": \"  martin  rodriguez \",\n  \"email\": \"MARTIN.R@EXAMPLE.COM\",\n  \"phone\": \"11 5555-0101\",\n  \"message\": \"Looking for a two-room apartment\"\n}"
+          }
+        },
+        {
+          "id": "w1",
+          "step": 1,
+          "lane": 0,
+          "kind": "process",
+          "icon": "shield",
+          "label": {
+            "es": "Captura y validación",
+            "en": "Capture and validation"
+          },
+          "detail": {
+            "es": "Workflow 1",
+            "en": "Workflow 1"
+          },
+          "info": {
+            "es": "Normaliza nombre, email y teléfono, revisa que no falten datos y descarta lo que no es una consulta real. Es el primer workflow en desarrollo.",
+            "en": "Normalizes name, email and phone, checks that nothing is missing and drops anything that is not a real inquiry. It is the first workflow in development."
+          },
+          "data": {
+            "es": "{\n  \"nombre\": \"Martín Rodríguez\",\n  \"email\": \"martin.r@ejemplo.com\",\n  \"telefono\": \"+5491155550101\",\n  \"canal\": \"formulario_web\",\n  \"valido\": true\n}",
+            "en": "{\n  \"name\": \"Martin Rodriguez\",\n  \"email\": \"martin.r@example.com\",\n  \"phone\": \"+5491155550101\",\n  \"channel\": \"web_form\",\n  \"valid\": true\n}"
+          }
+        },
+        {
+          "id": "errores",
+          "step": 1,
+          "lane": 1,
+          "kind": "output",
+          "icon": "alert",
+          "label": {
+            "es": "Gestión de errores",
+            "en": "Error handling"
+          },
+          "detail": {
+            "es": "Registro y reintento",
+            "en": "Log and retry"
+          },
+          "info": {
+            "es": "Si un paso falla, por ejemplo porque una API no responde, el workflow guarda el error, reintenta y avisa al responsable.",
+            "en": "If a step fails, for example because an API does not respond, the workflow logs the error, retries and alerts the person in charge."
+          },
+          "tone": "warn",
+          "data": {
+            "es": "{\n  \"workflow\": \"captura\",\n  \"error\": \"timeout en HubSpot\",\n  \"reintento\": 1,\n  \"aviso\": \"equipo@nexora.ejemplo\"\n}",
+            "en": "{\n  \"workflow\": \"capture\",\n  \"error\": \"HubSpot timeout\",\n  \"retry\": 1,\n  \"alert\": \"team@nexora.example\"\n}"
+          }
+        },
+        {
+          "id": "w2",
+          "step": 2,
+          "lane": 0,
+          "kind": "process",
+          "icon": "gauge",
+          "label": {
+            "es": "CRM y puntaje",
+            "en": "CRM and scoring"
+          },
+          "detail": {
+            "es": "Workflow 2",
+            "en": "Workflow 2"
+          },
+          "info": {
+            "es": "Busca el contacto en HubSpot por email o teléfono para no duplicarlo, lo crea o lo actualiza y calcula su puntaje: Hot, Warm o Cold.",
+            "en": "Looks the contact up in HubSpot by email or phone to avoid duplicates, creates or updates it and calculates its score: Hot, Warm or Cold."
+          },
+          "data": {
+            "es": "{\n  \"existe_en_crm\": false,\n  \"puntaje\": 82,\n  \"clasificacion\": \"Hot\",\n  \"motivo\": \"presupuesto alto y visita pedida\"\n}",
+            "en": "{\n  \"exists_in_crm\": false,\n  \"score\": 82,\n  \"class\": \"Hot\",\n  \"reason\": \"high budget and viewing requested\"\n}"
+          }
+        },
+        {
+          "id": "hubspot",
+          "step": 2,
+          "lane": 1,
+          "kind": "storage",
+          "icon": "database",
+          "label": {
+            "es": "HubSpot CRM",
+            "en": "HubSpot CRM"
+          },
+          "detail": {
+            "es": "API REST, en los dos sentidos",
+            "en": "REST API, both ways"
+          },
+          "info": {
+            "es": "Guarda contactos, negocios y la etapa del pipeline. n8n lee y escribe en el CRM por API REST, así los cambios del equipo también vuelven al sistema.",
+            "en": "Stores contacts, deals and pipeline stages. n8n reads from and writes to the CRM through its REST API, so the team’s changes also flow back into the system."
+          }
+        },
+        {
+          "id": "w3",
+          "step": 3,
+          "lane": 0,
+          "kind": "process",
+          "icon": "repeat",
+          "label": {
+            "es": "Seguimiento automático",
+            "en": "Automated follow-up"
+          },
+          "detail": {
+            "es": "Workflow 3",
+            "en": "Workflow 3"
+          },
+          "info": {
+            "es": "Programa los correos de seguimiento según la clasificación del lead y los envía en la fecha que corresponde, con su nombre y la propiedad que consultó.",
+            "en": "Schedules follow-up emails according to the lead’s class and sends them on the right day, with their name and the property they asked about."
+          },
+          "data": {
+            "es": "{\n  \"secuencia\": \"hot\",\n  \"paso\": 2,\n  \"proximo_envio\": \"2026-03-12 10:00\",\n  \"plantilla\": \"propiedades_similares\"\n}",
+            "en": "{\n  \"sequence\": \"hot\",\n  \"step\": 2,\n  \"next_send\": \"2026-03-12 10:00\",\n  \"template\": \"similar_listings\"\n}"
+          }
+        },
+        {
+          "id": "gmail",
+          "step": 3,
+          "lane": 1,
+          "kind": "output",
+          "icon": "mail",
+          "label": {
+            "es": "Gmail",
+            "en": "Gmail"
+          },
+          "detail": {
+            "es": "Envío y lectura",
+            "en": "Send and read"
+          },
+          "info": {
+            "es": "Envía los correos personalizados y permite leer las respuestas de los clientes para el workflow siguiente.",
+            "en": "Sends the personalized emails and makes customer replies readable for the next workflow."
+          }
+        },
+        {
+          "id": "w4",
+          "step": 4,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "sparkles",
+          "label": {
+            "es": "Respuestas e IA",
+            "en": "Replies and AI"
+          },
+          "detail": {
+            "es": "Workflow 4",
+            "en": "Workflow 4"
+          },
+          "info": {
+            "es": "Revisa si el cliente respondió. Si hay respuesta, la IA analiza la intención, el seguimiento se detiene y el agente recibe un aviso.",
+            "en": "Checks whether the customer replied. If so, AI reads the intent, the follow-up stops and the agent gets an alert."
+          },
+          "data": {
+            "es": "{\n  \"respuesta\": \"¿Puedo verlo el sábado?\",\n  \"intencion\": \"quiere_visitar\",\n  \"accion\": \"detener_secuencia\",\n  \"aviso_agente\": true\n}",
+            "en": "{\n  \"reply\": \"Can I see it on Saturday?\",\n  \"intent\": \"wants_viewing\",\n  \"action\": \"stop_sequence\",\n  \"notify_agent\": true\n}"
+          }
+        },
+        {
+          "id": "ia",
+          "step": 4,
+          "lane": 1,
+          "kind": "process",
+          "icon": "sparkles",
+          "label": {
+            "es": "Modelo de IA",
+            "en": "AI model"
+          },
+          "detail": {
+            "es": "Análisis de intención",
+            "en": "Intent analysis"
+          },
+          "info": {
+            "es": "Un modelo de lenguaje clasifica cada respuesta: quiere visitar, pide información, no le interesa o es una respuesta automática.",
+            "en": "A language model classifies each reply: wants a viewing, asks for information, not interested or an auto-reply."
+          }
+        },
+        {
+          "id": "w5",
+          "step": 5,
+          "lane": 0,
+          "kind": "output",
+          "icon": "chart",
+          "label": {
+            "es": "Métricas y reportes",
+            "en": "Analytics and reporting"
+          },
+          "detail": {
+            "es": "Workflow 5",
+            "en": "Workflow 5"
+          },
+          "info": {
+            "es": "Calcula los indicadores comerciales (leads por canal, respuestas, avance por etapa) y envía un reporte periódico al equipo.",
+            "en": "Calculates sales indicators (leads per channel, replies, progress by stage) and sends a regular report to the team."
+          }
+        },
+        {
+          "id": "sheets",
+          "step": 5,
+          "lane": 1,
+          "kind": "storage",
+          "icon": "table",
+          "label": {
+            "es": "Google Sheets",
+            "en": "Google Sheets"
+          },
+          "detail": {
+            "es": "Métricas y respaldo",
+            "en": "Metrics and backup"
+          },
+          "info": {
+            "es": "Guarda las métricas que alimentan los reportes y un respaldo de lo que pasa en el CRM.",
+            "en": "Stores the metrics behind the reports and a backup of what happens in the CRM."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "entrada",
+          "to": "w1"
+        },
+        {
+          "from": "w1",
+          "to": "w2"
+        },
+        {
+          "from": "w2",
+          "to": "w3"
+        },
+        {
+          "from": "w3",
+          "to": "w4"
+        },
+        {
+          "from": "w4",
+          "to": "w5"
+        },
+        {
+          "from": "w1",
+          "to": "errores",
+          "tone": "warn",
+          "dashed": true,
+          "label": {
+            "es": "si falla",
+            "en": "if it fails"
+          }
+        },
+        {
+          "from": "w2",
+          "to": "hubspot",
+          "label": {
+            "es": "API REST",
+            "en": "REST API"
+          }
+        },
+        {
+          "from": "w3",
+          "to": "gmail"
+        },
+        {
+          "from": "w4",
+          "to": "ia"
+        },
+        {
+          "from": "w5",
+          "to": "sheets"
+        }
+      ]
+    }
+  }
+}

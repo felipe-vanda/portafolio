@@ -1,0 +1,107 @@
+{
+  "id": "nuevo-proyecto",
+  "order": 2,
+  "draft": true,
+  "slug": { "es": "nuevo-proyecto", "en": "new-project" },
+  "status": "in-progress",
+  "year": 2027,
+  "type": { "es": "Proyecto de portafolio", "en": "Portfolio project" },
+  "title": { "es": "Título del proyecto", "en": "Project title" },
+  "summary": {
+    "es": "Qué hace el sistema, en una o dos oraciones.",
+    "en": "What the system does, in one or two sentences."
+  },
+  "seo": {
+    "title": { "es": "Título para Google | Felipe Marti", "en": "Title for Google | Felipe Marti" },
+    "description": { "es": "Descripción de hasta 160 caracteres.", "en": "Description of up to 160 characters." }
+  },
+  "stack": ["n8n", "Google Sheets"],
+  "coverDiagram": "principal",
+  "sections": [
+    {
+      "type": "text",
+      "id": { "es": "contexto", "en": "context" },
+      "title": { "es": "Contexto", "en": "Context" },
+      "body": {
+        "es": ["Primer párrafo. Admite **negrita**, `código` y [enlaces](https://ejemplo.com)."],
+        "en": ["First paragraph. Supports **bold**, `code` and [links](https://example.com)."]
+      }
+    },
+    {
+      "type": "list",
+      "id": { "es": "objetivos", "en": "goals" },
+      "title": { "es": "Objetivos", "en": "Goals" },
+      "items": { "es": ["Primer objetivo.", "Segundo objetivo."], "en": ["First goal.", "Second goal."] }
+    },
+    {
+      "type": "diagram",
+      "id": { "es": "flujo", "en": "workflow" },
+      "title": { "es": "Flujo principal", "en": "Main workflow" },
+      "diagram": "principal",
+      "caption": { "es": "Explicación breve del diagrama.", "en": "Short explanation of the diagram." }
+    },
+    {
+      "type": "modules",
+      "id": { "es": "modulos", "en": "modules" },
+      "title": { "es": "Módulos", "en": "Modules" },
+      "items": [
+        {
+          "icon": "flow",
+          "title": { "es": "Módulo", "en": "Module" },
+          "body": { "es": "Qué hace esta parte.", "en": "What this part does." },
+          "uses": "n8n"
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "id": { "es": "datos", "en": "data" },
+      "title": { "es": "Ejemplo de datos", "en": "Sample data" },
+      "intro": { "es": "Ejemplo ilustrativo.", "en": "Illustrative example." },
+      "blocks": [
+        {
+          "label": { "es": "Entrada", "en": "Input" },
+          "language": "json",
+          "code": "{\n  \"campo\": \"valor\"\n}"
+        }
+      ]
+    },
+    {
+      "type": "videos",
+      "id": { "es": "videos", "en": "videos" },
+      "title": { "es": "Videos demostrativos", "en": "Demo videos" },
+      "items": [
+        {
+          "title": { "es": "Recorrido del flujo", "en": "Workflow walkthrough" },
+          "description": { "es": "Qué se ve en el video.", "en": "What the video shows." },
+          "provider": "youtube",
+          "id": ""
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "title": { "es": "¿Tienes un proceso parecido?", "en": "Have a similar process?" },
+    "text": { "es": "Cuéntame cómo funciona hoy.", "en": "Tell me how it works today." },
+    "button": { "es": "Consultar por un proyecto", "en": "Discuss a project" }
+  },
+  "diagrams": {
+    "principal": {
+      "title": { "es": "Flujo principal", "en": "Main workflow" },
+      "description": { "es": "Descripción del flujo para lectores de pantalla.", "en": "Workflow description for screen readers." },
+      "nodes": [
+        { "id": "inicio", "step": 0, "lane": 0, "kind": "trigger", "icon": "bolt", "label": { "es": "Disparador", "en": "Trigger" }, "detail": { "es": "Webhook", "en": "Webhook" } },
+        { "id": "control", "step": 1, "lane": 0, "kind": "decision", "icon": "shield", "label": { "es": "¿Datos válidos?", "en": "Valid data?" }, "detail": { "es": "Nodo IF", "en": "IF node" } },
+        { "id": "error", "step": 1, "lane": 1, "kind": "output", "tone": "fault", "icon": "xcircle", "label": { "es": "Responder error", "en": "Return error" } },
+        { "id": "guardar", "step": 2, "lane": 0, "kind": "storage", "icon": "table", "label": { "es": "Guardar registro", "en": "Save record" }, "detail": { "es": "Google Sheets", "en": "Google Sheets" } },
+        { "id": "avisar", "step": 3, "lane": 0, "kind": "output", "icon": "mail", "label": { "es": "Avisar por email", "en": "Email notice" } }
+      ],
+      "edges": [
+        { "from": "inicio", "to": "control" },
+        { "from": "control", "to": "error", "tone": "fault", "label": { "es": "no", "en": "no" } },
+        { "from": "control", "to": "guardar", "label": { "es": "sí", "en": "yes" } },
+        { "from": "guardar", "to": "avisar" }
+      ]
+    }
+  }
+}

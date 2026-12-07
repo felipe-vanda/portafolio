@@ -1,0 +1,151 @@
+{
+  "langName": "English",
+  "langShort": "EN",
+  "ogLocale": "en_US",
+  "routes": {
+    "projects": "projects"
+  },
+  "sections": {
+    "services": "services",
+    "projects": "projects",
+    "process": "process",
+    "about": "about",
+    "contact": "contact",
+    "howItWorks": "how-it-works"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "services": "Services",
+    "projects": "Projects",
+    "process": "Process",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content",
+    "home": "Home"
+  },
+  "common": {
+    "available": "Available for new projects",
+    "viewCaseStudy": "View case study",
+    "backToProjects": "Back to projects",
+    "tools": "Tools",
+    "examples": "Examples",
+    "uses": "Uses",
+    "type": "Type",
+    "status": "Status",
+    "year": "Year",
+    "author": "Author",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Select the text to copy it",
+    "otherProjects": "Other projects",
+    "example": "Example",
+    "company": "Company",
+    "category": "Category",
+    "simulation": "Simulation",
+    "sampleData": "Sample data",
+    "soon": "Coming soon",
+    "screenshotSoon": "Screenshot coming soon",
+    "pauseSim": "Pause the simulation",
+    "playSim": "Play the simulation",
+    "project": "Project",
+    "expected": "Expected",
+    "simulationNote": "Simulation with sample data",
+    "simulationText": "Read the simulation as text"
+  },
+  "status": {
+    "in-progress": "In progress",
+    "completed": "Completed"
+  },
+  "diagram": {
+    "legend": "Legend",
+    "step": "Workflow step",
+    "decision": "Decision",
+    "flow": "Normal flow",
+    "warn": "Alert",
+    "fault": "Error",
+    "asText": "Read the workflow as text",
+    "next": "Next",
+    "end": "End of the workflow.",
+    "scrollHint": "Workflow diagram",
+    "run": "Run workflow",
+    "running": "Running…",
+    "runAgain": "Run again",
+    "hint": "Tap a step in the diagram to see what it does and what data goes through it.",
+    "seeDetail": "see details",
+    "dataLabel": "Data at this step (example)",
+    "close": "Close details",
+    "kinds": {
+      "trigger": "Trigger",
+      "process": "Step",
+      "decision": "Decision",
+      "storage": "Data storage",
+      "output": "Output",
+      "warn": "Alert",
+      "fault": "Error"
+    }
+  },
+  "video": {
+    "play": "Play: {title}",
+    "soon": "Video in progress",
+    "loadsFrom": "The video loads from {provider} when you play it."
+  },
+  "form": {
+    "name": "Name",
+    "email": "Email",
+    "company": "Company",
+    "optional": "optional",
+    "topic": "What would you like to automate?",
+    "topicPlaceholder": "Choose an option",
+    "topicOther": "Another process",
+    "topicUnsure": "I'm not sure yet",
+    "message": "Message",
+    "messageHint": "Describe the current process: which tools you use, which tasks repeat and what result you expect.",
+    "submit": "Send message",
+    "submitMailto": "Open my email to send",
+    "sending": "Sending…",
+    "privacy": "I only use your details to reply to your inquiry.",
+    "successTitle": "Message sent",
+    "successText": "Thank you. I'll reply by email to the address you provided.",
+    "mailtoTitle": "Your email app opened",
+    "mailtoText": "Review the message and send it from there. If it didn't open, write to me at {email}.",
+    "errorTitle": "The message couldn't be sent",
+    "errorText": "Check your connection and try again.",
+    "errorTextEmail": "Check your connection and try again, or write to me at {email}.",
+    "notConfigured": "The form isn't connected yet. In the meantime, use the contact channels in this section.",
+    "errName": "Enter your name.",
+    "errEmail": "Enter a valid email, for example name@company.com.",
+    "errMessage": "Tell me a bit more: at least 20 characters.",
+    "errSummary": "Check the highlighted fields.",
+    "subject": "New inquiry from the portfolio",
+    "mailSubject": "Automation inquiry"
+  },
+  "channels": {
+    "email": "Email",
+    "upwork": "Upwork",
+    "workana": "Workana",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "whatsapp": "WhatsApp"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address doesn't exist or has moved.",
+    "cta": "Go to the homepage"
+  },
+  "root": {
+    "title": "Choose a language",
+    "text": "Select the site language."
+  },
+  "theme": {
+    "dark": "Dark mode"
+  },
+  "roadmap": {
+    "planned": "Planned",
+    "in-progress": "In development",
+    "done": "Done",
+    "summary": "{done} of {total} features done, {progress} in development."
+  }
+}

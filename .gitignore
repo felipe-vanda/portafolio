@@ -1,0 +1,5 @@
+# El sitio generado se crea al publicar; no hace falta guardarlo en Git.
+dist/
+node_modules/
+.DS_Store
+Thumbs.db

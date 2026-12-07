@@ -1,0 +1,45 @@
+{
+  "siteUrl": "https://felipemarti.netlify.app/",
+  "languages": ["es", "en"],
+  "defaultLanguage": "es",
+  "fallbackLanguage": "en",
+
+  "person": {
+    "name": "Felipe Marti",
+    "shortName": "F. Marti",
+    "role": {
+      "es": "Especialista en automatización empresarial",
+      "en": "Business automation specialist"
+    },
+    "city": "Hurlingham",
+    "region": "Buenos Aires",
+    "countryCode": "AR",
+    "country": { "es": "Argentina", "en": "Argentina" },
+    "timezone": "UTC−3",
+    "email": "fmart3186@gmail.com",
+    "photo": ""
+  },
+
+  "availableForWork": true,
+
+  "links": {
+    "upwork": "https://www.upwork.com/freelancers/~018bf914afbbb1659a",
+    "workana": "",
+    "linkedin": "https://www.linkedin.com/in/felipe-marti-157565293/",
+    "github": "",
+    "whatsappNumber": ""
+  },
+
+  "contactForm": {
+    "provider": "netlify",
+    "web3formsAccessKey": "",
+    "formspreeFormId": "",
+    "n8nWebhookUrl": ""
+  },
+
+  "seo": {
+    "googleSiteVerification": ""
+  },
+
+  "headHtml": ""
+}

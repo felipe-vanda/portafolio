@@ -1,0 +1,891 @@
+{
+  "id": "sistema-pedidos-inventario",
+  "order": 1,
+  "slug": {
+    "es": "sistema-pedidos-inventario",
+    "en": "order-inventory-system"
+  },
+  "status": "completed",
+  "year": 2026,
+  "type": {
+    "es": "Proyecto de portafolio",
+    "en": "Portfolio project"
+  },
+  "title": {
+    "es": "Sistema de automatización de operaciones e-commerce",
+    "en": "E-commerce Operations Automation System"
+  },
+  "summary": {
+    "es": "Un flujo en n8n que recibe pedidos por webhook, valida los datos, controla el stock en Google Sheets, registra la logística, envía notificaciones por email y alimenta un dashboard comercial.",
+    "en": "An n8n workflow that receives orders through a webhook, validates the data, controls stock in Google Sheets, tracks fulfillment, sends email notifications and feeds a sales dashboard."
+  },
+  "seo": {
+    "title": {
+      "es": "Automatización de operaciones e-commerce con n8n | Felipe Marti",
+      "en": "E-commerce Operations Automation System with n8n | Felipe Marti"
+    },
+    "description": {
+      "es": "Caso de estudio: pedidos por webhook, validaciones, control de stock, logística, notificaciones por email y dashboard comercial con n8n y Google Sheets.",
+      "en": "Case study: webhook orders, validation, stock control, fulfillment, email notifications and a sales dashboard built with n8n and Google Sheets."
+    }
+  },
+  "stack": [
+    "n8n Cloud",
+    "Google Sheets",
+    "Webhooks",
+    "JSON",
+    "JavaScript",
+    "Email"
+  ],
+  "coverDiagram": "flujo-principal",
+  "sections": [
+    {
+      "type": "text",
+      "id": {
+        "es": "contexto",
+        "en": "context"
+      },
+      "title": {
+        "es": "Contexto",
+        "en": "Context"
+      },
+      "body": {
+        "es": [
+          "Muchos negocios pequeños reciben pedidos por distintos canales y los cargan a mano en una planilla. Eso trae errores de tipeo, stock desactualizado y clientes que no saben en qué estado está su compra.",
+          "Este proyecto resuelve ese escenario de punta a punta con herramientas accesibles: n8n para orquestar el proceso y Google Sheets como base de datos. Lo desarrollé y probé como proyecto de portafolio, en un entorno de demostración con datos de prueba, para mostrar cómo trabajo en un caso completo."
+        ],
+        "en": [
+          "Many small businesses receive orders through different channels and type them into a spreadsheet by hand. That leads to typos, outdated stock and customers who don't know the status of their purchase.",
+          "This project solves that scenario end to end with accessible tools: n8n to orchestrate the process and Google Sheets as the database. I built and tested it as a portfolio project, in a demo environment with test data, to show how I approach a complete case."
+        ]
+      }
+    },
+    {
+      "type": "list",
+      "id": {
+        "es": "objetivos",
+        "en": "goals"
+      },
+      "title": {
+        "es": "Objetivos",
+        "en": "Goals"
+      },
+      "items": {
+        "es": [
+          "Registrar cada pedido sin carga manual.",
+          "Detener los datos incompletos o inválidos antes de que lleguen a la planilla.",
+          "Mantener el stock actualizado con cada venta.",
+          "Seguir el estado logístico de cada pedido.",
+          "Avisar por email al cliente y al equipo.",
+          "Ver ventas, pedidos y stock en un dashboard."
+        ],
+        "en": [
+          "Record every order with no manual data entry.",
+          "Stop incomplete or invalid data before it reaches the spreadsheet.",
+          "Keep stock up to date with every sale.",
+          "Track the fulfillment status of each order.",
+          "Notify the customer and the team by email.",
+          "See sales, orders and stock in one dashboard."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": {
+        "es": "flujo-principal",
+        "en": "main-workflow"
+      },
+      "title": {
+        "es": "Flujo principal",
+        "en": "Main workflow"
+      },
+      "diagram": "flujo-principal",
+      "caption": {
+        "es": "Recorrido completo de un pedido. El carril inferior muestra lo que pasa cuando algo no está bien.",
+        "en": "The full path of an order. The lower lane shows what happens when something is wrong."
+      }
+    },
+    {
+      "type": "modules",
+      "id": {
+        "es": "modulos",
+        "en": "modules"
+      },
+      "title": {
+        "es": "Módulos",
+        "en": "Modules"
+      },
+      "items": [
+        {
+          "icon": "inbox",
+          "title": {
+            "es": "Pedidos",
+            "en": "Orders"
+          },
+          "body": {
+            "es": "Un webhook recibe cada pedido en formato JSON. El ID de la ejecución de n8n queda guardado como referencia para rastrear cada pedido.",
+            "en": "A webhook receives each order as JSON. The n8n execution ID is stored as a reference, so every order can be traced."
+          },
+          "uses": "Webhook"
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "es": "Validaciones",
+            "en": "Validation"
+          },
+          "body": {
+            "es": "Nodos IF revisan los datos obligatorios, el formato del email y que la cantidad sea válida antes de seguir.",
+            "en": "IF nodes check required fields, the email format and a valid quantity before moving on."
+          },
+          "uses": "IF, Code"
+        },
+        {
+          "icon": "box",
+          "title": {
+            "es": "Inventario",
+            "en": "Inventory"
+          },
+          "body": {
+            "es": "Busca el producto en la hoja de stock, confirma la disponibilidad y descuenta las unidades vendidas.",
+            "en": "Looks up the product in the stock sheet, confirms availability and deducts the units sold."
+          },
+          "uses": "Google Sheets (Get Row, Update)"
+        },
+        {
+          "icon": "truck",
+          "title": {
+            "es": "Logística",
+            "en": "Fulfillment"
+          },
+          "body": {
+            "es": "Cada pedido confirmado pasa a una hoja de seguimiento con su estado de preparación y envío.",
+            "en": "Every confirmed order moves to a tracking sheet with its picking and shipping status."
+          },
+          "uses": "Google Sheets (Append)"
+        },
+        {
+          "icon": "mail",
+          "title": {
+            "es": "Notificaciones",
+            "en": "Notifications"
+          },
+          "body": {
+            "es": "Envía la confirmación al cliente y alertas internas cuando falta stock o cuando un pedido se rechaza.",
+            "en": "Sends the confirmation to the customer and internal alerts when stock runs out or an order is rejected."
+          },
+          "uses": "Email"
+        },
+        {
+          "icon": "chart",
+          "title": {
+            "es": "Dashboards",
+            "en": "Dashboards"
+          },
+          "body": {
+            "es": "Un tablero en Google Sheets resume ventas, pedidos por estado y stock disponible.",
+            "en": "A Google Sheets dashboard sums up sales, orders by status and available stock."
+          },
+          "uses": "Google Sheets"
+        }
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": {
+        "es": "validaciones",
+        "en": "validation-chain"
+      },
+      "title": {
+        "es": "Cadena de validaciones",
+        "en": "Validation chain"
+      },
+      "diagram": "validaciones",
+      "caption": {
+        "es": "Cada control corta el flujo apenas detecta un problema, así ningún dato inválido llega a la planilla.",
+        "en": "Each check stops the workflow as soon as it finds a problem, so no invalid data reaches the spreadsheet."
+      }
+    },
+    {
+      "type": "code",
+      "id": {
+        "es": "datos",
+        "en": "data"
+      },
+      "title": {
+        "es": "Ejemplo de datos",
+        "en": "Sample data"
+      },
+      "intro": {
+        "es": "Ejemplo ilustrativo del pedido que recibe el webhook y de las respuestas que devuelve el flujo.",
+        "en": "Illustrative example of the order the webhook receives and the responses the workflow returns."
+      },
+      "blocks": [
+        {
+          "label": {
+            "es": "Pedido entrante (POST)",
+            "en": "Incoming order (POST)"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"cliente\": {\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana@ejemplo.com\"\n  },\n  \"producto\": \"SKU-204\",\n  \"cantidad\": 2,\n  \"entrega\": \"envio_a_domicilio\"\n}",
+            "en": "{\n  \"customer\": {\n    \"name\": \"Ana Pérez\",\n    \"email\": \"ana@example.com\"\n  },\n  \"product\": \"SKU-204\",\n  \"quantity\": 2,\n  \"delivery\": \"home_delivery\"\n}"
+          }
+        },
+        {
+          "label": {
+            "es": "Respuesta: pedido confirmado",
+            "en": "Response: order confirmed"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"ok\": true,\n  \"pedido\": \"PED-1042\",\n  \"estado\": \"confirmado\"\n}",
+            "en": "{\n  \"ok\": true,\n  \"order\": \"ORD-1042\",\n  \"status\": \"confirmed\"\n}"
+          }
+        },
+        {
+          "label": {
+            "es": "Respuesta: datos inválidos",
+            "en": "Response: invalid data"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"ok\": false,\n  \"error\": \"cantidad_invalida\",\n  \"detalle\": \"La cantidad debe ser mayor que 0.\"\n}",
+            "en": "{\n  \"ok\": false,\n  \"error\": \"invalid_quantity\",\n  \"detail\": \"Quantity must be greater than 0.\"\n}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": {
+        "es": "decisiones",
+        "en": "decisions"
+      },
+      "title": {
+        "es": "Decisiones técnicas",
+        "en": "Technical decisions"
+      },
+      "items": {
+        "es": [
+          "**Validar antes de escribir.** Ningún pedido llega a la planilla sin pasar los controles de datos obligatorios, formato del email y cantidad. Así los datos se mantienen limpios.",
+          "**Trazabilidad con el ID de ejecución.** Cada pedido guarda el ID de la ejecución de n8n que lo procesó, para revisar qué pasó con cualquier registro.",
+          "**Google Sheets como base de datos.** Es una herramienta que casi cualquier equipo ya conoce, no requiere licencias adicionales y deja abierta la migración a una base de datos más adelante.",
+          "**Los errores avisan.** Cuando un pedido se rechaza o falta stock, el flujo envía un email en lugar de fallar en silencio."
+        ],
+        "en": [
+          "**Validate before writing.** No order reaches the spreadsheet without passing checks for required fields, email format and quantity, which keeps the data clean.",
+          "**Traceability with the execution ID.** Each order stores the ID of the n8n execution that processed it, so any record can be traced back to what happened.",
+          "**Google Sheets as the database.** Almost every team already knows it, it needs no extra licenses and it leaves room to move to a database later.",
+          "**Errors speak up.** When an order is rejected or stock runs out, the workflow sends an email instead of failing silently."
+        ]
+      }
+    },
+    {
+      "type": "videos",
+      "id": {
+        "es": "videos",
+        "en": "videos"
+      },
+      "title": {
+        "es": "Videos demostrativos",
+        "en": "Demo videos"
+      },
+      "intro": {
+        "es": "Grabaciones del flujo funcionando en n8n.",
+        "en": "Recordings of the workflow running in n8n."
+      },
+      "items": [
+        {
+          "title": {
+            "es": "Recorrido completo del flujo",
+            "en": "Full workflow walkthrough"
+          },
+          "description": {
+            "es": "Desde que llega un pedido hasta la confirmación por email.",
+            "en": "From an incoming order to the email confirmation."
+          },
+          "provider": "youtube",
+          "id": ""
+        },
+        {
+          "title": {
+            "es": "Qué pasa cuando falta stock",
+            "en": "What happens when stock runs out"
+          },
+          "description": {
+            "es": "El flujo se detiene y avisa al equipo.",
+            "en": "The workflow stops and alerts the team."
+          },
+          "provider": "youtube",
+          "id": ""
+        }
+      ]
+    }
+  ],
+  "cta": {
+    "title": {
+      "es": "¿Tienes un proceso parecido?",
+      "en": "Have a similar process?"
+    },
+    "text": {
+      "es": "Cuéntame cómo funciona hoy y te propongo cómo automatizarlo.",
+      "en": "Tell me how it works today and I'll suggest how to automate it."
+    },
+    "button": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    }
+  },
+  "diagrams": {
+    "flujo-principal": {
+      "title": {
+        "es": "Flujo principal del sistema de pedidos",
+        "en": "Main workflow of the order system"
+      },
+      "description": {
+        "es": "Un pedido entra por webhook, se valida, se controla el stock, se registra, pasa a logística y genera la confirmación por email y la actualización del dashboard. Los datos inválidos se rechazan y la falta de stock genera una alerta.",
+        "en": "An order arrives through a webhook, is validated, checked against stock, recorded, sent to fulfillment and triggers an email confirmation and a dashboard update. Invalid data is rejected and missing stock triggers an alert."
+      },
+      "nodes": [
+        {
+          "id": "webhook",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "inbox",
+          "label": {
+            "es": "Nuevo pedido",
+            "en": "New order"
+          },
+          "detail": {
+            "es": "Webhook POST",
+            "en": "Webhook POST"
+          },
+          "info": {
+            "es": "Recibe cada pedido como una solicitud POST con los datos en JSON. Es la puerta de entrada: un formulario, una tienda online o cualquier sistema puede enviar pedidos acá.",
+            "en": "Receives each order as a POST request with the data in JSON. It's the entry point: a form, an online store or any other system can send orders here."
+          },
+          "data": {
+            "es": "{\n  \"producto\": \"SKU-204\",\n  \"cantidad\": 2,\n  \"cliente\": { \"email\": \"ana@ejemplo.com\" }\n}",
+            "en": "{\n  \"product\": \"SKU-204\",\n  \"quantity\": 2,\n  \"customer\": { \"email\": \"ana@example.com\" }\n}"
+          }
+        },
+        {
+          "id": "validar",
+          "step": 1,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "shield",
+          "label": {
+            "es": "Validar datos",
+            "en": "Validate data"
+          },
+          "detail": {
+            "es": "Nodos IF",
+            "en": "IF nodes"
+          },
+          "info": {
+            "es": "Nodos IF revisan que estén los datos obligatorios, que el email tenga un formato válido y que la cantidad sea un número mayor que 0. Si algo falla, el pedido pasa al carril de error.",
+            "en": "IF nodes check that required fields are present, that the email is valid and that the quantity is a number above 0. If anything fails, the order moves to the error lane."
+          }
+        },
+        {
+          "id": "rechazo",
+          "step": 1,
+          "lane": 1,
+          "kind": "output",
+          "tone": "fault",
+          "icon": "xcircle",
+          "label": {
+            "es": "Rechazar pedido",
+            "en": "Reject order"
+          },
+          "detail": {
+            "es": "Respuesta 400 y aviso",
+            "en": "400 response and alert"
+          },
+          "info": {
+            "es": "Responde con un error 400 que explica qué dato falló y deja registro del intento. El pedido nunca llega a la planilla.",
+            "en": "Returns a 400 error explaining which field failed and logs the attempt. The order never reaches the spreadsheet."
+          },
+          "data": {
+            "es": "{\n  \"ok\": false,\n  \"error\": \"cantidad_invalida\"\n}",
+            "en": "{\n  \"ok\": false,\n  \"error\": \"invalid_quantity\"\n}"
+          }
+        },
+        {
+          "id": "stock",
+          "step": 2,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "box",
+          "label": {
+            "es": "¿Stock suficiente?",
+            "en": "Enough stock?"
+          },
+          "detail": {
+            "es": "Sheets: Get Row",
+            "en": "Sheets: Get Row"
+          },
+          "info": {
+            "es": "Busca el producto en la hoja de inventario con Get Row y compara las unidades disponibles con la cantidad pedida.",
+            "en": "Looks up the product in the inventory sheet with Get Row and compares the available units with the requested quantity."
+          },
+          "data": {
+            "es": "{\n  \"producto\": \"SKU-204\",\n  \"disponible\": 12,\n  \"pedido\": 2\n}",
+            "en": "{\n  \"product\": \"SKU-204\",\n  \"available\": 12,\n  \"requested\": 2\n}"
+          }
+        },
+        {
+          "id": "alerta",
+          "step": 2,
+          "lane": 1,
+          "kind": "output",
+          "tone": "warn",
+          "icon": "alert",
+          "label": {
+            "es": "Alerta de stock",
+            "en": "Stock alert"
+          },
+          "detail": {
+            "es": "Email al equipo",
+            "en": "Email to the team"
+          },
+          "info": {
+            "es": "Si no alcanza el stock, el flujo se detiene y envía un email al equipo con el producto y la cantidad que falta.",
+            "en": "If there isn't enough stock, the workflow stops and emails the team with the product and the missing quantity."
+          }
+        },
+        {
+          "id": "registrar",
+          "step": 3,
+          "lane": 0,
+          "kind": "storage",
+          "icon": "table",
+          "label": {
+            "es": "Registrar pedido",
+            "en": "Record order"
+          },
+          "detail": {
+            "es": "Pedidos y stock",
+            "en": "Orders and stock"
+          },
+          "info": {
+            "es": "Agrega el pedido en la hoja Pedidos, con el ID de ejecución de n8n como referencia, y descuenta las unidades en Inventario.",
+            "en": "Adds the order to the Orders sheet, with the n8n execution ID as a reference, and deducts the units in Inventory."
+          },
+          "data": {
+            "es": "{\n  \"pedido\": \"PED-1042\",\n  \"estado\": \"confirmado\",\n  \"stock\": \"12 -> 10\"\n}",
+            "en": "{\n  \"order\": \"ORD-1042\",\n  \"status\": \"confirmed\",\n  \"stock\": \"12 -> 10\"\n}"
+          }
+        },
+        {
+          "id": "logistica",
+          "step": 4,
+          "lane": 0,
+          "kind": "process",
+          "icon": "truck",
+          "label": {
+            "es": "Logística",
+            "en": "Fulfillment"
+          },
+          "detail": {
+            "es": "Estado del envío",
+            "en": "Shipping status"
+          },
+          "info": {
+            "es": "Pasa el pedido confirmado a la hoja de seguimiento con su estado de preparación y envío.",
+            "en": "Moves the confirmed order to the tracking sheet with its picking and shipping status."
+          },
+          "data": {
+            "es": "{\n  \"pedido\": \"PED-1042\",\n  \"envio\": \"pendiente\"\n}",
+            "en": "{\n  \"order\": \"ORD-1042\",\n  \"shipping\": \"pending\"\n}"
+          }
+        },
+        {
+          "id": "dashboard",
+          "step": 4,
+          "lane": 1,
+          "kind": "output",
+          "icon": "chart",
+          "label": {
+            "es": "Dashboard",
+            "en": "Dashboard"
+          },
+          "detail": {
+            "es": "Ventas y stock",
+            "en": "Sales and stock"
+          },
+          "info": {
+            "es": "El dashboard en Google Sheets toma estos datos y resume ventas, pedidos por estado y stock disponible.",
+            "en": "The Google Sheets dashboard uses this data to summarize sales, orders by status and available stock."
+          }
+        },
+        {
+          "id": "email",
+          "step": 5,
+          "lane": 0,
+          "kind": "output",
+          "icon": "mail",
+          "label": {
+            "es": "Confirmación",
+            "en": "Confirmation"
+          },
+          "detail": {
+            "es": "Email al cliente",
+            "en": "Email to the customer"
+          },
+          "info": {
+            "es": "Envía la confirmación al cliente con el número de pedido.",
+            "en": "Sends the confirmation to the customer with the order number."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "webhook",
+          "to": "validar"
+        },
+        {
+          "from": "validar",
+          "to": "rechazo",
+          "tone": "fault",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "validar",
+          "to": "stock",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "alerta",
+          "tone": "warn",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "registrar",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "registrar",
+          "to": "logistica"
+        },
+        {
+          "from": "registrar",
+          "to": "dashboard"
+        },
+        {
+          "from": "logistica",
+          "to": "email"
+        }
+      ]
+    },
+    "validaciones": {
+      "title": {
+        "es": "Cadena de validaciones",
+        "en": "Validation chain"
+      },
+      "description": {
+        "es": "El pedido pasa por cuatro controles en orden: datos completos, cantidad válida, producto existente y stock suficiente. Si falla alguno, el flujo responde con un error o envía una alerta; si pasa todos, el pedido queda aprobado.",
+        "en": "The order goes through four checks in order: complete fields, valid quantity, existing product and enough stock. If one fails, the workflow returns an error or sends an alert; if all pass, the order is approved."
+      },
+      "nodes": [
+        {
+          "id": "entrada",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "inbox",
+          "label": {
+            "es": "Pedido recibido",
+            "en": "Order received"
+          },
+          "detail": {
+            "es": "JSON del webhook",
+            "en": "Webhook JSON"
+          },
+          "info": {
+            "es": "El JSON que llega por el webhook entra a la cadena de controles.",
+            "en": "The JSON received by the webhook enters the chain of checks."
+          }
+        },
+        {
+          "id": "campos",
+          "step": 1,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "listcheck",
+          "label": {
+            "es": "¿Datos completos?",
+            "en": "Fields complete?"
+          },
+          "detail": {
+            "es": "Nombre, email y producto",
+            "en": "Name, email and product"
+          },
+          "info": {
+            "es": "Comprueba que existan nombre, email y producto. Un IF por regla mantiene el flujo fácil de leer y de modificar.",
+            "en": "Checks that name, email and product exist. One IF per rule keeps the workflow easy to read and to change."
+          }
+        },
+        {
+          "id": "e1",
+          "step": 1,
+          "lane": 1,
+          "kind": "output",
+          "tone": "fault",
+          "icon": "xcircle",
+          "label": {
+            "es": "Faltan datos",
+            "en": "Missing fields"
+          },
+          "detail": {
+            "es": "Respuesta de error",
+            "en": "Error response"
+          },
+          "info": {
+            "es": "Responde indicando qué campo falta.",
+            "en": "Returns which field is missing."
+          },
+          "data": {
+            "es": "{\n  \"ok\": false,\n  \"error\": \"faltan_datos\",\n  \"campos\": [\"email\"]\n}",
+            "en": "{\n  \"ok\": false,\n  \"error\": \"missing_fields\",\n  \"fields\": [\"email\"]\n}"
+          }
+        },
+        {
+          "id": "cantidad",
+          "step": 2,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "hash",
+          "label": {
+            "es": "¿Cantidad válida?",
+            "en": "Valid quantity?"
+          },
+          "detail": {
+            "es": "Entero mayor que 0",
+            "en": "Whole number above 0"
+          },
+          "info": {
+            "es": "Verifica que la cantidad sea un número entero mayor que 0.",
+            "en": "Checks that the quantity is a whole number greater than 0."
+          }
+        },
+        {
+          "id": "e2",
+          "step": 2,
+          "lane": 1,
+          "kind": "output",
+          "tone": "fault",
+          "icon": "xcircle",
+          "label": {
+            "es": "Cantidad inválida",
+            "en": "Invalid quantity"
+          },
+          "detail": {
+            "es": "Respuesta de error",
+            "en": "Error response"
+          },
+          "info": {
+            "es": "Rechaza cantidades vacías, negativas o con decimales.",
+            "en": "Rejects empty, negative or decimal quantities."
+          },
+          "data": {
+            "es": "{\n  \"ok\": false,\n  \"error\": \"cantidad_invalida\"\n}",
+            "en": "{\n  \"ok\": false,\n  \"error\": \"invalid_quantity\"\n}"
+          }
+        },
+        {
+          "id": "producto",
+          "step": 3,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "search",
+          "label": {
+            "es": "¿Existe el producto?",
+            "en": "Product exists?"
+          },
+          "detail": {
+            "es": "Sheets: Get Row",
+            "en": "Sheets: Get Row"
+          },
+          "info": {
+            "es": "Busca el SKU en la hoja de inventario. Si no aparece, el pedido no puede continuar.",
+            "en": "Looks up the SKU in the inventory sheet. If it isn't there, the order can't continue."
+          }
+        },
+        {
+          "id": "e3",
+          "step": 3,
+          "lane": 1,
+          "kind": "output",
+          "tone": "fault",
+          "icon": "xcircle",
+          "label": {
+            "es": "Producto inexistente",
+            "en": "Unknown product"
+          },
+          "detail": {
+            "es": "Respuesta de error",
+            "en": "Error response"
+          },
+          "info": {
+            "es": "Responde que el producto no existe.",
+            "en": "Returns that the product doesn't exist."
+          },
+          "data": {
+            "es": "{\n  \"ok\": false,\n  \"error\": \"producto_inexistente\"\n}",
+            "en": "{\n  \"ok\": false,\n  \"error\": \"unknown_product\"\n}"
+          }
+        },
+        {
+          "id": "stock",
+          "step": 4,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "box",
+          "label": {
+            "es": "¿Stock suficiente?",
+            "en": "Enough stock?"
+          },
+          "detail": {
+            "es": "Hoja de inventario",
+            "en": "Inventory sheet"
+          },
+          "info": {
+            "es": "Compara la cantidad pedida con las unidades disponibles.",
+            "en": "Compares the requested quantity with the available units."
+          }
+        },
+        {
+          "id": "alerta",
+          "step": 4,
+          "lane": 1,
+          "kind": "output",
+          "tone": "warn",
+          "icon": "alert",
+          "label": {
+            "es": "Alerta de stock",
+            "en": "Stock alert"
+          },
+          "detail": {
+            "es": "Email al equipo",
+            "en": "Email to the team"
+          },
+          "info": {
+            "es": "Avisa al equipo por email para reponer el producto.",
+            "en": "Emails the team so the product can be restocked."
+          }
+        },
+        {
+          "id": "aprobado",
+          "step": 5,
+          "lane": 0,
+          "kind": "output",
+          "icon": "checkcircle",
+          "label": {
+            "es": "Pedido aprobado",
+            "en": "Order approved"
+          },
+          "detail": {
+            "es": "Pasa a registro",
+            "en": "Moves on to recording"
+          },
+          "info": {
+            "es": "El pedido pasó todos los controles y sigue al registro.",
+            "en": "The order passed every check and moves on to recording."
+          }
+        }
+      ],
+      "edges": [
+        {
+          "from": "entrada",
+          "to": "campos"
+        },
+        {
+          "from": "campos",
+          "to": "e1",
+          "tone": "fault",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "campos",
+          "to": "cantidad",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "cantidad",
+          "to": "e2",
+          "tone": "fault",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "cantidad",
+          "to": "producto",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "producto",
+          "to": "e3",
+          "tone": "fault",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "producto",
+          "to": "stock",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "alerta",
+          "tone": "warn",
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        },
+        {
+          "from": "stock",
+          "to": "aprobado",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        }
+      ]
+    }
+  }
+}

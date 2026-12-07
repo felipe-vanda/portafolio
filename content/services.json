@@ -1,0 +1,322 @@
+[
+  {
+    "id": "n8n",
+    "icon": "flow",
+    "title": {
+      "es": "Automatización de procesos con n8n",
+      "en": "Process automation with n8n"
+    },
+    "description": {
+      "es": "Diseño y construyo flujos que conectan tus aplicaciones y ejecutan tareas sin intervención manual, con manejo de errores incluido.",
+      "en": "I design and build workflows that connect your apps and run tasks without manual work, with error handling built in."
+    },
+    "examples": {
+      "es": [
+        "Guardar cada respuesta de un formulario en una planilla y avisar al responsable",
+        "Derivar solicitudes según su tipo o su urgencia",
+        "Ejecutar procesos programados cada día o cada semana"
+      ],
+      "en": [
+        "Save every form response to a spreadsheet and notify the person in charge",
+        "Route requests by type or urgency",
+        "Run scheduled processes every day or every week"
+      ]
+    },
+    "tools": [
+      "n8n",
+      "JavaScript"
+    ],
+    "tone": "signal",
+    "flow": [
+      {
+        "icon": "file",
+        "label": {
+          "es": "Formulario",
+          "en": "Form"
+        }
+      },
+      {
+        "icon": "table",
+        "label": {
+          "es": "Planilla",
+          "en": "Sheet"
+        }
+      },
+      {
+        "icon": "mail",
+        "label": {
+          "es": "Aviso al responsable",
+          "en": "Owner alert"
+        }
+      }
+    ]
+  },
+  {
+    "id": "integraciones",
+    "icon": "link",
+    "title": {
+      "es": "Integraciones con APIs REST y webhooks",
+      "en": "REST API and webhook integrations"
+    },
+    "description": {
+      "es": "Hago que tus herramientas se comuniquen: recibo datos en tiempo real por webhooks, consulto APIs y transformo la información al formato que necesita cada sistema.",
+      "en": "I get your tools talking to each other: receiving real-time data through webhooks, calling APIs and reshaping information into the format each system expects."
+    },
+    "examples": {
+      "es": [
+        "Recibir pedidos o formularios desde tu sitio web",
+        "Pasar datos entre una tienda online, una planilla y un CRM",
+        "Convertir y limpiar datos en formato JSON"
+      ],
+      "en": [
+        "Receive orders or form submissions from your website",
+        "Move data between an online store, a spreadsheet and a CRM",
+        "Transform and clean JSON data"
+      ]
+    },
+    "tools": {
+      "es": [
+        "Webhooks",
+        "APIs REST",
+        "JSON"
+      ],
+      "en": [
+        "Webhooks",
+        "REST APIs",
+        "JSON"
+      ]
+    },
+    "tone": "info",
+    "flow": [
+      {
+        "icon": "globe",
+        "label": {
+          "es": "Tienda online",
+          "en": "Online store"
+        }
+      },
+      {
+        "icon": "link",
+        "label": {
+          "es": "Webhook y API",
+          "en": "Webhook and API"
+        }
+      },
+      {
+        "icon": "database",
+        "label": {
+          "es": "CRM",
+          "en": "CRM"
+        }
+      }
+    ]
+  },
+  {
+    "id": "sheets",
+    "icon": "table",
+    "title": {
+      "es": "Automatización de Google Sheets",
+      "en": "Google Sheets automation"
+    },
+    "description": {
+      "es": "Planillas que se completan, se validan y se mantienen ordenadas solas, para que tu equipo trabaje con datos confiables.",
+      "en": "Spreadsheets that fill themselves in, check their own data and stay organized, so your team works with reliable numbers."
+    },
+    "examples": {
+      "es": [
+        "Carga automática de registros desde otras herramientas",
+        "Controles de datos obligatorios, formatos y duplicados",
+        "Actualización de valores relacionados, como stock o estados"
+      ],
+      "en": [
+        "Automatic data entry from other tools",
+        "Checks for required fields, formats and duplicates",
+        "Automatic updates to related values such as stock or status"
+      ]
+    },
+    "tools": [
+      "Google Sheets",
+      "n8n"
+    ],
+    "tone": "run",
+    "flow": [
+      {
+        "icon": "refresh",
+        "label": {
+          "es": "Carga automática",
+          "en": "Auto import"
+        }
+      },
+      {
+        "icon": "shield",
+        "label": {
+          "es": "Controles",
+          "en": "Checks"
+        }
+      },
+      {
+        "icon": "table",
+        "label": {
+          "es": "Planilla al día",
+          "en": "Up-to-date sheet"
+        }
+      }
+    ]
+  },
+  {
+    "id": "pedidos-inventario",
+    "icon": "box",
+    "title": {
+      "es": "Sistemas de pedidos e inventario",
+      "en": "Order and inventory systems"
+    },
+    "description": {
+      "es": "Un circuito completo desde que entra un pedido hasta que se despacha: registro, control de stock, estado logístico y avisos.",
+      "en": "A complete pipeline from the moment an order comes in until it ships: recording, stock control, fulfillment status and alerts."
+    },
+    "examples": {
+      "es": [
+        "Alta de pedidos con una referencia única para cada uno",
+        "Descuento de stock en cada venta y alertas de faltantes",
+        "Seguimiento del estado de preparación y envío"
+      ],
+      "en": [
+        "Order intake with a unique reference for each order",
+        "Stock deducted on every sale, with shortage alerts",
+        "Picking and shipping status tracking"
+      ]
+    },
+    "tools": [
+      "n8n",
+      "Google Sheets",
+      "Webhooks"
+    ],
+    "tone": "warn",
+    "flow": [
+      {
+        "icon": "inbox",
+        "label": {
+          "es": "Pedido",
+          "en": "Order"
+        }
+      },
+      {
+        "icon": "box",
+        "label": {
+          "es": "Stock",
+          "en": "Stock"
+        }
+      },
+      {
+        "icon": "truck",
+        "label": {
+          "es": "Envío",
+          "en": "Shipping"
+        }
+      }
+    ]
+  },
+  {
+    "id": "notificaciones",
+    "icon": "mail",
+    "title": {
+      "es": "Notificaciones y alertas por email",
+      "en": "Email notifications and alerts"
+    },
+    "description": {
+      "es": "Avisos automáticos para tus clientes y para tu equipo cuando ocurre algo importante o cuando algo falla.",
+      "en": "Automatic messages for your customers and your team when something important happens, or when something fails."
+    },
+    "examples": {
+      "es": [
+        "Confirmaciones de pedido para clientes",
+        "Alertas internas por stock bajo o datos con errores",
+        "Resúmenes periódicos por correo"
+      ],
+      "en": [
+        "Order confirmations for customers",
+        "Internal alerts for low stock or invalid data",
+        "Scheduled email summaries"
+      ]
+    },
+    "tools": [
+      "Email",
+      "n8n"
+    ],
+    "tone": "signal",
+    "flow": [
+      {
+        "icon": "bolt",
+        "label": {
+          "es": "Evento",
+          "en": "Event"
+        }
+      },
+      {
+        "icon": "branch",
+        "label": {
+          "es": "Regla",
+          "en": "Rule"
+        }
+      },
+      {
+        "icon": "send",
+        "label": {
+          "es": "Email",
+          "en": "Email"
+        }
+      }
+    ]
+  },
+  {
+    "id": "dashboards",
+    "icon": "chart",
+    "title": {
+      "es": "Dashboards comerciales y reportes",
+      "en": "Sales dashboards and reports"
+    },
+    "description": {
+      "es": "Tableros que se actualizan solos con tus ventas, pedidos y stock, para decidir con datos sin armar reportes a mano.",
+      "en": "Dashboards that update themselves with your sales, orders and stock, so you can decide with data instead of building reports by hand."
+    },
+    "examples": {
+      "es": [
+        "Ventas por período y por producto",
+        "Pedidos por estado",
+        "Stock disponible y productos críticos"
+      ],
+      "en": [
+        "Sales by period and by product",
+        "Orders by status",
+        "Available stock and critical items"
+      ]
+    },
+    "tools": [
+      "Google Sheets"
+    ],
+    "tone": "info",
+    "flow": [
+      {
+        "icon": "table",
+        "label": {
+          "es": "Ventas",
+          "en": "Sales"
+        }
+      },
+      {
+        "icon": "sliders",
+        "label": {
+          "es": "Cálculos",
+          "en": "Calculations"
+        }
+      },
+      {
+        "icon": "chart",
+        "label": {
+          "es": "Dashboard",
+          "en": "Dashboard"
+        }
+      }
+    ]
+  }
+]

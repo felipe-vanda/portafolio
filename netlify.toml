@@ -1,0 +1,7 @@
+# Configuración para Netlify (se lee sola al conectar el repositorio).
+[build]
+  command = "node scripts/build.mjs && node scripts/check.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
