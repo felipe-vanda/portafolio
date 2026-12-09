@@ -53,7 +53,8 @@
     "project": "Proyecto",
     "expected": "Esperado",
     "simulationNote": "Simulación con datos de ejemplo",
-    "simulationText": "Ver la simulación como texto"
+    "simulationText": "Ver la simulación como texto",
+    "watchVideo": "Ver el video"
   },
   "status": {
     "in-progress": "En desarrollo",
@@ -90,7 +91,12 @@
   "video": {
     "play": "Reproducir: {title}",
     "soon": "Video en preparación",
-    "loadsFrom": "El video se carga desde {provider} al reproducirlo."
+    "loadsFrom": "El video se carga desde {provider} al reproducirlo.",
+    "badge": "Video · {duration}"
+  },
+  "gallery": {
+    "enlarge": "Ampliar: {caption}",
+    "close": "Cerrar"
   },
   "form": {
     "name": "Nombre",
@@ -120,7 +126,9 @@
     "errMessage": "Cuéntame un poco más: al menos 20 caracteres.",
     "errSummary": "Revisa los campos marcados.",
     "subject": "Nueva consulta desde el portafolio",
-    "mailSubject": "Consulta por automatización"
+    "mailSubject": "Consulta por automatización",
+    "previewTitle": "Vista previa: desde acá el formulario no envía",
+    "previewText": "Con el sitio publicado en Netlify, cada mensaje llega a {email}."
   },
   "channels": {
     "email": "Email",
@@ -128,7 +136,8 @@
     "workana": "Workana",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "viewProfile": "Ver perfil"
   },
   "notFound": {
     "title": "Página no encontrada",

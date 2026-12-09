@@ -300,6 +300,22 @@ export async function build({ quiet = false } = {}) {
   }
   writeFile(path.join(DIST, 'robots.txt'), robots);
 
+  // Redirecciones (Netlify y Cloudflare Pages): las direcciones viejas de un proyecto ("previousSlugs")
+  // llevan a la actual, así no se rompen los enlaces que ya se compartieron.
+  const redirects = [];
+  for (const project of projects) {
+    for (const lang of site.languages) {
+      const target = `${basePath}${paths.project(lang, project)}`;
+      const old = project.previousSlugs?.[lang] ?? [];
+      for (const slug of Array.isArray(old) ? old : [old]) {
+        const from = `${basePath}${paths.project(lang, { ...project, slug })}`;
+        if (from === target) continue;
+        redirects.push(`${from} ${target} 301`, `${from.replace(/\/$/, '')} ${target} 301`, `${from}index.html ${target} 301`);
+      }
+    }
+  }
+  if (redirects.length) writeFile(path.join(DIST, '_redirects'), `# Generado por scripts/build.mjs a partir de "previousSlugs".\n${redirects.join('\n')}\n`);
+
   // Avisos de configuración pendiente
   const form = resolveForm(site);
   if (form.provider === 'none')

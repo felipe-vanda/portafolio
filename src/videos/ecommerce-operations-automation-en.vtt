@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.470
+Your business should scale.
+
+2
+00:00:03.200 --> 00:00:05.020
+Not your manual workload.
+
+3
+00:00:10.750 --> 00:00:14.070
+One connected system. Automated operations.
+
+4
+00:00:15.400 --> 00:00:19.300
+Meet the system: four n8n workflows, working as one.
+
+5
+00:00:20.700 --> 00:00:23.060
+Every order is checked before it counts.
+
+6
+00:00:23.500 --> 00:00:25.942
+Duplicates, quantity and stock are verified,
+
+7
+00:00:25.942 --> 00:00:29.660
+the sale is registered, and the customer gets a confirmation email.
+
+8
+00:00:30.400 --> 00:00:32.470
+Here it is, running in the demo environment.
+
+9
+00:00:34.700 --> 00:00:36.340
+Stock updates itself.
+
+10
+00:00:36.500 --> 00:00:38.430
+Each sale is deducted automatically,
+
+11
+00:00:38.430 --> 00:00:41.860
+and when a product reaches its reorder point, an alert goes out.
+
+12
+00:00:44.400 --> 00:00:46.670
+Customers always know where their order is.
+
+13
+00:00:47.300 --> 00:00:50.882
+Update a status once, and the right email goes out on its own:
+
+14
+00:00:50.882 --> 00:00:53.250
+confirmed, preparing, shipped, delivered.
+
+15
+00:00:55.200 --> 00:00:57.530
+Problems get caught, not processed.
+
+16
+00:00:57.600 --> 00:01:01.290
+Invalid, duplicate or out-of-stock orders are logged for review.
+
+17
+00:01:01.800 --> 00:01:04.010
+And if a workflow fails, you get an alert.
+
+18
+00:01:05.000 --> 00:01:07.100
+Know your numbers. Every day.
+
+19
+00:01:07.400 --> 00:01:10.537
+Revenue, profit, margin, orders and best-sellers,
+
+20
+00:01:10.537 --> 00:01:13.610
+in a daily report and a Looker Studio dashboard.
+
+21
+00:01:17.100 --> 00:01:19.250
+Familiar tools, properly connected.
+
+22
+00:01:19.300 --> 00:01:22.309
+n8n runs the logic, Google Sheets holds the data,
+
+23
+00:01:22.309 --> 00:01:26.300
+Gmail handles communication, and Looker Studio shows the results.
+
+24
+00:01:26.400 --> 00:01:31.570
+Less manual work, connected operations, reliable data, and clear visibility.
+
+25
+00:01:32.500 --> 00:01:34.990
+Business automation and systems integration.
+
+26
+00:01:35.600 --> 00:01:37.320
+Let’s build smarter operations.

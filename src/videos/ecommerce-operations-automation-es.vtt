@@ -1,0 +1,105 @@
+WEBVTT
+
+1
+00:00:00.800 --> 00:00:02.477
+Tu negocio debería escalar.
+
+2
+00:00:03.200 --> 00:00:05.137
+No tu carga de trabajo manual.
+
+3
+00:00:10.750 --> 00:00:14.513
+Un sistema conectado. Operaciones automatizadas.
+
+4
+00:00:15.400 --> 00:00:20.650
+Este es el sistema: cuatro workflows de n8n que trabajan como uno solo.
+
+5
+00:00:20.700 --> 00:00:23.350
+Cada pedido se valida antes de registrarse.
+
+6
+00:00:23.400 --> 00:00:25.880
+Se verifican duplicados, cantidad y stock,
+
+7
+00:00:25.880 --> 00:00:29.837
+se registra la venta y el cliente recibe la confirmación por email.
+
+8
+00:00:30.400 --> 00:00:33.077
+Aquí lo ves funcionando en el entorno de demostración.
+
+9
+00:00:34.700 --> 00:00:36.550
+El stock se actualiza solo.
+
+10
+00:00:36.600 --> 00:00:38.728
+Cada venta se descuenta automáticamente y,
+
+11
+00:00:38.728 --> 00:00:42.325
+cuando un producto llega a su punto de reposición, se envía una alerta.
+
+12
+00:00:44.400 --> 00:00:47.350
+Tus clientes siempre saben dónde está su pedido.
+
+13
+00:00:47.400 --> 00:00:51.512
+Actualizas el estado una vez y el email correcto sale solo:
+
+14
+00:00:51.512 --> 00:00:54.788
+confirmado, en preparación, enviado, entregado.
+
+15
+00:00:55.200 --> 00:00:57.850
+Los problemas se detectan, no se procesan.
+
+16
+00:00:57.900 --> 00:01:02.558
+Los pedidos inválidos, duplicados o sin stock quedan registrados para revisión.
+
+17
+00:01:02.608 --> 00:01:05.141
+Y si un workflow falla, recibes una alerta.
+
+18
+00:01:05.200 --> 00:01:07.617
+Conoce tus números, todos los días.
+
+19
+00:01:07.700 --> 00:01:11.987
+Facturación, beneficio, margen, pedidos y productos más vendidos,
+
+20
+00:01:11.987 --> 00:01:15.483
+en un reporte diario y un dashboard de Looker Studio.
+
+21
+00:01:16.500 --> 00:01:18.717
+Herramientas conocidas, bien conectadas.
+
+22
+00:01:18.767 --> 00:01:22.730
+n8n ejecuta la lógica, Google Sheets guarda los datos,
+
+23
+00:01:22.730 --> 00:01:27.281
+Gmail envía los emails y Looker Studio muestra los resultados.
+
+24
+00:01:27.331 --> 00:01:32.738
+Menos trabajo manual, operaciones conectadas, datos confiables y visibilidad clara.
+
+25
+00:01:32.788 --> 00:01:35.523
+Automatización empresarial e integración de sistemas.
+
+26
+00:01:35.573 --> 00:01:38.105
+Construyamos operaciones más inteligentes.

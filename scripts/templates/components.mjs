@@ -148,9 +148,24 @@ export function videoCard(ctx, video) {
       <div class="video__placeholder">${pilot('play')}<p>${ui.video.soon}</p></div>
     </div>`;
   } else if (isFile) {
-    const src = ctx.url(`assets/videos/${video.src}`);
-    const poster = video.poster ? ctx.url(`assets/img/${video.poster}`) : '';
-    frame = html`<div class="video__frame"><video controls preload="none" playsinline${raw(poster ? ` poster="${esc(poster)}"` : '')}><source src="${src}"${raw(video.type ? ` type="${esc(video.type)}"` : '')}></video></div>`;
+    // Video propio: se sirve desde el sitio, con portada, subtítulos y un botón de reproducción propio.
+    const file = t(video.src);
+    const src = ctx.url(`assets/videos/${file}`);
+    const posterFile = t(video.poster);
+    const poster = posterFile ? ctx.url(`assets/img/${posterFile}`) : '';
+    const type = video.type ?? (/\.mp4$/i.test(file) ? 'video/mp4' : /\.webm$/i.test(file) ? 'video/webm' : '');
+    const captions = t(video.captions);
+    const size = video.width && video.height ? ` width="${Number(video.width)}" height="${Number(video.height)}"` : '';
+    frame = html`<div class="video__frame video__frame--file">
+      <video controls preload="none" playsinline${raw(size)}${raw(poster ? ` poster="${esc(poster)}"` : '')} data-video-file>
+        <source src="${src}"${raw(type ? ` type="${esc(type)}"` : '')}>
+        ${captions?.src ? html`<track kind="captions" src="${ctx.url(`assets/videos/${captions.src}`)}" srclang="${captions.srclang}" label="${captions.label}">` : ''}
+      </video>
+      <button class="video__play video__play--file" type="button" data-play-file aria-label="${fmt(ui.video.play, { title })}" hidden>
+        <span class="video__button">${pilot('play')}</span>
+        ${video.duration ? html`<span class="video__time">${video.duration}</span>` : ''}
+      </button>
+    </div>`;
   } else {
     const poster = video.poster ? ctx.url(`assets/img/${video.poster}`) : provider.poster?.(video.id) ?? '';
     frame = html`<div class="video__frame">
@@ -160,12 +175,24 @@ export function videoCard(ctx, video) {
       </button>
     </div>`;
   }
-  return html`<article class="${cx('video', !ready && 'video--soon')}">
+  const meta = t(video.meta);
+  return html`<article class="${cx('video', !ready && 'video--soon', isFile && 'video--file')}">
   ${frame}
   <h3 class="video__title">${title}</h3>
   ${description ? html`<p class="video__desc">${description}</p>` : ''}
+  ${meta ? html`<p class="video__meta">${meta}</p>` : ''}
   ${ready && provider ? html`<p class="video__note">${fmt(ui.video.loadsFrom, { provider: provider.name })}</p>` : ''}
 </article>`;
+}
+
+/** Primer video propio (archivo) de un proyecto: lo usan la tarjeta de inicio y los datos estructurados. */
+export function projectVideo(project) {
+  for (const s of project.sections ?? []) {
+    if (s.type !== 'videos') continue;
+    const video = (s.items ?? []).find((v) => v.provider === 'file' && v.src);
+    if (video) return video;
+  }
+  return null;
 }
 
 // ---------- Contacto ----------
@@ -179,7 +206,7 @@ export function channelList(ctx) {
     items.push({ icon: 'mail', name: ui.channels.email, value: site.person.email, href: `mailto:${site.person.email}` });
   }
   const profile = (key, iconName) => {
-    if (links[key]) items.push({ icon: iconName, name: ui.channels[key], value: clean(links[key]), href: links[key], external: true });
+    if (links[key]) items.push({ icon: iconName, name: ui.channels[key], value: ui.channels.viewProfile || clean(links[key]), href: links[key], external: true });
   };
   profile('upwork', 'briefcase');
   profile('workana', 'briefcase');
@@ -206,6 +233,8 @@ export function resolveForm(site) {
     return { provider, endpoint: `https://formspree.io/f/${cfg.formspreeFormId}`, email };
   if (provider === 'n8n' && cfg.n8nWebhookUrl) return { provider, endpoint: cfg.n8nWebhookUrl, email };
   if (provider === 'netlify') return { provider, endpoint: '/', email };
+  // Vista previa: el formulario se ve igual que en Netlify, pero no envía y lo explica.
+  if (provider === 'preview') return { provider, endpoint: '/', email };
   if (email) return { provider: 'mailto', endpoint: `mailto:${email}`, email };
   return { provider: 'none', endpoint: '', email };
 }
@@ -222,9 +251,10 @@ export function contactForm(ctx) {
     hidden.push(html`<input type="hidden" name="subject" value="${f.subject}">`);
     hidden.push(html`<input type="hidden" name="from_name" value="${site.person.name}">`);
   }
-  if (form.provider === 'netlify') hidden.push(html`<input type="hidden" name="form-name" value="contacto">`);
+  const netlify = form.provider === 'netlify' || form.provider === 'preview';
+  if (netlify) hidden.push(html`<input type="hidden" name="form-name" value="contacto">`);
   const action = form.provider === 'none' ? '' : form.endpoint;
-  const netlifyAttrs = form.provider === 'netlify' ? ' name="contacto" data-netlify="true" netlify-honeypot="website"' : '';
+  const netlifyAttrs = netlify ? ' name="contacto" data-netlify="true" netlify-honeypot="website"' : '';
   const submitLabel = form.provider === 'mailto' ? f.submitMailto : f.submit;
   return html`<form class="form" data-form data-provider="${form.provider}" data-email="${form.email}" data-key="${form.key ?? ''}" data-lang="${ctx.lang}"
   data-msg="${JSON.stringify({
@@ -240,6 +270,8 @@ export function contactForm(ctx) {
     errorTitle: f.errorTitle,
     errorText: form.email ? fmt(f.errorTextEmail, { email: form.email }) : f.errorText,
     notConfigured: f.notConfigured,
+    previewTitle: f.previewTitle,
+    previewText: f.previewText,
     subject: f.subject,
     mailSubject: f.mailSubject,
   })}"

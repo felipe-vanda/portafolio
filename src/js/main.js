@@ -1276,6 +1276,69 @@
     iframe.focus();
   });
 
+  /* ---------- Videos propios: botón grande sobre la portada; un solo video sonando a la vez ---------- */
+  $$('[data-play-file]').forEach(function (btn) {
+    var video = btn.parentNode.querySelector('video');
+    if (!video) return;
+    btn.hidden = false;
+    video.removeAttribute('controls');
+    function showButton(show) {
+      btn.hidden = !show;
+      if (show) video.removeAttribute('controls'); else video.setAttribute('controls', '');
+    }
+    btn.addEventListener('click', function () {
+      showButton(false);
+      var played = video.play();
+      if (played && played.catch) played.catch(function () { /* el navegador bloqueó la reproducción: quedan los controles */ });
+      video.focus();
+    });
+    video.addEventListener('play', function () {
+      showButton(false);
+      $$('video').forEach(function (other) { if (other !== video && !other.paused) other.pause(); });
+    });
+    video.addEventListener('ended', function () { showButton(true); });
+  });
+
+  /* ---------- Capturas: se amplían en la misma página (sin JavaScript abren la imagen) ---------- */
+  var lightbox = null;
+  function openLightbox(link) {
+    if (!lightbox) {
+      lightbox = document.createElement('dialog');
+      lightbox.className = 'lightbox';
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'lightbox__close';
+      close.setAttribute('aria-label', (link.closest('[data-lightbox-close]') || link).getAttribute('data-lightbox-close') || 'Close');
+      close.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+      var figure = document.createElement('figure');
+      figure.className = 'lightbox__figure';
+      var img = document.createElement('img');
+      var cap = document.createElement('figcaption');
+      cap.className = 'lightbox__caption';
+      figure.appendChild(img);
+      figure.appendChild(cap);
+      lightbox.appendChild(close);
+      lightbox.appendChild(figure);
+      document.body.appendChild(lightbox);
+      close.addEventListener('click', function () { lightbox.close(); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox || e.target === figure) lightbox.close(); });
+    }
+    var source = link.querySelector('img');
+    var caption = link.closest('figure') ? link.closest('figure').querySelector('figcaption') : null;
+    var big = lightbox.querySelector('img');
+    big.src = link.getAttribute('href');
+    big.alt = source ? source.alt : '';
+    lightbox.querySelector('figcaption').textContent = caption ? caption.textContent : '';
+    lightbox.showModal();
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest('[data-lightbox]');
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (typeof HTMLDialogElement !== 'function') return;
+    e.preventDefault();
+    openLightbox(link);
+  });
+
   /* ---------- Copiar código ---------- */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-copy]');
@@ -1438,7 +1501,12 @@
         showStatus('error', msg.errorTitle, msg.notConfigured);
         return;
       }
-      if (provider === 'mailto') {
+      // Vista previa fuera del hosting real: no hay a dónde enviar, así que se avisa sin simular un envío.
+      if (provider === 'preview') {
+        showStatus('info', msg.previewTitle, (msg.previewText || '').replace('{email}', form.getAttribute('data-email')));
+        return;
+      }
+      function openMail() {
         var lines = [v.message, '', '— ' + v.name, v.email];
         if (v.company) lines.push(v.company);
         if (v.topic) lines.push(v.topic);
@@ -1447,6 +1515,9 @@
           '&body=' + encodeURIComponent(lines.join('\n'));
         window.location.href = href;
         showStatus('info', msg.mailtoTitle, (msg.mailtoText || '').replace('{email}', form.getAttribute('data-email')));
+      }
+      if (provider === 'mailto') {
+        openMail();
         return;
       }
 
@@ -1456,7 +1527,9 @@
         attempted = false;
         showStatus('success', msg.successTitle, msg.successText);
       }, function () {
-        showStatus('error', msg.errorTitle, msg.errorText);
+        // Netlify Forms solo existe si el sitio está publicado en Netlify: en otro hosting, el mensaje sale por email.
+        if (provider === 'netlify' && form.getAttribute('data-email')) openMail();
+        else showStatus('error', msg.errorTitle, msg.errorText);
       }).then(function () { setBusy(false); });
     });
   }

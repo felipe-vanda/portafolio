@@ -75,6 +75,7 @@ El orden de la lista es el orden en la página. Los títulos también aparecen c
 | `order` | Posición en la lista (1 aparece primero) |
 | `draft` | `true` lo oculta del sitio |
 | `slug` | Parte de la URL en cada idioma |
+| `previousSlugs` | Opcional: direcciones viejas, por ejemplo `{ "es": ["sistema-pedidos-inventario"], "en": ["order-inventory-system"] }`. Si cambias un `slug` después de publicar, agrega aquí el anterior: Netlify redirige automáticamente a la nueva dirección y no se rompen los enlaces compartidos |
 | `status` | `"in-progress"` (En desarrollo) o `"completed"` (Completado). Se muestra como un indicador en la tarjeta y en la página |
 | `year` | Año del proyecto |
 | `type` | Por ejemplo "Proyecto de portafolio". Si es un trabajo real para un cliente, puedes indicarlo aquí |
@@ -82,6 +83,9 @@ El orden de la lista es el orden en la página. Los títulos también aparecen c
 | `company` | Opcional: `{ "name": "NEXORA Real Estate", "note": { "es": "empresa ficticia", "en": "fictional company" } }`. Si la empresa es ficticia, dilo siempre en `note` |
 | `category` | Opcional: el área del proyecto, por ejemplo "CRM, automatización comercial e IA" |
 | `seo` | Título y descripción para buscadores (opcional) |
+| `ogImage` | Opcional: imagen para redes del proyecto, 1200 × 630, guardada en `src/img/`. Ejemplo: `{ "es": "og-ecommerce-es.jpg", "en": "og-ecommerce-en.jpg" }`. Sin este campo se usa la imagen general del sitio |
+| `facts` | Opcional: datos extra para el cuadro de la cabecera del caso, por ejemplo `[{ "label": { "es": "Workflows", "en": "Workflows" }, "value": { "es": "4 en n8n", "en": "4 in n8n" } }]` |
+| `card` | Opcional: tarjeta de inicio con imagen en lugar de miniatura. `{ "image": { "es": "ecommerce/poster-es.jpg", "en": "ecommerce/poster-en.jpg" }, "width": 1280, "height": 720, "video": "video" }`. `video` es el `id` de la sección de video: la tarjeta muestra la duración y el botón "Ver el video" |
 | `stack` | Herramientas usadas: una lista, o `{ "es": [...], "en": [...] }` si algún nombre cambia según el idioma |
 | `cover` | Opcional: `"leads"` usa la portada animada de prospectos (consultas que se clasifican en Hot, Warm y Cold). Sin `cover`, la miniatura es un diagrama |
 | `coverDiagram` | Qué diagrama se usa como miniatura en la tarjeta (cuando no hay `cover`) |
@@ -97,7 +101,7 @@ El orden de la lista es el orden en la página. Los títulos también aparecen c
 | `list` | `items`: lista de textos | Objetivos, decisiones técnicas, resultados verificables |
 | `diagram` | `diagram`: id del diagrama, `caption` | Un flujo dibujado |
 | `modules` | `items`: `icon`, `title`, `body`, `uses` | Partes del sistema |
-| `code` | `intro`, `blocks`: `label`, `language`, `code` | Ejemplos JSON o de código |
+| `code` | `intro`, `blocks`: `label`, `language`, `code`, y `"layout": "pair"` para mostrar dos bloques lado a lado | Ejemplos JSON o de código |
 | `videos` | `intro`, `items`: ver abajo | Demostraciones en video |
 | `leadflow` | `stages`, `leads`, `labels` | Simulación del recorrido de cada consulta por los controles hasta el CRM |
 | `scoring` | `criteria`, `thresholds`, `classes`, `note` | Simulador de puntaje con controles deslizantes (Hot, Warm, Cold) |
@@ -106,7 +110,7 @@ El orden de la lista es el orden en la página. Los títulos también aparecen c
 | `stack` | `items`: `icon`, `name`, `role` | Tecnologías y para qué se usa cada una |
 | `benefits` | `intro`, `items`: `icon`, `title`, `text` | Beneficios esperados (llevan la etiqueta "Esperado") |
 | `roadmap` | `intro`, `items`: `workflow`, `title`, `status` | Estado de cada función: ver "Actualizar el avance de un proyecto" |
-| `gallery` | `intro`, `items`, `resources` | Capturas reales y documentación técnica |
+| `gallery` | `intro`, `items`, `resources` | Capturas reales y documentación técnica. Al tocar una captura se amplía en la misma página |
 
 Todas las secciones llevan `id` (el ancla en la URL) y `title`. El proyecto `content/projects/gestion-leads.json` tiene un ejemplo completo de cada tipo nuevo.
 
@@ -117,7 +121,7 @@ Las secciones `leadflow`, `pipeline`, `sequence` y `scoring` muestran siempre el
 Todo se cambia en el JSON del proyecto, sin tocar el diseño:
 
 - **Estado de cada función**: en la sección `roadmap`, cambia `status` de cada elemento a `"planned"` (Planificado), `"in-progress"` (En desarrollo) o `"done"` (Listo). La barra y el resumen ("2 de 11 funciones listas…") se calculan solos. `workflow` es el número del workflow (0 para las funciones que abarcan todos).
-- **Capturas**: en la sección `gallery`, completa `src` de cada elemento con el nombre de la imagen guardada en `src/img/` (por ejemplo `"src": "img/leads-workflow-1.png"`) y su texto alternativo en `alt`. Mientras `src` esté vacío se muestra "Captura en preparación".
+- **Capturas**: guarda la imagen en `src/img/` y en la sección `gallery` completa `src` con su ruta publicada (por ejemplo, para `src/img/leads-workflow-1.png`, `"src": "assets/img/leads-workflow-1.png"`), su texto alternativo en `alt` y su tamaño en `width` y `height` (en píxeles). Opcional: `"layout": "wide"` para capturas de pantalla completa (ocupan dos columnas) o `"layout": "top"` para capturas altas, que se recortan desde arriba. Mientras `src` esté vacío se muestra "Captura en preparación".
 - **Documentación**: en `gallery.resources`, completa `url` (un enlace a GitHub, Notion o un PDF). Sin `url` aparece como "Próximamente".
 - **Video de demostración**: en la sección `videos`, completa `id` (ver "Videos" más abajo).
 - **Proyecto terminado**: cambia `status` del proyecto a `"completed"` y revisa los textos que hablan en futuro ("se espera", "planificado"). Agrega resultados solo cuando los hayas medido.
@@ -251,6 +255,32 @@ En una sección `videos`, cada video:
 | `vimeo` | `vimeo.com/ESTE-NÚMERO` |
 | `loom` | `loom.com/share/ESTE-ID` |
 | `file` | Usa `"src": "demo.mp4"` en lugar de `id` y pon el archivo en `src/videos/`. Opcional: `"poster": "portada.jpg"` en `src/img/` |
+
+### Video propio (archivo)
+
+Con `"provider": "file"` el video se sirve desde el mismo sitio, con portada, subtítulos y un botón de reproducción propio. Ejemplo (el del caso de e-commerce):
+
+```json
+{
+  "provider": "file",
+  "src": { "es": "ecommerce-operations-automation-es.mp4", "en": "ecommerce-operations-automation-en.mp4" },
+  "poster": { "es": "ecommerce/poster-es.jpg", "en": "ecommerce/poster-en.jpg" },
+  "captions": {
+    "es": { "src": "ecommerce-operations-automation-es.vtt", "srclang": "es", "label": "Español" },
+    "en": { "src": "ecommerce-operations-automation-en.vtt", "srclang": "en", "label": "English" }
+  },
+  "width": 1920, "height": 1080,
+  "duration": "1:39",
+  "uploadDate": "2026-12-06",
+  "title": { "es": "…", "en": "…" },
+  "description": { "es": "…", "en": "…" },
+  "meta": { "es": "Duración: 1:39 · Con subtítulos en español", "en": "Length: 1:39 · With English captions" }
+}
+```
+
+- El video (`.mp4`) y los subtítulos (`.vtt`) van en `src/videos/`; la portada, en `src/img/`.
+- Comprime el video antes de subirlo (H.264, unos 10 a 25 MB por minuto y medio): Netlify lo sirve sin problema y carga rápido en el celular. Con ffmpeg: `ffmpeg -i original.mp4 -c:v libx264 -preset veryfast -crf 26 -c:a aac -b:a 128k -movflags +faststart video.mp4`.
+- `duration` se muestra sobre el botón y en la tarjeta de inicio; junto con `uploadDate` y la portada se usa en los datos para buscadores (VideoObject).
 
 Mientras `id` esté vacío, el video aparece como "en preparación". El reproductor de YouTube, Vimeo o Loom se carga recién cuando el visitante hace clic, así la página sigue siendo liviana. Para YouTube se usa el modo de privacidad mejorada (`youtube-nocookie.com`).
 

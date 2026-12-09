@@ -1,8 +1,9 @@
 // Página de inicio (una por idioma).
-import { html, raw, inline, esc } from '../lib/html.mjs';
+import { html, raw, inline, esc, cx } from '../lib/html.mjs';
+import { fmt } from '../lib/i18n.mjs';
 import { renderDiagramSvg } from '../lib/diagram.mjs';
 import { layout } from './layout.mjs';
-import { pilot, lamp, tagList, button, titleBlock, channelList, contactForm, paragraphs, highlightJson } from './components.mjs';
+import { pilot, lamp, tagList, button, titleBlock, channelList, contactForm, paragraphs, highlightJson, projectVideo } from './components.mjs';
 import { icon } from '../lib/icons.mjs';
 import { projectCover, projectStack } from './project.mjs';
 import { statusPill } from './case-sections.mjs';
@@ -318,16 +319,26 @@ function projects(ctx) {
     <div class="projects">
       ${content.projects.map((p, i) => {
         const href = ctx.url(ctx.paths.project(lang, p));
-        const cover = projectCover(ctx, p, `mini-${p.id}`);
-        return html`<article class="${`project project--${p.cover ?? 'diagram'}`}">
-        <a class="project__visual sheet" href="${href}" tabindex="-1" aria-hidden="true" style="view-transition-name: pv-${p.id}">${cover}</a>
+        // Tarjeta con imagen (por ejemplo, la portada del video) o con la miniatura animada del proyecto.
+        const image = p.card?.image ? t(p.card.image) : '';
+        const video = projectVideo(p);
+        const videoHref = video && p.card?.video ? `${href}#${t(p.card.video)}` : '';
+        const kind = image ? 'image' : p.cover ?? 'diagram';
+        const visual = image
+          ? html`<a class="project__visual project__visual--image" href="${videoHref || href}" tabindex="-1" aria-hidden="true"><img src="${ctx.url(`assets/img/${image}`)}" alt=""${raw(p.card.width ? ` width="${Number(p.card.width)}" height="${Number(p.card.height)}"` : '')} loading="lazy" decoding="async">${videoHref && video.duration ? html`<span class="project__badge">${icon('play', { size: 14 })}<span>${fmt(ui.video.badge, { duration: video.duration })}</span></span>` : ''}</a>`
+          : html`<a class="project__visual sheet" href="${href}" tabindex="-1" aria-hidden="true" style="view-transition-name: pv-${p.id}">${projectCover(ctx, p, `mini-${p.id}`)}</a>`;
+        return html`<article class="${cx('project', `project--${kind}`, p.status === 'completed' && 'project--completed')}">
+        ${visual}
         <div class="project__body">
           <p class="project__meta"><span class="project__num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>${statusPill(ctx, p.status)}<span>${t(p.type)}, ${p.year}</span></p>
           <h3 class="project__title" style="view-transition-name: pt-${p.id}"><a href="${href}">${t(p.title)}</a></h3>
           ${p.company ? html`<p class="project__company">${p.company.name} <span>(${t(p.company.note)})</span>${p.category ? html`<span class="project__category">${t(p.category)}</span>` : ''}</p>` : ''}
           <p class="project__summary">${t(p.summary)}</p>
           ${tagList(projectStack(ctx, p))}
-          ${button(href, ui.common.viewCaseStudy, { variant: 'secondary' })}
+          <div class="project__actions">
+            ${button(href, ui.common.viewCaseStudy, { variant: 'secondary' })}
+            ${videoHref ? button(videoHref, ui.common.watchVideo, { variant: 'text', iconName: 'play' }) : ''}
+          </div>
         </div>
       </article>`;
       })}

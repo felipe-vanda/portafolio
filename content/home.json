@@ -312,6 +312,8 @@
       "es": [
         "n8n",
         "Google Sheets",
+        "Gmail",
+        "Looker Studio",
         "Webhooks",
         "APIs REST",
         "JSON",
@@ -320,6 +322,8 @@
       "en": [
         "n8n",
         "Google Sheets",
+        "Gmail",
+        "Looker Studio",
         "Webhooks",
         "REST APIs",
         "JSON",
@@ -358,7 +362,7 @@
         "card": "order"
       },
       {
-        "number": 4,
+        "number": 3,
         "from": 0,
         "unit": {
           "es": "controles",
@@ -369,8 +373,8 @@
           "en": "Nothing is saved unchecked."
         },
         "text": {
-          "es": "Datos completos, cantidad válida, producto existente y stock suficiente. Si algo falla, el pedido se frena y la respuesta explica el motivo.",
-          "en": "Complete data, a valid quantity, an existing product and enough stock. If something fails, the order stops and the reply explains why."
+          "es": "Que no sea un pedido duplicado, que la cantidad sea válida y que haya stock suficiente. Si algo falla, el pedido se frena y queda registrado con el motivo.",
+          "en": "Not a duplicate order, a valid quantity and enough stock. If something fails, the order stops and is logged with the reason."
         },
         "focus": [
           "validar",
@@ -423,8 +427,8 @@
           "en": "Customer and team, in the loop."
         },
         "text": {
-          "es": "El cliente recibe la confirmación por email y, si el stock no alcanza, el equipo recibe una alerta para reponer a tiempo.",
-          "en": "The customer gets an email confirmation and, if stock runs short, the team gets an alert to restock in time."
+          "es": "El cliente recibe la confirmación por email y, cuando un producto llega a su punto de reposición, el equipo recibe una alerta para reponer a tiempo.",
+          "en": "The customer gets an email confirmation and, when a product reaches its reorder point, the team gets an alert to restock in time."
         },
         "focus": [
           "notificar",
@@ -450,8 +454,8 @@
           "en": "Reports, always up to date."
         },
         "text": {
-          "es": "Cada pedido actualiza el dashboard de ventas y stock. Cuando quieras ver cómo va el negocio, ya está armado.",
-          "en": "Every order updates the sales and stock dashboard. Whenever you want to see how the business is doing, it is already there."
+          "es": "Cada venta alimenta un dashboard en Looker Studio y un reporte diario llega por email. Cuando quieras ver cómo va el negocio, ya está armado.",
+          "en": "Every sale feeds a Looker Studio dashboard and a daily report arrives by email. Whenever you want to see how the business is doing, it is already there."
         },
         "focus": [
           "dashboard"
@@ -485,15 +489,13 @@
         },
         "items": {
           "es": [
-            "Datos completos",
+            "Pedido no duplicado",
             "Cantidad válida",
-            "Producto existente",
             "Stock suficiente"
           ],
           "en": [
-            "Complete data",
+            "Not a duplicate",
             "Valid quantity",
-            "Product exists",
             "Enough stock"
           ]
         }
@@ -1344,8 +1346,8 @@
           "en": "Tools"
         },
         "value": {
-          "es": "n8n, Google Sheets, webhooks, APIs REST, JSON, JavaScript",
-          "en": "n8n, Google Sheets, webhooks, REST APIs, JSON, JavaScript"
+          "es": "n8n, Google Sheets, Gmail, Looker Studio, webhooks, APIs REST, JSON, JavaScript",
+          "en": "n8n, Google Sheets, Gmail, Looker Studio, webhooks, REST APIs, JSON, JavaScript"
         }
       }
     ]

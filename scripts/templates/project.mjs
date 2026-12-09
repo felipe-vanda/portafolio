@@ -30,14 +30,16 @@ const SECTION_RENDERERS = {
     )}</ul>`;
   },
   code(ctx, s) {
+    // layout "pair": dos bloques lado a lado con la misma altura.
     return html`${s.intro ? html`<p class="case-section__intro">${ctx.t(s.intro)}</p>` : ''}
-    <div class="code-group">${s.blocks.map((b) =>
+    <div class="${cx('code-group', s.layout === 'pair' && 'code-group--pair')}">${s.blocks.map((b) =>
       codeBlock(ctx, { label: ctx.t(b.label), language: b.language ?? 'text', code: ctx.t(b.code) })
     )}</div>`;
   },
   videos(ctx, s) {
+    const items = s.items ?? [];
     return html`${s.intro ? html`<p class="case-section__intro">${ctx.t(s.intro)}</p>` : ''}
-    <div class="videos">${s.items.map((v) => videoCard(ctx, v))}</div>`;
+    <div class="${cx('videos', items.length === 1 && 'videos--single')}">${items.map((v) => videoCard(ctx, v))}</div>`;
   },
 };
 
@@ -82,6 +84,8 @@ export function projectPage(ctx, project) {
   const facts = [
     ...(project.company ? [{ label: ui.common.company, value: html`<span class="case__company">${project.company.name}<span class="case__note">${t(project.company.note)}</span></span>` }] : []),
     ...(project.category ? [{ label: ui.common.category, value: t(project.category) }] : []),
+    // Datos propios del proyecto (por ejemplo, cuántos workflows tiene o en qué entorno se probó).
+    ...(project.facts ?? []).map((f) => ({ label: t(f.label), value: t(f.value) })),
     { label: ui.common.type, value: t(project.type) },
     { label: ui.common.status, value: statusPill(ctx, project.status) },
     { label: ui.common.year, value: project.year },
@@ -133,7 +137,8 @@ export function projectPage(ctx, project) {
     description: t(project.seo?.description) || t(project.summary),
     body,
     ogType: 'article',
-    ogImage: `assets/img/og-${lang}.png`,
+    // Imagen para redes propia del proyecto (1200 × 630, en src/img/), o la general del sitio.
+    ogImage: project.ogImage ? `assets/img/${t(project.ogImage)}` : `assets/img/og-${lang}.png`,
     jsonLd: jsonLdScript(projectJsonLd(ctx, { project, pageAbs, homeAbs, title })),
     bodyClass: 'page-case',
   });

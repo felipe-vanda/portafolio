@@ -2,6 +2,7 @@
 // Cada una se alimenta del JSON del proyecto, así se pueden actualizar sin tocar el diseño.
 import { html, raw, inline, cx } from '../lib/html.mjs';
 import { icon, iconPaths } from '../lib/icons.mjs';
+import { fmt } from '../lib/i18n.mjs';
 import { highlightJson } from './components.mjs';
 
 /** Aviso fijo en toda visualización que no muestra datos reales. */
@@ -266,15 +267,22 @@ export const CASE_SECTIONS = {
     </div>`;
   },
 
-  /** Capturas reales y documentación: muestran "en preparación" hasta que se agreguen. */
+  /**
+   * Capturas reales y documentación: muestran "en preparación" hasta que se agreguen.
+   * Cada captura se amplía en la misma página (sin JavaScript, el enlace abre la imagen).
+   * layout: "wide" (pantalla completa, ocupa dos columnas) o "top" (se recorta desde arriba).
+   */
   gallery(ctx, s) {
     const { t, ui } = ctx;
     return html`${s.intro ? html`<p class="case-section__intro">${t(s.intro)}</p>` : ''}
-    <div class="gallery">${(s.items ?? []).map((item) =>
-      item.src
-        ? html`<figure class="shot"><a class="shot__frame" href="${ctx.url(item.src)}" target="_blank" rel="noopener"><img src="${ctx.url(item.src)}" alt="${t(item.alt)}" loading="lazy" decoding="async"></a><figcaption>${t(item.caption)}</figcaption></figure>`
-        : html`<figure class="shot shot--soon"><div class="shot__frame"><span class="shot__icon">${icon('file', { size: 22 })}</span><span>${ui.common.screenshotSoon}</span></div><figcaption>${t(item.caption)}</figcaption></figure>`
-    )}</div>
+    <div class="gallery" data-lightbox-close="${ui.gallery.close}">${(s.items ?? []).map((item) => {
+      const caption = t(item.caption);
+      if (!item.src)
+        return html`<figure class="shot shot--soon"><div class="shot__frame"><span class="shot__icon">${icon('file', { size: 22 })}</span><span>${ui.common.screenshotSoon}</span></div><figcaption>${caption}</figcaption></figure>`;
+      const src = ctx.url(item.src);
+      const size = item.width && item.height ? raw(` width="${Number(item.width)}" height="${Number(item.height)}"`) : '';
+      return html`<figure class="${cx('shot', item.layout && `shot--${item.layout}`)}"><a class="shot__frame" href="${src}" target="_blank" rel="noopener" data-lightbox aria-label="${fmt(ui.gallery.enlarge, { caption })}"><img src="${src}" alt="${t(item.alt)}" loading="lazy" decoding="async"${size}></a><figcaption>${caption}</figcaption></figure>`;
+    })}</div>
     ${s.resources?.length
       ? html`<ul class="resources" role="list">${s.resources.map((r) =>
           r.url

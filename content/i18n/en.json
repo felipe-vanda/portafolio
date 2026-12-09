@@ -53,7 +53,8 @@
     "project": "Project",
     "expected": "Expected",
     "simulationNote": "Simulation with sample data",
-    "simulationText": "Read the simulation as text"
+    "simulationText": "Read the simulation as text",
+    "watchVideo": "Watch the video"
   },
   "status": {
     "in-progress": "In progress",
@@ -90,7 +91,12 @@
   "video": {
     "play": "Play: {title}",
     "soon": "Video in progress",
-    "loadsFrom": "The video loads from {provider} when you play it."
+    "loadsFrom": "The video loads from {provider} when you play it.",
+    "badge": "Video · {duration}"
+  },
+  "gallery": {
+    "enlarge": "Enlarge: {caption}",
+    "close": "Close"
   },
   "form": {
     "name": "Name",
@@ -120,7 +126,9 @@
     "errMessage": "Tell me a bit more: at least 20 characters.",
     "errSummary": "Check the highlighted fields.",
     "subject": "New inquiry from the portfolio",
-    "mailSubject": "Automation inquiry"
+    "mailSubject": "Automation inquiry",
+    "previewTitle": "Preview: the form doesn't send from here",
+    "previewText": "Once the site is live on Netlify, every message goes to {email}."
   },
   "channels": {
     "email": "Email",
@@ -128,7 +136,8 @@
     "workana": "Workana",
     "linkedin": "LinkedIn",
     "github": "GitHub",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "viewProfile": "View profile"
   },
   "notFound": {
     "title": "Page not found",

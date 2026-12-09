@@ -189,6 +189,7 @@
     "tools": [
       "n8n",
       "Google Sheets",
+      "Gmail",
       "Webhooks"
     ],
     "tone": "warn",
@@ -240,7 +241,7 @@
       ]
     },
     "tools": [
-      "Email",
+      "Gmail",
       "n8n"
     ],
     "tone": "signal",
@@ -292,7 +293,9 @@
       ]
     },
     "tools": [
-      "Google Sheets"
+      "Google Sheets",
+      "Looker Studio",
+      "n8n"
     ],
     "tone": "info",
     "flow": [

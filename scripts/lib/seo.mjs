@@ -1,5 +1,15 @@
 // Datos estructurados (JSON-LD) para buscadores. Solo se incluyen datos reales del sitio.
 import { raw } from './html.mjs';
+import { projectVideo } from '../templates/components.mjs';
+
+/** "1:39" -> "PT1M39S"; "1:02:03" -> "PT1H2M3S". */
+export function isoDuration(text) {
+  if (!text) return undefined;
+  const parts = String(text).split(':').map(Number);
+  if (!parts.length || parts.some((n) => !Number.isFinite(n))) return undefined;
+  const [h, m, s] = parts.length === 3 ? parts : [0, ...(parts.length === 2 ? parts : [0, parts[0]])];
+  return `PT${h ? `${h}H` : ''}${m ? `${m}M` : ''}${s || (!h && !m) ? `${s}S` : ''}`;
+}
 
 const clean = (obj) => {
   if (Array.isArray(obj)) return obj.map(clean).filter((v) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length));
@@ -89,6 +99,22 @@ export function projectJsonLd(ctx, { project, pageAbs, homeAbs, title }) {
       creativeWorkStatus: ctx.ui.status[project.status] ?? undefined,
     },
   ];
+  // Video propio del caso: solo con URL absoluta, que es lo que piden los buscadores.
+  const video = projectVideo(project);
+  const contentUrl = video ? ctx.abs(`assets/videos/${t(video.src)}`) : '';
+  if (video && contentUrl) {
+    graph.push({
+      '@type': 'VideoObject',
+      name: t(video.title),
+      description: t(video.description),
+      thumbnailUrl: video.poster ? ctx.abs(`assets/img/${t(video.poster)}`) : undefined,
+      uploadDate: video.uploadDate,
+      duration: isoDuration(video.duration),
+      contentUrl,
+      inLanguage: lang,
+      author: { '@type': 'Person', name: ctx.site.person.name, url: homeAbs || undefined },
+    });
+  }
   if (pageAbs && homeAbs) {
     graph.push({
       '@type': 'BreadcrumbList',
