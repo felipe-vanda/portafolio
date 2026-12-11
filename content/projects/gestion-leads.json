@@ -5,7 +5,7 @@
     "es": "gestion-automatizada-de-leads",
     "en": "automated-lead-management"
   },
-  "status": "in-progress",
+  "status": "completed",
   "year": 2026,
   "type": {
     "es": "Proyecto de portafolio",
@@ -27,8 +27,8 @@
     "en": "CRM, sales automation and artificial intelligence"
   },
   "summary": {
-    "es": "Cinco workflows en n8n para recibir, validar, clasificar y seguir a los prospectos de una inmobiliaria, integrados con HubSpot y con análisis de respuestas por inteligencia artificial.",
-    "en": "Five n8n workflows to receive, validate, score and follow up on a real estate agency’s prospects, integrated with HubSpot and with AI analysis of replies."
+    "es": "NEXORA clasifica cada consulta inmobiliaria, actualiza HubSpot y avisa al agente si el interés es alto. Cuando el cliente responde, Gemini analiza el mensaje y el seguimiento se detiene.",
+    "en": "NEXORA scores real estate inquiries, updates HubSpot and alerts agents to high-priority leads. When a customer replies, Gemini classifies the message and automated follow-up stops."
   },
   "seo": {
     "title": {
@@ -36,8 +36,8 @@
       "en": "Automated lead management system with n8n and HubSpot | Felipe Marti"
     },
     "description": {
-      "es": "Caso de estudio en desarrollo: captación, validación, puntaje Hot, Warm y Cold, CRM HubSpot, seguimiento por email y análisis de respuestas con IA, con n8n.",
-      "en": "Case study in progress: capture, validation, Hot, Warm and Cold scoring, HubSpot CRM, email follow-up and AI reply analysis, built with n8n."
+      "es": "Demo de NEXORA con n8n, HubSpot y Gemini. Mirá cómo se validan consultas, se priorizan contactos y se detienen los correos al recibir una respuesta.",
+      "en": "Watch NEXORA validate inquiries, score contacts in HubSpot and stop automated emails when a customer replies, using n8n and Gemini."
     }
   },
   "stack": {
@@ -67,6 +67,62 @@
   "cover": "leads",
   "sections": [
     {
+      "type": "videos",
+      "id": {
+        "es": "video",
+        "en": "video"
+      },
+      "title": {
+        "es": "Video demostrativo",
+        "en": "Demo video"
+      },
+      "intro": {
+        "es": "Seguí una consulta desde el formulario hasta HubSpot. La demo usa datos de prueba y muestra las ejecuciones de n8n, los avisos de Gmail y el reporte diario.",
+        "en": "Follow an inquiry from the form to HubSpot. This walkthrough uses test data and shows n8n executions, Gmail alerts and the daily report."
+      },
+      "items": [
+        {
+          "provider": "file",
+          "src": {
+            "es": "NEXORA-ES-mix.mp4",
+            "en": "NEXORA-EN-mix.mp4"
+          },
+          "poster": {
+            "es": "nexora-poster-es.jpg",
+            "en": "nexora-poster-en.jpg"
+          },
+          "captions": {
+            "es": {
+              "src": "NEXORA-ES-mix.vtt",
+              "srclang": "es",
+              "label": "Español"
+            },
+            "en": {
+              "src": "NEXORA-EN-mix.vtt",
+              "srclang": "en",
+              "label": "English"
+            }
+          },
+          "width": 1920,
+          "height": 1080,
+          "duration": "1:31",
+          "uploadDate": "2026-12-11",
+          "title": {
+            "es": "Gestión de consultas en NEXORA",
+            "en": "Lead management at NEXORA"
+          },
+          "description": {
+            "es": "Validación, puntaje, seguimiento y clasificación de respuestas con Gemini.",
+            "en": "Validation, scoring, follow-up and reply classification with Gemini."
+          },
+          "meta": {
+            "es": "1:31 · Audio y subtítulos en español",
+            "en": "1:32 · English audio and captions"
+          }
+        }
+      ]
+    },
+    {
       "type": "text",
       "id": {
         "es": "contexto",
@@ -94,8 +150,8 @@
         "en": "solution"
       },
       "title": {
-        "es": "Solución propuesta",
-        "en": "Proposed solution"
+        "es": "Cómo funciona",
+        "en": "How it works"
       },
       "body": {
         "es": [
@@ -115,13 +171,13 @@
         "en": "architecture"
       },
       "title": {
-        "es": "Arquitectura planificada",
-        "en": "Planned architecture"
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
       },
       "diagram": "arquitectura",
       "caption": {
-        "es": "Cinco workflows independientes. Toca cada uno para ver qué hace y un ejemplo de los datos que maneja.",
-        "en": "Five independent workflows. Tap each one to see what it does and a sample of the data it handles."
+        "es": "Cinco flujos principales y uno de control de errores. Seleccioná un nodo para ver un ejemplo.",
+        "en": "Five main workflows and a separate error handler. Select a node to see a sample."
       }
     },
     {
@@ -399,8 +455,8 @@
         "en": "The CRM in motion"
       },
       "intro": {
-        "es": "Así se vería el pipeline de NEXORA con el sistema funcionando: los negocios avanzan solos cuando hay respuesta y cada acción automática queda registrada.",
-        "en": "This is how NEXORA’s pipeline would look with the system running: deals move on their own when there is a reply, and every automated action is logged."
+        "es": "Simulación ilustrativa de las etapas de venta. La integración que se muestra en el video actualiza contactos y genera tareas de llamada. El tablero usa negocios ficticios.",
+        "en": "Illustrative sales stages with fictional deals. The integration shown in the video updates contacts and creates call tasks."
       },
       "stages": [
         {
@@ -592,8 +648,8 @@
         "en": "Automated follow-up"
       },
       "intro": {
-        "es": "Cada lead recibe una secuencia de correos según su clasificación. Si responde, la secuencia se detiene y la IA decide qué hacer con la respuesta.",
-        "en": "Each lead gets an email sequence based on their class. If they reply, the sequence stops and AI decides what to do with the reply."
+        "es": "Se programan tres correos para los días 0, 2 y 5. Una respuesta del cliente puede detener los envíos pendientes.",
+        "en": "Three emails are scheduled for days 0, 2 and 5. A customer reply can stop the remaining messages."
       },
       "steps": [
         {
@@ -604,8 +660,8 @@
             "en": "Welcome"
           },
           "text": {
-            "es": "Gracias por la consulta y tres propiedades que coinciden con lo que busca.",
-            "en": "Thanks for the inquiry and three listings that match what they want."
+            "es": "Confirma los datos de la búsqueda y pregunta cuándo llamar.",
+            "en": "Confirms the search details and asks when to call."
           }
         },
         {
@@ -624,28 +680,16 @@
           "day": 5,
           "icon": "calendar",
           "title": {
-            "es": "Invitación a visitar",
-            "en": "Viewing invitation"
+            "es": "Último contacto",
+            "en": "Final check-in"
           },
           "text": {
             "es": "Propone horarios para conocer la propiedad.",
             "en": "Suggests times to see the property."
           }
-        },
-        {
-          "day": 9,
-          "icon": "repeat",
-          "title": {
-            "es": "Último contacto",
-            "en": "Last check-in"
-          },
-          "text": {
-            "es": "Pregunta si sigue buscando, sin insistir.",
-            "en": "Asks whether they are still looking, without pushing."
-          }
         }
       ],
-      "replyDay": 5,
+      "replyDay": 3,
       "reply": {
         "es": "“¿Puedo verlo el sábado a la mañana?”",
         "en": "“Can I see it Saturday morning?”"
@@ -755,8 +799,8 @@
           "name": "HubSpot CRM",
           "icon": "database",
           "role": {
-            "es": "Contactos, negocios y pipeline comercial.",
-            "en": "Contacts, deals and the sales pipeline."
+            "es": "Contactos, puntajes, estado de seguimiento y tareas de llamada.",
+            "en": "Contacts, scores, follow-up status and call tasks."
           }
         },
         {
@@ -834,8 +878,8 @@
         "en": "Expected benefits"
       },
       "intro": {
-        "es": "Lo que el sistema está pensado para lograr. Son objetivos de diseño: todavía no hay mediciones.",
-        "en": "What the system is designed to achieve. These are design goals: nothing has been measured yet."
+        "es": "Objetivos comerciales de la automatización. La demostración usa datos de prueba.",
+        "en": "Business goals of the automation. This demonstration uses test data."
       },
       "items": [
         {
@@ -913,12 +957,12 @@
         "en": "status"
       },
       "title": {
-        "es": "Estado de desarrollo",
-        "en": "Development status"
+        "es": "Funciones implementadas",
+        "en": "Implemented features"
       },
       "intro": {
-        "es": "El proyecto se construye por etapas. Esta lista se actualiza a medida que cada función queda lista.",
-        "en": "The project is being built in stages. This list is updated as each feature is finished."
+        "es": "La prueba del 10 de diciembre registró ocho consultas válidas y dos rechazadas. Tres contactos quedaron en Hot, tres en Warm y dos en Cold.",
+        "en": "The December 10 test recorded eight valid inquiries and two rejections. Three contacts ranked Hot, three Warm and two Cold."
       },
       "items": [
         {
@@ -927,7 +971,7 @@
             "es": "Captación de prospectos desde formularios y webhooks",
             "en": "Prospect capture from forms and webhooks"
           },
-          "status": "in-progress"
+          "status": "done"
         },
         {
           "workflow": 1,
@@ -935,7 +979,7 @@
             "es": "Validación y normalización de datos",
             "en": "Data validation and normalization"
           },
-          "status": "in-progress"
+          "status": "done"
         },
         {
           "workflow": 2,
@@ -943,7 +987,7 @@
             "es": "Prevención de registros duplicados",
             "en": "Duplicate prevention"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 2,
@@ -951,15 +995,15 @@
             "es": "Clasificación por presupuesto, urgencia e interés",
             "en": "Scoring by budget, urgency and interest"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 2,
           "title": {
-            "es": "Integración bidireccional con HubSpot",
-            "en": "Two-way HubSpot integration"
+            "es": "Sincronización de contactos de HubSpot",
+            "en": "HubSpot contact sync"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 2,
@@ -967,7 +1011,7 @@
             "es": "Notificaciones comerciales",
             "en": "Sales notifications"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 3,
@@ -975,7 +1019,7 @@
             "es": "Seguimiento automatizado por email",
             "en": "Automated email follow-up"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 4,
@@ -983,7 +1027,7 @@
             "es": "Detección de respuestas",
             "en": "Reply detection"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 4,
@@ -991,23 +1035,23 @@
             "es": "Análisis de intención con IA",
             "en": "AI intent analysis"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 5,
           "title": {
-            "es": "Dashboard de rendimiento comercial",
-            "en": "Sales performance dashboard"
+            "es": "Reporte diario de métricas en Google Sheets",
+            "en": "Daily metrics report in Google Sheets"
           },
-          "status": "planned"
+          "status": "done"
         },
         {
           "workflow": 0,
           "title": {
-            "es": "Gestión de errores en todos los workflows",
-            "en": "Error handling across workflows"
+            "es": "Registro de errores y alertas por correo",
+            "en": "Error logging and email alerts"
           },
-          "status": "planned"
+          "status": "done"
         }
       ],
       "workflowLabel": {
@@ -1020,99 +1064,55 @@
       }
     },
     {
-      "type": "videos",
-      "id": {
-        "es": "video",
-        "en": "video"
-      },
-      "title": {
-        "es": "Video demostrativo",
-        "en": "Demo video"
-      },
-      "intro": {
-        "es": "Cuando el sistema esté funcionando, acá va a estar el recorrido completo: de la consulta al CRM y la respuesta detectada.",
-        "en": "Once the system is running, the full walkthrough will be here: from inquiry to CRM to detected reply."
-      },
-      "items": [
-        {
-          "provider": "youtube",
-          "id": "",
-          "title": {
-            "es": "Recorrido del sistema de leads",
-            "en": "Lead system walkthrough"
-          },
-          "description": {
-            "es": "Captura, clasificación, seguimiento y respuesta con IA.",
-            "en": "Capture, scoring, follow-up and AI replies."
-          }
-        }
-      ]
-    },
-    {
       "type": "gallery",
       "id": {
         "es": "capturas",
         "en": "screenshots"
       },
       "title": {
-        "es": "Capturas y documentación",
-        "en": "Screenshots and documentation"
+        "es": "Capturas del sistema",
+        "en": "System screenshots"
       },
       "intro": {
-        "es": "A medida que avance el desarrollo se suman capturas reales de n8n y HubSpot, y la documentación técnica.",
-        "en": "Real n8n and HubSpot screenshots and the technical documentation will be added as development moves forward."
+        "es": "Ejecuciones de prueba con los datos de contacto ocultos.",
+        "en": "Test runs with contact details hidden."
       },
       "items": [
         {
-          "src": "",
-          "alt": {
-            "es": "Workflow 1 en n8n",
-            "en": "Workflow 1 in n8n"
-          },
+          "src": "assets/img/nexora-n8n-01-ejecucion.png",
           "caption": {
-            "es": "Workflow 1: captura y validación en n8n",
-            "en": "Workflow 1: capture and validation in n8n"
+            "es": "Registro de una consulta rechazada",
+            "en": "Logging a rejected inquiry"
+          },
+          "alt": {
+            "es": "Registro de una consulta rechazada",
+            "en": "Logging a rejected inquiry"
           }
         },
         {
-          "src": "",
-          "alt": {
-            "es": "Pipeline en HubSpot",
-            "en": "HubSpot pipeline"
-          },
+          "src": "assets/img/nexora-hubspot-contacto.png",
           "caption": {
-            "es": "Pipeline comercial en HubSpot",
-            "en": "Sales pipeline in HubSpot"
+            "es": "Contacto de prueba con 26 puntos y clase Cold",
+            "en": "Test contact with a score of 26 and a Cold rating"
+          },
+          "alt": {
+            "es": "Contacto de prueba con 26 puntos y clase Cold",
+            "en": "Test contact with a score of 26 and a Cold rating"
           }
         },
         {
-          "src": "",
-          "alt": {
-            "es": "Dashboard comercial",
-            "en": "Sales dashboard"
-          },
+          "src": "assets/img/nexora-n8n-04-ejecucion.png",
           "caption": {
-            "es": "Dashboard de rendimiento comercial",
-            "en": "Sales performance dashboard"
+            "es": "Gemini detecta una pregunta y se detiene el seguimiento",
+            "en": "Gemini identifies a question and follow-up stops"
+          },
+          "alt": {
+            "es": "Gemini detecta una pregunta y se detiene el seguimiento",
+            "en": "Gemini identifies a question and follow-up stops"
           }
         }
       ],
-      "resources": [
-        {
-          "label": {
-            "es": "Documentación técnica",
-            "en": "Technical documentation"
-          },
-          "url": ""
-        },
-        {
-          "label": {
-            "es": "Workflows exportados (JSON)",
-            "en": "Exported workflows (JSON)"
-          },
-          "url": ""
-        }
-      ]
+      "resources": []
     }
   ],
   "cta": {
@@ -1132,8 +1132,8 @@
   "diagrams": {
     "arquitectura": {
       "title": {
-        "es": "Arquitectura planificada del sistema de leads",
-        "en": "Planned architecture of the lead system"
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
       },
       "description": {
         "es": "Cinco workflows de n8n en cadena: captura y validación, CRM y puntaje, seguimiento, respuestas con IA y métricas, con los servicios externos que usa cada uno.",
@@ -1178,8 +1178,8 @@
             "en": "Workflow 1"
           },
           "info": {
-            "es": "Normaliza nombre, email y teléfono, revisa que no falten datos y descarta lo que no es una consulta real. Es el primer workflow en desarrollo.",
-            "en": "Normalizes name, email and phone, checks that nothing is missing and drops anything that is not a real inquiry. It is the first workflow in development."
+            "es": "Normaliza los datos y registra el motivo si la consulta no es válida.",
+            "en": "Normalizes fields and logs a reason for rejected inquiries."
           },
           "data": {
             "es": "{\n  \"nombre\": \"Martín Rodríguez\",\n  \"email\": \"martin.r@ejemplo.com\",\n  \"telefono\": \"+5491155550101\",\n  \"canal\": \"formulario_web\",\n  \"valido\": true\n}",
@@ -1201,8 +1201,8 @@
             "en": "Log and retry"
           },
           "info": {
-            "es": "Si un paso falla, por ejemplo porque una API no responde, el workflow guarda el error, reintenta y avisa al responsable.",
-            "en": "If a step fails, for example because an API does not respond, the workflow logs the error, retries and alerts the person in charge."
+            "es": "Registra el error en Sheets y avisa por Gmail.",
+            "en": "Logs the error in Sheets and sends a Gmail alert."
           },
           "tone": "warn",
           "data": {
@@ -1225,8 +1225,8 @@
             "en": "Workflow 2"
           },
           "info": {
-            "es": "Busca el contacto en HubSpot por email o teléfono para no duplicarlo, lo crea o lo actualiza y calcula su puntaje: Hot, Warm o Cold.",
-            "en": "Looks the contact up in HubSpot by email or phone to avoid duplicates, creates or updates it and calculates its score: Hot, Warm or Cold."
+            "es": "Calcula el puntaje y busca por email para crear o actualizar la ficha.",
+            "en": "Scores the lead and uses email to create or update the contact."
           },
           "data": {
             "es": "{\n  \"existe_en_crm\": false,\n  \"puntaje\": 82,\n  \"clasificacion\": \"Hot\",\n  \"motivo\": \"presupuesto alto y visita pedida\"\n}",
@@ -1248,8 +1248,8 @@
             "en": "REST API, both ways"
           },
           "info": {
-            "es": "Guarda contactos, negocios y la etapa del pipeline. n8n lee y escribe en el CRM por API REST, así los cambios del equipo también vuelven al sistema.",
-            "en": "Stores contacts, deals and pipeline stages. n8n reads from and writes to the CRM through its REST API, so the team’s changes also flow back into the system."
+            "es": "Contactos, puntajes, estado de seguimiento y tareas de llamada.",
+            "en": "Contacts, scores, follow-up status and call tasks."
           }
         },
         {
@@ -1267,8 +1267,8 @@
             "en": "Workflow 3"
           },
           "info": {
-            "es": "Programa los correos de seguimiento según la clasificación del lead y los envía en la fecha que corresponde, con su nombre y la propiedad que consultó.",
-            "en": "Schedules follow-up emails according to the lead’s class and sends them on the right day, with their name and the property they asked about."
+            "es": "Se programan tres correos para los días 0, 2 y 5. Una respuesta del cliente puede detener los envíos pendientes.",
+            "en": "Three emails are scheduled for days 0, 2 and 5. A customer reply can stop the remaining messages."
           },
           "data": {
             "es": "{\n  \"secuencia\": \"hot\",\n  \"paso\": 2,\n  \"proximo_envio\": \"2026-03-12 10:00\",\n  \"plantilla\": \"propiedades_similares\"\n}",
@@ -1351,8 +1351,8 @@
             "en": "Workflow 5"
           },
           "info": {
-            "es": "Calcula los indicadores comerciales (leads por canal, respuestas, avance por etapa) y envía un reporte periódico al equipo.",
-            "en": "Calculates sales indicators (leads per channel, replies, progress by stage) and sends a regular report to the team."
+            "es": "Calcula el puntaje medio, las clases y las respuestas para el reporte diario.",
+            "en": "Calculates average score, lead distribution and replies for the daily report."
           }
         },
         {
@@ -1428,5 +1428,14 @@
         }
       ]
     }
+  },
+  "card": {
+    "image": {
+      "es": "nexora-poster-es.jpg",
+      "en": "nexora-poster-en.jpg"
+    },
+    "width": 1280,
+    "height": 720,
+    "video": "video"
   }
 }
