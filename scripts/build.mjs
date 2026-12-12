@@ -155,13 +155,6 @@ function validateContent({ site, home, services, projects, i18n }) {
         });
     });
   }
-  errors.push(...validateDiagram(home.demo.diagram, 'content/home.json › demo.diagram', languages));
-  const demoIds = new Set(home.demo.diagram.nodes.map((n) => n.id));
-  home.demo.cases.forEach((c) =>
-    c.steps.forEach((s) => {
-      if (!demoIds.has(s.node)) errors.push(`content/home.json › demo.cases.${c.id}: el paso usa el nodo "${s.node}", que no existe.`);
-    })
-  );
   return errors;
 }
 

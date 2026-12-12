@@ -1,6 +1,7 @@
 {
   "langName": "English",
   "langShort": "EN",
+  "brandTag": "AUTOMATION",
   "ogLocale": "en_US",
   "routes": {
     "projects": "projects"
@@ -15,7 +16,7 @@
   },
   "nav": {
     "main": "Main navigation",
-    "services": "Services",
+    "services": "What I do",
     "projects": "Projects",
     "process": "Process",
     "about": "About",

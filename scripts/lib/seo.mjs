@@ -63,9 +63,9 @@ export function personNode(ctx, { homeAbs }) {
 export function homeJsonLd(ctx, { pageAbs, siteAbs, title, description }) {
   const { t, content, lang } = ctx;
   const person = personNode(ctx, { homeAbs: pageAbs });
-  person.makesOffer = content.services.map((s) => ({
+  person.makesOffer = content.home.areas.items.map((a) => ({
     '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: t(s.title), description: t(s.description) },
+    itemOffered: { '@type': 'Service', name: t(a.title), description: t(a.text ?? a.headline) },
   }));
   return {
     '@context': 'https://schema.org',

@@ -1,6 +1,7 @@
 {
   "langName": "Español",
   "langShort": "ES",
+  "brandTag": "AUTOMATIZACIÓN",
   "ogLocale": "es_AR",
   "routes": {
     "projects": "proyectos"
@@ -15,7 +16,7 @@
   },
   "nav": {
     "main": "Navegación principal",
-    "services": "Servicios",
+    "services": "Qué hago",
     "projects": "Proyectos",
     "process": "Proceso",
     "about": "Sobre mí",

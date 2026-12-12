@@ -55,12 +55,12 @@
     try { localStorage.setItem('lang', link.getAttribute('data-lang-link')); } catch (err) { /* sin almacenamiento */ }
   });
 
-  /* ---------- Tema: oscuro por defecto; se recuerda si el visitante elige el claro ---------- */
+  /* ---------- Tema: claro por defecto; se recuerda si el visitante elige el oscuro ---------- */
   var themeBtn = $('[data-theme-toggle]');
   var themeMeta = $('[data-theme-color]');
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
-    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#0c141c' : '#ffffff');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? '#121211' : '#f3f2ee');
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
     var ev;
     try { ev = new Event('themechange'); } catch (e) { ev = document.createEvent('Event'); ev.initEvent('themechange', false, false); }

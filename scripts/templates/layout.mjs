@@ -44,8 +44,8 @@ export function siteHeader(ctx) {
   <div class="scroll-cable" aria-hidden="true"><span data-scroll-cable></span></div>
   <div class="container site-header__bar">
     <a class="brand" href="${home}">
-      <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__name">${site.person.name}</span>
+      <span class="brand__tag" aria-hidden="true">${ui.brandTag}</span>
     </a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="${ui.theme.dark}" title="${ui.theme.dark}">
       <span class="theme-toggle__icon theme-toggle__icon--moon">${icon('moon', { size: 19 })}</span>
@@ -123,16 +123,16 @@ export function layout(ctx, opts) {
 ${noindex ? html`<meta name="robots" content="noindex">
 ` : ''}${canonical && !noindex ? html`<link rel="canonical" href="${canonical}">
 ` : ''}${hreflangLinks(ctx)}
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0c141c" data-theme-color>
-<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);var m=document.querySelector('[data-theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0c141c':'#ffffff')})();</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f2ee" data-theme-color>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='light'}var d=document.documentElement;d.setAttribute('data-theme',t);var m=document.querySelector('[data-theme-color]');if(m)m.setAttribute('content',t==='dark'?'#121211':'#f3f2ee')})();</script>
 ${socialMeta(ctx, { title, description, ogType, ogImage })}
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${asset('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${asset('apple-touch-icon.png')}">
 <link rel="manifest" href="${asset('site.webmanifest')}">
-<link rel="preload" href="${asset('assets/fonts/fira-sans-400.woff')}" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="${asset('assets/fonts/fira-sans-800.woff')}" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="${asset('assets/fonts/bricolage-grotesque-latin.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('assets/fonts/instrument-sans-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset(assets.css)}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${site.seo?.googleSiteVerification ? html`<meta name="google-site-verification" content="${site.seo.googleSiteVerification}">
