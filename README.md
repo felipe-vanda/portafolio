@@ -2,6 +2,14 @@
 
 Sitio profesional bilingüe (español e inglés) para ofrecer servicios de automatización empresarial con n8n, Google Sheets, webhooks y APIs REST. Está pensado para enlazarlo desde tus perfiles de Upwork y Workana y para enviarlo a empresas.
 
+## Inicio (rediseño «Capítulos»)
+
+La página de inicio, en español y en inglés, se genera desde `design/capitulos-es.dc.html` y `design/capitulos-en.dc.html`, el diseño hecho en Claude. Al generar el sitio, `scripts/lib/capitulos.mjs` la deja dibujada en HTML (se ve sin JavaScript y la leen los buscadores) y `src/js/capitulos-runtime.js` le suma la interacción: simulador, pestañas de clientes, notas, preguntas y menú.
+
+- Las imágenes del inicio están en `src/img/home/`. Si el diseño suma una imagen nueva, agrégala ahí y en `BLOBS` dentro de `scripts/lib/capitulos.mjs`.
+- El título, la descripción y la imagen para redes de cada idioma están en `COPY`, en el mismo archivo.
+- Las páginas de los casos de estudio siguen usando las plantillas de `scripts/templates/`. La descripción de abajo corresponde al inicio anterior.
+
 ## Qué incluye
 
 - **Portada con movimiento**: el titular se escribe solo mientras tarjetas de trabajo (pedidos, mensajes, facturas, notas) flotan en profundidad y se ordenan en un tablero que avanza solo: llega, se valida, se registra y se avisa. Sin JavaScript se ve el tablero quieto.

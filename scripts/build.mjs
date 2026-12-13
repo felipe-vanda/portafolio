@@ -13,6 +13,7 @@ import { homePage } from './templates/home.mjs';
 import { projectPage } from './templates/project.mjs';
 import { rootPage, notFoundPage } from './templates/special.mjs';
 import { resolveForm } from './templates/components.mjs';
+import { capitulosHome } from './lib/capitulos.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
@@ -210,6 +211,10 @@ export async function build({ quiet = false } = {}) {
   const assets = { css: `assets/css/main.${hashOf(css)}.css`, js: `assets/js/main.${hashOf(js)}.js` };
   writeFile(path.join(DIST, assets.css), css);
   writeFile(path.join(DIST, assets.js), js);
+  // Script del inicio "Capítulos" (rediseño): dibuja y actualiza la página a partir de design/.
+  const capJs = fs.readFileSync(path.join(ROOT, 'src', 'js', 'capitulos-runtime.js'), 'utf8');
+  assets.capitulos = `assets/js/capitulos.${hashOf(capJs)}.js`;
+  writeFile(path.join(DIST, assets.capitulos), capJs);
 
   // PREVIEW=1 genera enlaces que terminan en index.html y usa el inicio del idioma principal como raíz.
   // Sirve para vistas previas en servidores que no resuelven carpetas; para publicar normalmente no hace falta.
@@ -248,7 +253,7 @@ export async function build({ quiet = false } = {}) {
   const homes = Object.fromEntries(site.languages.map((l) => [l, paths.home(l)]));
   for (const lang of site.languages) {
     const homeCtx = makeCtx(lang, { path: paths.home(lang), alternates: homes, xDefault: '' });
-    pages.push({ path: homeCtx.page.path, html: homePage(homeCtx), sitemap: true, alternates: homes });
+    pages.push({ path: homeCtx.page.path, html: capitulosHome(homeCtx), sitemap: true, alternates: homes });
     for (const project of projects) {
       const alternates = Object.fromEntries(site.languages.map((l) => [l, paths.project(l, project)]));
       const ctx = makeCtx(lang, { path: paths.project(lang, project), alternates });

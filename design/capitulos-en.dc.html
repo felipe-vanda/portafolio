@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D · Chapters — Felipe Marti</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F2EC} *{box-sizing:border-box} a{color:#1B1A17;text-decoration:none} a:hover{color:#1F3FBF} button,input{font:inherit} button{cursor:pointer} img{display:block;max-width:100%}
+@property --n{syntax:'<integer>';inherits:false;initial-value:0} .cnt{counter-reset:n var(--n)} .cnt::after{content:counter(n,decimal-leading-zero)}
+@keyframes wa{from{clip-path:inset(-20% 100% -20% 0)}} @keyframes wb{from{clip-path:inset(-20% 100% -20% 0)}} @keyframes pen{0%{left:0;opacity:1}86%{left:100%;opacity:1}100%{left:100%;opacity:0}} @keyframes da{from{stroke-dashoffset:1}} @keyframes db{from{stroke-dashoffset:1}} @keyframes draw{from{stroke-dashoffset:1}} @keyframes cnt{from{--n:0}}
+@keyframes pop{from{opacity:0;transform:translateY(60px) scale(.4)}} @keyframes bob{50%{translate:0 -10px}} @keyframes morph{0%,100%{border-radius:58% 42% 50% 50%/48% 55% 45% 52%}50%{border-radius:42% 58% 46% 54%/55% 42% 58% 45%}} @keyframes spin{to{transform:rotate(360deg)}} @keyframes unspin{to{transform:rotate(-360deg)}} @keyframes mq{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;transform:translateY(46px)}} @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(25,179,107,.55)}100%{box-shadow:0 0 0 9px rgba(25,179,107,0)}} @keyframes ride{from{left:0}to{left:100%}} @keyframes grow{from{transform:scaleY(.12)}} @keyframes dev{from{filter:sepia(.7) brightness(1.7) contrast(.55) blur(3px)}} @keyframes par{from{transform:translateY(36px)}to{transform:translateY(-36px)}} @keyframes hbar{to{background:rgba(255,255,255,.9);box-shadow:0 12px 34px rgba(27,26,23,.1)}} @keyframes navOn{0%,100%{background:#1B1A17;color:#F5F2EC}}
+@keyframes hl{0%,16%{background:#1B1A17;color:#F5F2EC;transform:translateY(-4px)}26%,100%{}} @keyframes slide3{0%,12%{transform:translateX(0)}30%,45%{transform:translateX(calc(100% + 10px))}63%,90%{transform:translateX(calc(200% + 20px))}100%{transform:translateX(0)}} @keyframes stA{0%,42%{opacity:1}50%,94%{opacity:0}100%{opacity:1}} @keyframes stB{0%,42%{opacity:0}50%,94%{opacity:1}100%{opacity:0}} @keyframes toast{0%,10%{opacity:0;transform:translateY(14px)}16%,44%{opacity:1;transform:none}52%,100%{opacity:0;transform:translateY(-8px)}} @keyframes rideY{from{top:0}to{top:100%}} @keyframes stepOn{0%,18%{background:var(--cc);color:#1B1A17;transform:scale(1.12)}28%,100%{}} @keyframes pin{from{opacity:0;transform:translateY(22px)}} @keyframes ni{from{opacity:0;transform:scale(.55)}} @keyframes nj{from{opacity:0;transform:scale(.55)}} @keyframes li{from{transform:scaleX(0)}} @keyframes lj{from{transform:scaleX(0)}}
+.wa{animation:wa 1.5s .45s cubic-bezier(.55,.1,.35,1) both} .wb{animation:wb 1.5s .2s cubic-bezier(.55,.1,.35,1) both} .pa{animation:pen 1.5s .45s cubic-bezier(.55,.1,.35,1) both} .pb{animation:pen 1.5s .2s cubic-bezier(.55,.1,.35,1) both} .ua path{animation:da .7s 2s ease-out both} .ub path{animation:db .7s 1.75s ease-out both}
+.kp{transition:transform .6s cubic-bezier(.2,.8,.2,1)} .key{animation:pop .9s cubic-bezier(.2,1.3,.4,1) both,bob 4.5s ease-in-out infinite} .cap{transition:translate .12s,box-shadow .12s} .key:hover .cap,.key:focus-visible .cap{translate:0 5px;box-shadow:0 2px 0 var(--k),0 4px 10px rgba(27,26,23,.18)!important} .key:active .cap{translate:0 7px} .tip{opacity:0;transform:translate(-50%,4px);transition:opacity .2s,transform .25s;pointer-events:none} .key:hover .tip,.key:focus-visible .tip{opacity:1;transform:translate(-50%,-6px)}
+.blob{animation:morph 9s ease-in-out infinite,bob 6s ease-in-out infinite} .card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s} .card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 26px 50px rgba(27,26,23,.12)!important} .pol{transition:transform .5s cubic-bezier(.2,.9,.3,1.3)} .pol:hover{transform:rotate(0deg) scale(1.04)!important} .mini{transition:translate .12s,box-shadow .12s} .mini:hover{translate:0 3px;box-shadow:inset 0 -1px 0 rgba(27,26,23,.12)!important}
+.ring{animation:spin 44s linear infinite} .ring .chip{animation:unspin 44s linear infinite} .orb:hover .ring,.orb:hover .ring .chip{animation-play-state:paused} .chip a{transition:background .2s,color .2s} .chip a:hover{background:#1B1A17;color:#F5F2EC} .av{transition:transform .5s cubic-bezier(.2,1.6,.4,1)} .av:hover{transform:rotate(-6deg) scale(1.06)}
+.idx .blob{transition:transform .4s cubic-bezier(.2,1.6,.4,1)} .idx:hover .blob{transform:scale(1.2) rotate(-12deg)} .opt{transition:translate .12s,box-shadow .12s,background .2s,color .2s} .opt:hover{translate:0 2px} .na{animation:ni .5s cubic-bezier(.2,1.4,.4,1) both} .nb{animation:nj .5s cubic-bezier(.2,1.4,.4,1) both} .la{transform-origin:left;animation:li .45s .1s ease-out both} .lb{transform-origin:left;animation:lj .45s .1s ease-out both}
+.pin{animation:pin .5s cubic-bezier(.2,.8,.2,1) both} .ctab{transition:background .25s,color .25s,box-shadow .25s,transform .25s} .ctab:hover{transform:translateY(-3px)} .wm span{display:inline-block;transition:transform .35s cubic-bezier(.2,1.6,.4,1)} .wm:hover span{transform:translateY(-14px) rotate(-4deg)} .nl{transition:background .2s,color .2s} .nl:hover{background:rgba(27,26,23,.07)} .acc{transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)} .bars span{transform-origin:bottom}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 20%} .bars span{animation:grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%} .cnt{animation:cnt linear both;animation-timeline:view();animation-range:entry 10% cover 35%} .dev{animation:dev linear both;animation-timeline:view();animation-range:entry 30% cover 50%} .arw path,.trace{animation:draw linear both;animation-timeline:view();animation-range:entry 30% cover 55%} .px{animation:par linear both;animation-timeline:view()} .hbar{animation:hbar linear both;animation-timeline:scroll();animation-range:0 160px}}
+.root{timeline-scope:--t1,--t2,--t3,--t4,--t5,--t6} #clientes{view-timeline:--t6 block} #hola{view-timeline:--t1 block} #proyectos{view-timeline:--t2 block} #proceso{view-timeline:--t3 block} #simulador{view-timeline:--t4 block} #contacto{view-timeline:--t5 block}
+@supports (timeline-scope:--a){.n1,.n2,.n3,.n4,.n5,.n6{animation:navOn linear none;animation-range:entry 70% exit 30%} .n1{animation-timeline:--t1} .n2{animation-timeline:--t2} .n3{animation-timeline:--t3} .n4{animation-timeline:--t4} .n5{animation-timeline:--t5} .n6{animation-timeline:--t6}}
+@media (max-width:900px){.navl,.hidem,.board{display:none!important} .sp2{grid-column:auto!important} .orb{min-height:auto!important}} @media (min-width:901px){.mob,.stack{display:none!important}} @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important} .sa{display:none!important}}
+</style>
+</helmet>
+<div class="root" style="background:#F5F2EC;color:#1B1A17;font-family:'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip">
+
+<header style="position:sticky;top:0;z-index:50;padding:12px clamp(12px,3vw,32px)">
+<div class="hbar" style="max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 10px;border-radius:999px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)">
+<a href="#inicio" style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em"><img src="/_blob/566c369939a89e39d8769c8bd8d8c79e" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #FFFFFF"><span>felipe<span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:24px">marti</span></span></a>
+<nav class="navl" aria-label="Sections" style="display:flex;gap:4px;font-size:15px;font-weight:500">
+<a class="nl n1" href="#hola" style="padding:10px 14px;border-radius:999px">Hello</a>
+<a class="nl n2" href="#proyectos" style="padding:10px 14px;border-radius:999px">Projects</a>
+<a class="nl n6" href="#clientes" style="padding:10px 14px;border-radius:999px">Clients</a>
+<a class="nl n3" href="#proceso" style="padding:10px 14px;border-radius:999px">Process</a>
+<a class="nl n4" href="#simulador" style="padding:10px 14px;border-radius:999px">Simulator</a>
+<a class="nl n5" href="#contacto" style="padding:10px 14px;border-radius:999px">Contact</a>
+</nav>
+<div style="display:flex;align-items:center;gap:8px">
+<div role="group" aria-label="Language" class="hidem" style="display:flex;padding:3px;border-radius:999px;background:rgba(27,26,23,.06);font-size:13px;font-weight:700">
+<button type="button" onClick="{{setEs}}" style="border:0;padding:7px 11px;border-radius:999px;background:{{esBg}};color:{{esFg}}">ES</button>
+<button type="button" onClick="{{setEn}}" style="border:0;padding:7px 11px;border-radius:999px;background:{{enBg}};color:{{enFg}}">EN</button>
+</div>
+<a href="#contacto" class="hidem" style="padding:11px 18px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:600;font-size:15px">Let’s talk</a>
+<button type="button" class="mob" onClick="{{toggleMenu}}" aria-expanded="{{menu}}" aria-label="Open menu" style="width:44px;height:44px;border-radius:50%;border:0;background:rgba(27,26,23,.07);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B1A17" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{menuIcon}}"></path></svg></button>
+</div>
+</div>
+<sc-if value="{{menu}}" hint-placeholder-val="{{false}}">
+<nav class="mob" aria-label="Menu" style="max-width:1280px;margin:10px auto 0;padding:10px;border-radius:24px;background:#FFFFFF;box-shadow:0 20px 40px rgba(27,26,23,.14);display:flex;flex-direction:column">
+<sc-for list="{{mobLinks}}" as="ml" hint-placeholder-count="5"><a href="{{ml.href}}" onClick="{{closeMenu}}" style="padding:16px 18px;border-radius:16px;font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center">{{ml.t}}<span style="width:12px;height:12px;border-radius:50%;background:{{ml.c}}"></span></a></sc-for>
+</nav>
+</sc-if>
+</header>
+
+<section id="inicio" onPointerMove="{{par}}" style="position:relative;max-width:1280px;margin:0 auto;padding:clamp(36px,5vw,72px) clamp(20px,4vw,48px) clamp(96px,10vw,140px);text-align:center">
+<div style="display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;background:#FFFFFF;box-shadow:0 2px 0 rgba(27,26,23,.06);font-weight:600;font-size:14px;margin-bottom:26px"><img src="/_blob/566c369939a89e39d8769c8bd8d8c79e" alt="" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><span style="width:9px;height:9px;border-radius:50%;background:#19B36B;animation:pulse 2s infinite"></span>Felipe Marti · available for projects</div>
+<h1 style="margin:0;font-weight:800;font-size:clamp(50px,8.2vw,124px);line-height:.95;letter-spacing:-.045em">Systems that<br>run <span style="position:relative;display:inline-block;white-space:nowrap"><span class="{{wCls}}" style="display:inline-block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.18em;letter-spacing:-.01em;padding-right:.06em;color:#2F5BF0">on their own.</span><svg class="{{uCls}}" aria-hidden="true" viewBox="0 0 300 40" preserveAspectRatio="none" style="position:absolute;left:3%;bottom:-.1em;width:92%;height:.3em;overflow:visible"><path d="M4 26 C 70 10, 150 34, 210 18 S 282 12, 296 22" pathLength="1" stroke="#FF7A2F" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="0"></path></svg><svg class="{{pCls}}" aria-hidden="true" width="64" height="64" viewBox="0 0 64 64" style="position:absolute;top:-6px;margin-left:-8px"><path d="M8 56l6-18L44 8l12 12-30 30-18 6z" fill="#1B1A17"></path><path d="M14 38l12 12" stroke="#F5F2EC" stroke-width="3"></path><path d="M38 14l12 12" stroke="#FFB347" stroke-width="6"></path></svg></span></h1>
+<p style="margin:28px auto 0;max-width:50ch;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#4A4740">I automate operations, sales and marketing with n8n, spreadsheets, CRMs and AI, so a business can grow without adding manual work.</p>
+<div style="margin-top:30px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap">
+<a href="#proyectos" style="padding:16px 24px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:600">See projects ↓</a>
+<a href="#contacto" style="padding:16px 24px;border-radius:999px;border:1.5px solid #1B1A17;font-weight:600">Let’s talk</a>
+<button type="button" onClick="{{rewrite}}" aria-label="Rewrite the headline" title="Write it again" style="width:52px;height:52px;border-radius:50%;border:1.5px dashed rgba(27,26,23,.35);background:transparent;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.5-5L16 4.5l3.5 3.5L9 18.5 4 20zM13.5 7l3.5 3.5"></path></svg></button>
+</div>
+<div class="mob" aria-hidden="true" style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:34px"><sc-for list="{{mobKeys}}" as="mk" hint-placeholder-count="4"><span class="cap" style="display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:{{mk.bg}};color:{{mk.fg}};font-weight:800;font-size:13px;box-shadow:0 5px 0 {{mk.edge}};transform:rotate({{mk.rot}});animation:bob 4s ease-in-out {{mk.d}} infinite">{{mk.label}}</span></sc-for></div>
+<sc-for list="{{keys}}" as="k" hint-placeholder-count="7">
+<span class="kp {{k.cls}}" style="position:absolute;left:{{k.x}};top:{{k.y}};transform:translate(calc(var(--mx,0) * {{k.dx}}),calc(var(--my,0) * {{k.dy}}))">
+<button type="button" class="key" onClick="{{k.go}}" aria-label="{{k.label}}: {{k.tip}}" style="position:relative;border:0;background:transparent;padding:0;animation-delay:{{k.d}};--k:{{k.edge}}">
+<span class="cap" style="display:flex;align-items:center;justify-content:center;width:{{k.size}};height:{{k.size}};border-radius:18px;background:{{k.bg}};color:{{k.fg}};font-weight:800;font-size:15px;letter-spacing:-.01em;box-shadow:0 7px 0 {{k.edge}},0 14px 24px rgba(27,26,23,.18);transform:rotate({{k.rot}})">{{k.label}}</span>
+<span class="tip" role="tooltip" style="position:absolute;left:50%;bottom:calc(100% + 16px);white-space:nowrap;padding:8px 12px;border-radius:10px;background:#1B1A17;color:#F5F2EC;font-size:13px;font-weight:600">{{k.tip}}</span>
+</button>
+</span>
+</sc-for>
+<a href="#hola" aria-label="Scroll to the introduction" style="position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(27,26,23,.25);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="animation:bob 1.8s ease-in-out infinite"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></a>
+</section>
+
+<div aria-hidden="true" style="transform:rotate(-2deg);margin:0 -60px;background:#1B1A17;color:#F5F2EC;padding:18px 0;overflow:hidden">
+<div style="display:flex;gap:30px;width:max-content;animation:mq 42s linear infinite;font-weight:700;font-size:24px;letter-spacing:-.01em;white-space:nowrap">
+<sc-for list="{{ribbon}}" as="rb" hint-placeholder-count="12"><span style="display:flex;align-items:center;gap:30px">{{rb.t}}<span style="width:14px;height:14px;border-radius:4px;background:{{rb.c}};transform:rotate(45deg)"></span></span></sc-for>
+</div>
+</div>
+
+<section id="hola" style="max-width:1280px;margin:0 auto;padding:110px clamp(20px,4vw,48px) 100px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:18px">
+
+<div class="card rv sp2" style="grid-column:span 2;min-width:0;background:#FFFFFF;border-radius:30px;padding:clamp(24px,3vw,40px);box-shadow:0 2px 0 rgba(27,26,23,.06);display:flex;flex-wrap:wrap;gap:30px;align-items:center">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<div style="font-weight:800;font-size:48px;letter-spacing:-.035em;line-height:1">Hi!</div>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#4A4740">I’m from Hurlingham, Buenos Aires. I design and build automations so a business can sell, look after its customers and stay organized without relying on manual tasks.</p>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5F5B53">I come from technical facilities maintenance, and it shows: I like systems that keep running without anyone having to watch over them.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px"><span style="padding:7px 12px;border-radius:999px;background:#F5F2EC;font-size:13px;font-weight:600">Hurlingham, Buenos Aires</span><span style="padding:7px 12px;border-radius:999px;background:#F5F2EC;font-size:13px;font-weight:600">Native Spanish</span><span style="padding:7px 12px;border-radius:999px;background:#F5F2EC;font-size:13px;font-weight:600">Upper-intermediate English</span><span style="padding:7px 12px;border-radius:999px;background:#F5F2EC;font-size:13px;font-weight:600">Remote, project-based</span></div>
+</div>
+<div style="position:relative;flex:0 0 250px;margin:10px auto 0">
+<div class="pol" style="padding:14px 14px 52px;background:#FFFFFF;border-radius:6px;box-shadow:0 18px 40px rgba(27,26,23,.18);transform:rotate(3deg)">
+<img class="dev" src="/_blob/ede5e281da8d415f8b0316cf9820a7fb" alt="Felipe Marti" style="width:100%;aspect-ratio:4 / 5;object-fit:cover">
+<span style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:21px">Felipe, 2026</span>
+</div>
+<div aria-hidden="true" class="hidem" style="position:absolute;right:-26px;top:-58px;display:flex;align-items:flex-start;gap:0;pointer-events:none"><svg class="arw" width="70" height="56" viewBox="0 0 70 56" fill="none" stroke="#1B1A17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:14px"><path d="M64 8 C 48 12, 30 26, 14 48 M12 37 L 13 49 L 25 47" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"></path></svg><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:24px;transform:rotate(-6deg);white-space:nowrap">that’s me</span></div>
+</div>
+</div>
+
+<div class="card rv" style="background:#1B1A17;color:#F5F2EC;border-radius:30px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;flex-direction:column;gap:6px"><div style="font-weight:800;font-size:30px;letter-spacing:-.02em">Let’s connect</div><div style="font-size:15px;color:#C9C3B8">Reach me by email, Upwork or LinkedIn.</div></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:18px;background:rgba(245,242,236,.08)"><a href="mailto:fmart3186@gmail.com" style="flex:1;min-width:0;color:#F5F2EC;font-size:15px;overflow:hidden;text-overflow:ellipsis">fmart3186@gmail.com</a><button type="button" onClick="{{copyMail}}" style="border:0;border-radius:12px;padding:10px 12px;background:{{copyBg}};color:#1B1A17;font-size:13px;font-weight:700;white-space:nowrap">{{copyLabel}}</button></div>
+<a href="https://www.upwork.com/freelancers/~018bf914afbbb1659a" style="display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border-radius:18px;background:rgba(245,242,236,.08);color:#F5F2EC"><span>Upwork</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/felipe-marti-157565293/" style="display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border-radius:18px;background:rgba(245,242,236,.08);color:#F5F2EC"><span>LinkedIn</span><span>↗</span></a>
+</div>
+</div>
+
+<div class="card rv" style="background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="font-weight:800;font-size:22px">In numbers</div>
+<div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:3;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#2F5BF0"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">real clients, each with a tailored system</div></div>
+<div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:2;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#0B7A45"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">complete systems, with video and case study</div></div>
+<div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:16;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#A33E08"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">n8n workflows up and running</div></div>
+</div>
+
+<div class="card rv" style="background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:16px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="font-weight:800;font-size:22px">Tools</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{tools}}" as="t" hint-placeholder-count="9"><span class="mini" style="padding:8px 12px;border-radius:12px;background:#F5F2EC;font-size:14px;font-weight:600;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">{{t}}</span></sc-for></div>
+</div>
+
+<div class="card rv" style="background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="font-weight:800;font-size:22px">What I do</div>
+<sc-for list="{{skills}}" as="sk" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:12px;font-size:16px"><span style="width:12px;height:12px;border-radius:50%;background:{{sk.c}};flex:none"></span>{{sk.t}}</div></sc-for>
+</div>
+
+<div class="card rv sp2" style="grid-column:span 2;min-width:0;background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:22px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font-weight:800;font-size:22px">My learning path</div><div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:#5F5B53">from n8n to data</div></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(110px,100%),1fr));gap:12px">
+<div aria-hidden="true" class="hidem" style="position:absolute;left:24px;right:24px;top:15px;height:3px;border-radius:3px;background:linear-gradient(90deg,#19B36B 0%,#19B36B 64%,#FFB347 74%,#D9D3C7 90%)"></div>
+<sc-for list="{{route}}" as="ro" hint-placeholder-count="5">
+<div style="position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+<span style="width:33px;height:33px;border-radius:50%;background:{{ro.dot}};border:3px solid {{ro.ring}};box-shadow:0 0 0 4px #FFFFFF"></span>
+<span style="font-weight:700;font-size:16px">{{ro.t}}</span>
+<span style="font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:{{ro.bg}};color:{{ro.fg}}">{{ro.s}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div class="card rv" style="position:relative;background:#E6ECFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="font-weight:800;font-size:22px">Right now in Buenos Aires</div>
+<div style="font-weight:800;font-size:64px;letter-spacing:-.04em;line-height:1;color:#1F3FBF">{{clock}}</div>
+<div style="font-size:15px;color:#3B4470;line-height:1.5">{{clockDay}} · GMT-3<br>Remote, for clients in any time zone.</div>
+</div>
+
+<div class="card rv sp2" style="grid-column:span 3;position:relative;min-width:0;background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap"><div style="font-weight:800;font-size:22px">Education</div><div style="font-family:'Instrument Serif',serif;font-style:italic;font-size:19px;color:#5F5B53">courses and self-directed learning</div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#5F5B53">COURSES</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px">
+<sc-for list="{{courses}}" as="cs" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:20px;background:#F5F2EC"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#5F5B53">{{cs.org}}</span><span style="font-weight:700;font-size:16px;line-height:1.3">{{cs.t}}</span><span style="width:fit-content;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:{{cs.bg}};color:{{cs.fg}}">{{cs.s}}</span></div></sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#5F5B53">SELF-TAUGHT · WHAT I USE IN PROJECTS</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px">
+<sc-for list="{{selfTaught}}" as="se" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:20px;background:#FFFFFF;border:2px dashed rgba(27,26,23,.18)"><span style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#5F5B53">{{se.org}}</span><span style="font-weight:700;font-size:16px;line-height:1.3">{{se.t}}</span><span style="font-size:13px;color:#5F5B53;line-height:1.45">{{se.u}}</span><span style="width:fit-content;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:{{se.bg}};color:{{se.fg}}">{{se.s}}</span></div></sc-for>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="proyectos" style="max-width:1280px;margin:0 auto;padding:40px clamp(20px,4vw,48px) 0">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">PROJECTS</span><h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:.98">One chapter for each<br>area of the <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">business</span></h2></div>
+<p style="margin:0;max-width:40ch;font-size:17px;line-height:1.6;color:#4A4740">Each chapter is one area of a business: what can be automated, the projects that show it and the clients already using it.</p>
+</div>
+<nav aria-label="Chapters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px">
+<a class="idx card rv" href="#cap-ops" style="display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:26px;background:#FFFFFF;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:56px;height:56px;flex:none;background:radial-gradient(circle at 32% 28%,#A9BFFF 0%,#3D6BFF 45%,#1F3FBF 100%);animation:none"></span><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-size:13px;font-weight:700;color:#1F3FBF">CHAPTER 01</span><span style="font-weight:800;font-size:24px;letter-spacing:-.02em">Operations</span><span style="font-size:14px;color:#5F5B53">2 projects · 1 client</span></span><span aria-hidden="true" style="font-size:22px">↓</span></a>
+<a class="idx card rv" href="#cap-crm" style="display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:26px;background:#FFFFFF;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:56px;height:56px;flex:none;background:radial-gradient(circle at 32% 28%,#A8F0CB 0%,#19B36B 45%,#0B7A45 100%);animation:none"></span><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-size:13px;font-weight:700;color:#0B7A45">CHAPTER 02</span><span style="font-weight:800;font-size:24px;letter-spacing:-.02em">Sales & CRM</span><span style="font-size:14px;color:#5F5B53">1 AI project · 1 client</span></span><span aria-hidden="true" style="font-size:22px">↓</span></a>
+<a class="idx card rv" href="#cap-mkt" style="display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:26px;background:#FFFFFF;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:56px;height:56px;flex:none;background:radial-gradient(circle at 32% 28%,#FFD2B3 0%,#FF7A2F 45%,#C24A0B 100%);animation:none"></span><span style="display:flex;flex-direction:column;gap:4px;flex:1"><span style="font-size:13px;font-weight:700;color:#A33E08">CHAPTER 03</span><span style="font-weight:800;font-size:24px;letter-spacing:-.02em">Marketing</span><span style="font-size:14px;color:#5F5B53">1 client</span></span><span aria-hidden="true" style="font-size:22px">↓</span></a>
+</nav>
+
+<div id="cap-ops" style="padding:110px 0 100px">
+<div class="rv" style="display:flex;align-items:center;gap:22px;margin-bottom:44px;flex-wrap:wrap">
+<span style="padding:6px 12px;border-radius:999px;background:#E6ECFF;color:#1F3FBF;font-size:13px;font-weight:800">01</span>
+<h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1">Operations</h2>
+<div class="px" style="position:relative;width:92px;height:92px;flex:none"><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:78px;height:78px;background:radial-gradient(circle at 32% 28%,#A9BFFF 0%,#3D6BFF 45%,#1F3FBF 100%);box-shadow:0 18px 30px rgba(61,107,255,.35)"></div><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;position:absolute;right:0;bottom:4px;width:24px;height:24px;background:radial-gradient(circle at 32% 28%,#A9BFFF,#3D6BFF 60%,#1F3FBF);animation-delay:-3s"></div></div>
+<span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#5F5B53">orders, stock and internal tasks</span>
+</div>
+<div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-20px 0 44px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF;margin-right:4px">WHAT CAN BE AUTOMATED</span><sc-for list="{{svc0}}" as="e0" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#FFFFFF;font-size:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span style="font-weight:700">{{e0.a}}</span><span style="color:#1F3FBF;font-weight:800">→</span><span>{{e0.b}}</span></span></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div class="card rv" style="flex:1 1 520px;min-width:0;background:#E6ECFF;border-radius:30px;padding:clamp(18px,3vw,34px)">
+<div style="position:relative;background:#FFFFFF;border-radius:18px;box-shadow:0 20px 40px rgba(31,63,191,.14);overflow:hidden">
+<div style="display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid #EEF0F6"><span style="width:10px;height:10px;border-radius:50%;background:#FF6B5B"></span><span style="width:10px;height:10px;border-radius:50%;background:#FFC24B"></span><span style="width:10px;height:10px;border-radius:50%;background:#2FCB74"></span><span style="margin-left:10px;font-size:13px;color:#5F5B53">Today’s orders · synced</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px;padding:18px">
+<div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{orders}}" as="o" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:#F6F7FB;font-size:14px">
+<span><strong>{{o.id}}</strong> · {{o.n}}</span>
+<span style="display:grid;justify-items:end">
+<span class="sa" style="grid-area:1 / 1;font-size:12px;font-weight:700;color:#7A4D00;background:#FFF1D6;padding:4px 8px;border-radius:999px;white-space:nowrap;animation:stA 6s {{o.d}} infinite">{{o.a}}</span>
+<span style="grid-area:1 / 1;font-size:12px;font-weight:700;color:#1F3FBF;background:#E6ECFF;padding:4px 8px;border-radius:999px;white-space:nowrap;animation:stB 6s {{o.d}} infinite">{{o.b}}</span>
+</span>
+</div>
+</sc-for>
+</div>
+<div style="flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;color:#5F5B53">Sales this week</span><div class="bars" aria-hidden="true" style="flex:1;min-height:130px;display:flex;align-items:flex-end;gap:8px"><span style="flex:1;height:40%;background:#C7D4FF;border-radius:6px 6px 2px 2px"></span><span style="flex:1;height:62%;background:#A9BFFF;border-radius:6px 6px 2px 2px"></span><span style="flex:1;height:52%;background:#C7D4FF;border-radius:6px 6px 2px 2px"></span><span style="flex:1;height:84%;background:#3D6BFF;border-radius:6px 6px 2px 2px"></span><span style="flex:1;height:70%;background:#A9BFFF;border-radius:6px 6px 2px 2px"></span></div></div>
+</div>
+<div aria-hidden="true" style="position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#1B1A17;color:#F5F2EC;font-size:13px;font-weight:600;box-shadow:0 12px 24px rgba(0,0,0,.2);animation:toast 6s 1.2s infinite both"><span style="width:8px;height:8px;border-radius:50%;background:#2FCB74"></span>Order #1044 logged</div>
+</div>
+</div>
+<div class="rv" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#1F3FBF">PROJECT 01 · DEMO</span>
+<h3 style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.05">“E-commerce operations system”</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">Four n8n workflows that receive every order, validate it, log the sale, update stock, notify the customer and feed a dashboard.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">n8n</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Google Sheets</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Gmail</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Looker Studio</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://felipemarti.netlify.app/en/projects/ecommerce-operations-automation/" style="padding:13px 18px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:600">See case study and video ↗</a><button type="button" onClick="{{tgEco}}" aria-expanded="{{ecoOpen}}" style="padding:13px 18px;border-radius:999px;border:1.5px solid #1B1A17;background:transparent;font-weight:600">{{ecoBtn}}</button></div>
+</div>
+</div>
+<div class="acc" style="display:grid;grid-template-rows:{{ecoRows}}"><div style="overflow:hidden">
+<div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px">
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">THE PROBLEM</span><p style="margin:0;line-height:1.6;color:#4A4740">A small online store enters orders by hand, tracks stock in a spreadsheet and confirms every sale by message: slow and error-prone.</p></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">WHAT I BUILT</span><sc-for list="{{ecoBuilt}}" as="b" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3FBF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l4 4 10-10"></path></svg>{{b}}</div></sc-for></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">RESULT</span><p style="margin:0;line-height:1.6;color:#4A4740">Tested end to end in a demo environment, with every test case passing.</p></div>
+</div>
+</div></div>
+<div class="rv" style="margin-top:34px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#5F5B53">THE FLOW, STEP BY STEP</span>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px">
+<div aria-hidden="true" class="hidem" style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(61,107,255,.25)"><span style="position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#3D6BFF;box-shadow:0 0 0 4px rgba(61,107,255,.18);animation:ride 3s linear infinite"></span></div>
+<sc-for list="{{flowA}}" as="f" hint-placeholder-count="5"><div style="position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(27,26,23,.08);animation:{{f.anim}}"><span style="font-size:12px;font-weight:700;opacity:.7">{{f.n}}</span><span style="font-weight:700">{{f.t}}</span></div></sc-for>
+</div>
+</div>
+<div class="rv" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px">
+<div style="padding:24px;border-radius:24px;border:2px dashed rgba(61,107,255,.45);display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">PROJECT 03 · IN PROGRESS</span><span style="font-weight:800;font-size:22px">Wholesale order system</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{stages}}" as="sg" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:{{sg.bg}};color:{{sg.fg}};font-size:13px;font-weight:700"><span style="width:8px;height:8px;border-radius:50%;background:{{sg.dot}};animation:{{sg.anim}}"></span>{{sg.t}}</span></sc-for></div>
+</div>
+<a href="#clientes" onClick="{{pickC2}}" class="card" style="padding:24px;border-radius:24px;border:2px solid rgba(61,107,255,.35);background:#FFFFFF;display:flex;align-items:center;gap:18px"><img src="/_blob/5d4d8a9a0fe7e1eaa3553f0bf1d3ccde" alt="" style="width:64px;height:64px;flex:none;border-radius:18px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)"><span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">CLIENT</span><span style="font-weight:800;font-size:22px">PreActivity</span><span style="color:#4A4740;line-height:1.5">System: stock, cash and restocking · see in Clients →</span></span></a>
+</div>
+</div>
+
+<div id="cap-crm" style="padding:100px 0;border-top:1px solid rgba(27,26,23,.1)">
+<div class="rv" style="display:flex;align-items:center;gap:22px;margin-bottom:44px;flex-wrap:wrap">
+<span style="padding:6px 12px;border-radius:999px;background:#DDF6E9;color:#0B7A45;font-size:13px;font-weight:800">02</span>
+<h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1">Sales & CRM</h2>
+<div class="px" style="position:relative;width:92px;height:92px;flex:none"><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:78px;height:78px;background:radial-gradient(circle at 32% 28%,#A8F0CB 0%,#19B36B 45%,#0B7A45 100%);box-shadow:0 18px 30px rgba(25,179,107,.35);animation-delay:-2s"></div><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;position:absolute;right:0;bottom:4px;width:24px;height:24px;background:radial-gradient(circle at 32% 28%,#A8F0CB,#19B36B 60%,#0B7A45);animation-delay:-5s"></div></div>
+<span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#5F5B53">leads, follow-up and AI</span>
+</div>
+<div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-20px 0 44px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0B7A45;margin-right:4px">WHAT CAN BE AUTOMATED</span><sc-for list="{{svc1}}" as="e1" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#FFFFFF;font-size:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span style="font-weight:700">{{e1.a}}</span><span style="color:#0B7A45;font-weight:800">→</span><span>{{e1.b}}</span></span></sc-for></div>
+<div style="display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center">
+<div class="rv" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#0B7A45">PROJECT 02 · DEMO · FICTIONAL COMPANY</span>
+<h3 style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.05">“Automated lead management for NEXORA Real Estate”</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">Five workflows connected to HubSpot that capture every lead, follow up by email and use AI to read and classify the replies.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">n8n</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">HubSpot</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Gmail</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Gemini</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://felipemarti.netlify.app/en/projects/automated-lead-management/" style="padding:13px 18px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:600">See case study and video ↗</a><button type="button" onClick="{{tgNex}}" aria-expanded="{{nexOpen}}" style="padding:13px 18px;border-radius:999px;border:1.5px solid #1B1A17;background:transparent;font-weight:600">{{nexBtn}}</button></div>
+</div>
+<div class="card rv" style="flex:1 1 520px;min-width:0;background:#DDF6E9;border-radius:30px;padding:clamp(18px,3vw,34px)">
+<div style="background:#FFFFFF;border-radius:18px;box-shadow:0 20px 40px rgba(11,122,69,.14);padding:18px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#5F5B53"><span>Leads · NEXORA</span><span>updates itself</span></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#F4FAF7;min-height:176px"><span style="font-size:12px;font-weight:700;color:#5F5B53">New</span><span style="padding:10px;border-radius:10px;background:#FFFFFF;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.06)">Carla · 1-bed apartment</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#F4FAF7;min-height:176px"><span style="font-size:12px;font-weight:700;color:#5F5B53">Follow-up</span><span style="padding:10px;border-radius:10px;background:#FFFFFF;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.06)">Diego · house</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:#F4FAF7;min-height:176px"><span style="font-size:12px;font-weight:700;color:#5F5B53">Interested</span><span style="padding:10px;border-radius:10px;background:#FFFFFF;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.06)">Sofía · townhouse</span></div>
+<div aria-hidden="true" style="position:absolute;left:0;top:78px;width:calc((100% - 20px) / 3);padding:0 10px;animation:slide3 7s cubic-bezier(.65,0,.35,1) infinite"><div style="padding:10px;border-radius:10px;background:#1B1A17;color:#F5F2EC;font-size:13px;box-shadow:0 10px 20px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px"><span>Martín · 2-bed apartment</span><span style="width:fit-content;font-size:11px;font-weight:700;padding:3px 7px;border-radius:999px;background:#19B36B;color:#06240F">AI: interested</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="acc" style="display:grid;grid-template-rows:{{nexRows}}"><div style="overflow:hidden">
+<div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px">
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0B7A45">THE PROBLEM</span><p style="margin:0;line-height:1.6;color:#4A4740">Scenario: a real estate agency gets lots of enquiries, and leads go cold before anyone replies.</p></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0B7A45">WHAT I BUILT</span><sc-for list="{{nexBuilt}}" as="b" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l4 4 10-10"></path></svg>{{b}}</div></sc-for></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0B7A45">RESULT</span><p style="margin:0;line-height:1.6;color:#4A4740">All five workflows run end to end with test data.</p></div>
+</div>
+</div></div>
+<div class="rv" style="margin-top:34px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#5F5B53">THE FLOW, STEP BY STEP</span>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px">
+<div aria-hidden="true" class="hidem" style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(25,179,107,.3)"><span style="position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#19B36B;box-shadow:0 0 0 4px rgba(25,179,107,.18);animation:ride 3s linear infinite"></span></div>
+<sc-for list="{{flowB}}" as="f" hint-placeholder-count="5"><div style="position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(27,26,23,.08);animation:{{f.anim}}"><span style="font-size:12px;font-weight:700;opacity:.7">{{f.n}}</span><span style="font-weight:700">{{f.t}}</span></div></sc-for>
+</div>
+</div>
+<div class="rv" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px">
+<a href="#clientes" onClick="{{pickC1}}" class="card" style="padding:24px;border-radius:24px;border:2px solid rgba(25,179,107,.4);background:#FFFFFF;display:flex;align-items:center;gap:18px"><img src="/_blob/824d90265f8da62d7056e95305d4d088" alt="" style="width:64px;height:64px;flex:none;border-radius:18px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)"><span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#0B7A45">CLIENT</span><span style="font-weight:800;font-size:22px">F&amp;F Soluciones Técnicas</span><span style="color:#4A4740;line-height:1.5">System: enquiries, quotes and site visits · see in Clients →</span></span></a>
+</div>
+</div>
+
+<div id="cap-mkt" style="padding:100px 0 110px;border-top:1px solid rgba(27,26,23,.1)">
+<div class="rv" style="display:flex;align-items:center;gap:22px;margin-bottom:36px;flex-wrap:wrap">
+<span style="padding:6px 12px;border-radius:999px;background:#FFE7D8;color:#A33E08;font-size:13px;font-weight:800">03</span>
+<h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1">Marketing</h2>
+<div class="px" style="position:relative;width:92px;height:92px;flex:none"><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;width:78px;height:78px;background:radial-gradient(circle at 32% 28%,#FFD2B3 0%,#FF7A2F 45%,#C24A0B 100%);box-shadow:0 18px 30px rgba(255,122,47,.35);animation-delay:-4s"></div><div class="blob" aria-hidden="true" style="border-radius:56% 44% 50% 50%/48% 54% 46% 52%;position:absolute;right:0;bottom:4px;width:24px;height:24px;background:radial-gradient(circle at 32% 28%,#FFD2B3,#FF7A2F 60%,#C24A0B);animation-delay:-1s"></div></div>
+<span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:22px;color:#5F5B53">contacts, social media and Partners</span>
+</div>
+<div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-20px 0 44px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#A33E08;margin-right:4px">WHAT CAN BE AUTOMATED</span><sc-for list="{{svc2}}" as="e2" hint-placeholder-count="3"><span style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:#FFFFFF;font-size:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)"><span style="font-weight:700">{{e2.a}}</span><span style="color:#A33E08;font-weight:800">→</span><span>{{e2.b}}</span></span></sc-for></div>
+<div class="rv" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px">
+<a href="#clientes" onClick="{{pickC0}}" class="card" style="padding:28px;border-radius:26px;min-height:180px;border:2px solid rgba(194,74,11,.4);background:#FFFFFF;display:flex;align-items:center;gap:18px"><img src="/_blob/6832a0b7996058d5fc721372130695ce" alt="" style="width:72px;height:72px;flex:none;border-radius:18px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)"><span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#A33E08">CLIENT</span><span style="font-weight:800;font-size:22px">ONE MORE</span><span style="color:#4A4740;line-height:1.5">System: WhatsApp orders and Partners · see in Clients →</span></span></a>
+<a href="#contacto" class="card" style="padding:28px;border-radius:26px;background:#1B1A17;color:#F5F2EC;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:180px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#FFB78A">WHAT IF IT’S YOURS?</span><span style="font-weight:800;font-size:26px;line-height:1.15">This spot is open for your project →</span></a>
+</div>
+</div>
+</section>
+
+<section id="clientes" style="max-width:1280px;margin:0 auto;padding:30px clamp(20px,4vw,48px) 110px">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">CLIENTS</span><h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:.98">Real businesses,<br><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">tailored systems</span></h2></div>
+<p style="margin:0;max-width:42ch;font-size:17px;line-height:1.6;color:#4A4740">Every business works differently. For each one I designed a system that is rolled out in stages, and results are added as it goes live.</p>
+</div>
+<div role="tablist" aria-label="Clientes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-bottom:22px">
+<sc-for list="{{clientTabs}}" as="ct" hint-placeholder-count="3"><button type="button" role="tab" class="ctab" aria-selected="{{ct.sel}}" onClick="{{ct.pick}}" style="display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;border:2px solid {{ct.bd}};background:{{ct.bg}};text-align:left;box-shadow:{{ct.sh}}"><img src="{{ct.logo}}" alt="" style="width:48px;height:48px;flex:none;border-radius:15px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)"><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-weight:800;font-size:18px;color:#1B1A17">{{ct.name}}</span><span style="font-size:13px;color:#5F5B53">{{ct.rubro}}</span></span></button></sc-for>
+</div>
+<sc-if value="{{showC0}}" hint-placeholder-val="{{true}}">
+<div class="pin" style="--cc:{{c0.color}};display:flex;flex-wrap:wrap;gap:22px;align-items:stretch">
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:20px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="{{c0.logo}}" alt="{{c0.name}} logo" style="width:84px;height:84px;flex:none;border-radius:22px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 200px"><span style="font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.05">{{c0.name}}</span><span style="font-size:15px;color:#5F5B53">{{c0.rubro}}</span></div>
+<span style="padding:7px 12px;border-radius:999px;background:{{c0.stBg}};color:{{c0.stFg}};font-size:13px;font-weight:800;white-space:nowrap">{{c0.status}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c0.ink}}">THE CHALLENGE</span><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">{{c0.challenge}}</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c0.ink}}">WHAT THE SYSTEM SOLVES</span>
+<sc-for list="{{c0.solves}}" as="sv0" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.5;font-size:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c0.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l4 4 10-10"></path></svg>{{sv0}}</div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{c0.tools}}" as="tl0" hint-placeholder-count="4"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#F5F2EC;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">{{tl0}}</span></sc-for></div>
+<div style="position:relative;margin-top:auto;padding:20px 22px;border-radius:20px;background:{{c0.soft}};display:flex;flex-direction:column;gap:8px"><sc-if value="{{c0.draft}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:-12px;right:16px;padding:5px 9px;background:#FFE58A;border-radius:6px;font-size:11px;font-weight:800;color:#1B1A17;transform:rotate(2deg);box-shadow:0 4px 10px rgba(27,26,23,.12)">{{c0.draftNote}}</span></sc-if><sc-if value="{{c0.hasLabel}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c0.ink}}">{{c0.qLabel}}</span></sc-if><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;line-height:1.32;color:#1B1A17">{{c0.quote}}</span><span style="font-size:13px;font-weight:700;color:{{c0.ink}}">{{c0.who}}</span></div>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#1B1A17;color:#F5F2EC;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px;background-image:radial-gradient(rgba(245,242,236,.07) 1px,transparent 1px);background-size:22px 22px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.1em;color:{{c0.color}}">DESIGNED SYSTEM</span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1">“{{c0.sys}}”</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px">
+<div aria-hidden="true" style="position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:rgba(245,242,236,.18)"><span style="position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:{{c0.color}};box-shadow:0 0 0 4px rgba(245,242,236,.08);animation:rideY 5s linear infinite"></span></div>
+<sc-for list="{{c0.steps}}" as="sp0" hint-placeholder-count="5"><div style="position:relative;display:flex;gap:16px;align-items:flex-start"><span style="flex:none;width:44px;height:44px;border-radius:14px;background:#2A2925;color:#F5F2EC;display:flex;align-items:center;justify-content:center;font-weight:800;animation:{{sp0.anim}}">{{sp0.n}}</span><span style="display:flex;flex-direction:column;gap:3px;padding-top:2px"><span style="font-weight:700;font-size:17px">{{sp0.t}}</span><span style="font-size:14px;line-height:1.45;color:#C9C3B8">{{sp0.d}}</span></span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showC1}}" hint-placeholder-val="{{false}}">
+<div class="pin" style="--cc:{{c1.color}};display:flex;flex-wrap:wrap;gap:22px;align-items:stretch">
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:20px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="{{c1.logo}}" alt="{{c1.name}} logo" style="width:84px;height:84px;flex:none;border-radius:22px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 200px"><span style="font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.05">{{c1.name}}</span><span style="font-size:15px;color:#5F5B53">{{c1.rubro}}</span></div>
+<span style="padding:7px 12px;border-radius:999px;background:{{c1.stBg}};color:{{c1.stFg}};font-size:13px;font-weight:800;white-space:nowrap">{{c1.status}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c1.ink}}">THE CHALLENGE</span><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">{{c1.challenge}}</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c1.ink}}">WHAT THE SYSTEM SOLVES</span>
+<sc-for list="{{c1.solves}}" as="sv1" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.5;font-size:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c1.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l4 4 10-10"></path></svg>{{sv1}}</div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{c1.tools}}" as="tl1" hint-placeholder-count="4"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#F5F2EC;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">{{tl1}}</span></sc-for></div>
+<div style="position:relative;margin-top:auto;padding:20px 22px;border-radius:20px;background:{{c1.soft}};display:flex;flex-direction:column;gap:8px"><sc-if value="{{c1.draft}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:-12px;right:16px;padding:5px 9px;background:#FFE58A;border-radius:6px;font-size:11px;font-weight:800;color:#1B1A17;transform:rotate(2deg);box-shadow:0 4px 10px rgba(27,26,23,.12)">{{c1.draftNote}}</span></sc-if><sc-if value="{{c1.hasLabel}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c1.ink}}">{{c1.qLabel}}</span></sc-if><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;line-height:1.32;color:#1B1A17">{{c1.quote}}</span><span style="font-size:13px;font-weight:700;color:{{c1.ink}}">{{c1.who}}</span></div>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#1B1A17;color:#F5F2EC;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px;background-image:radial-gradient(rgba(245,242,236,.07) 1px,transparent 1px);background-size:22px 22px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.1em;color:{{c1.color}}">DESIGNED SYSTEM</span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1">“{{c1.sys}}”</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px">
+<div aria-hidden="true" style="position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:rgba(245,242,236,.18)"><span style="position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:{{c1.color}};box-shadow:0 0 0 4px rgba(245,242,236,.08);animation:rideY 5s linear infinite"></span></div>
+<sc-for list="{{c1.steps}}" as="sp1" hint-placeholder-count="5"><div style="position:relative;display:flex;gap:16px;align-items:flex-start"><span style="flex:none;width:44px;height:44px;border-radius:14px;background:#2A2925;color:#F5F2EC;display:flex;align-items:center;justify-content:center;font-weight:800;animation:{{sp1.anim}}">{{sp1.n}}</span><span style="display:flex;flex-direction:column;gap:3px;padding-top:2px"><span style="font-weight:700;font-size:17px">{{sp1.t}}</span><span style="font-size:14px;line-height:1.45;color:#C9C3B8">{{sp1.d}}</span></span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showC2}}" hint-placeholder-val="{{false}}">
+<div class="pin" style="--cc:{{c2.color}};display:flex;flex-wrap:wrap;gap:22px;align-items:stretch">
+<div style="flex:1 1 440px;min-width:0;background:#FFFFFF;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:20px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<img src="{{c2.logo}}" alt="{{c2.name}} logo" style="width:84px;height:84px;flex:none;border-radius:22px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 200px"><span style="font-weight:800;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.02em;line-height:1.05">{{c2.name}}</span><span style="font-size:15px;color:#5F5B53">{{c2.rubro}}</span></div>
+<span style="padding:7px 12px;border-radius:999px;background:{{c2.stBg}};color:{{c2.stFg}};font-size:13px;font-weight:800;white-space:nowrap">{{c2.status}}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c2.ink}}">THE CHALLENGE</span><p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">{{c2.challenge}}</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c2.ink}}">WHAT THE SYSTEM SOLVES</span>
+<sc-for list="{{c2.solves}}" as="sv2" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.5;font-size:16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c2.ink}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="M5 12l4 4 10-10"></path></svg>{{sv2}}</div></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{c2.tools}}" as="tl2" hint-placeholder-count="4"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#F5F2EC;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">{{tl2}}</span></sc-for></div>
+<div style="position:relative;margin-top:auto;padding:20px 22px;border-radius:20px;background:{{c2.soft}};display:flex;flex-direction:column;gap:8px"><sc-if value="{{c2.draft}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:-12px;right:16px;padding:5px 9px;background:#FFE58A;border-radius:6px;font-size:11px;font-weight:800;color:#1B1A17;transform:rotate(2deg);box-shadow:0 4px 10px rgba(27,26,23,.12)">{{c2.draftNote}}</span></sc-if><sc-if value="{{c2.hasLabel}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:{{c2.ink}}">{{c2.qLabel}}</span></sc-if><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:21px;line-height:1.32;color:#1B1A17">{{c2.quote}}</span><span style="font-size:13px;font-weight:700;color:{{c2.ink}}">{{c2.who}}</span></div>
+</div>
+<div style="flex:1 1 440px;min-width:0;background:#1B1A17;color:#F5F2EC;border-radius:30px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:22px;background-image:radial-gradient(rgba(245,242,236,.07) 1px,transparent 1px);background-size:22px 22px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.1em;color:{{c2.color}}">DESIGNED SYSTEM</span><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(28px,2.8vw,38px);line-height:1.1">“{{c2.sys}}”</span></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:14px">
+<div aria-hidden="true" style="position:absolute;left:21px;top:22px;bottom:22px;width:2px;background:rgba(245,242,236,.18)"><span style="position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:{{c2.color}};box-shadow:0 0 0 4px rgba(245,242,236,.08);animation:rideY 5s linear infinite"></span></div>
+<sc-for list="{{c2.steps}}" as="sp2" hint-placeholder-count="5"><div style="position:relative;display:flex;gap:16px;align-items:flex-start"><span style="flex:none;width:44px;height:44px;border-radius:14px;background:#2A2925;color:#F5F2EC;display:flex;align-items:center;justify-content:center;font-weight:800;animation:{{sp2.anim}}">{{sp2.n}}</span><span style="display:flex;flex-direction:column;gap:3px;padding-top:2px"><span style="font-weight:700;font-size:17px">{{sp2.t}}</span><span style="font-size:14px;line-height:1.45;color:#C9C3B8">{{sp2.d}}</span></span></div></sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</section>
+
+<section id="proceso" style="background:#FFFFFF;border-radius:48px;margin:0 clamp(8px,2vw,24px)">
+<div style="max-width:1280px;margin:0 auto;padding:100px clamp(20px,4vw,48px) 90px">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">PROCESS</span><h2 style="margin:0;font-weight:800;font-size:clamp(40px,5vw,72px);letter-spacing:-.04em;line-height:.98">How we <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">work</span></h2></div>
+<p style="margin:0;max-width:38ch;font-size:17px;line-height:1.6;color:#4A4740">Five steps, from the problem to a system that runs on its own.</p>
+</div>
+<div class="board" style="position:relative;height:440px">
+<svg aria-hidden="true" viewBox="0 0 1200 440" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+<path d="M50 310 C 150 310, 230 140, 330 140 S 500 300, 600 300 S 770 130, 870 130 S 1050 280, 1150 280" stroke="#E4DED2" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="2 18"></path>
+<path class="trace" d="M50 310 C 150 310, 230 140, 330 140 S 500 300, 600 300 S 770 130, 870 130 S 1050 280, 1150 280" pathLength="1" stroke="#1B1A17" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="0"></path>
+<circle r="12" fill="#FF7A2F" stroke="#FFFFFF" stroke-width="4"><animateMotion dur="9s" repeatCount="indefinite" path="M50 310 C 150 310, 230 140, 330 140 S 500 300, 600 300 S 770 130, 870 130 S 1050 280, 1150 280"></animateMotion></circle>
+</svg>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<div style="position:absolute;left:{{st.x}};top:{{st.y}};width:0;height:0">
+<span style="position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:18px;background:{{st.c}};color:{{st.fg}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 6px 0 {{st.edge}},0 14px 24px rgba(27,26,23,.16);rotate:{{st.rot}}">{{st.n}}</span>
+<div class="rv" style="position:absolute;left:0;top:{{st.cardTop}};transform:translateX({{st.ax}});width:210px;padding:16px 18px;border-radius:20px;background:#F5F2EC;display:flex;flex-direction:column;gap:6px;text-align:left">
+<span style="font-weight:800;font-size:18px;letter-spacing:-.01em">{{st.t}}</span>
+<span style="font-size:14px;line-height:1.45;color:#4A4740">{{st.p}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div class="stack" style="position:relative;display:flex;flex-direction:column;gap:22px;padding-left:72px">
+<div aria-hidden="true" style="position:absolute;left:28px;top:10px;bottom:10px;width:3px;border-radius:3px;background:repeating-linear-gradient(180deg,#1B1A17 0 8px,transparent 8px 16px)"></div>
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="5">
+<div class="rv" style="position:relative;display:flex;flex-direction:column;gap:6px">
+<span style="position:absolute;left:-72px;top:0;width:58px;height:58px;border-radius:18px;background:{{st.c}};color:{{st.fg}};display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 6px 0 {{st.edge}}">{{st.n}}</span>
+<span style="font-weight:800;font-size:20px;padding-top:4px">{{st.t}}</span>
+<span style="font-size:15px;line-height:1.5;color:#4A4740">{{st.p}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="simulador" style="max-width:1280px;margin:0 auto;padding:40px clamp(20px,4vw,48px) 110px">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:30px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">SIMULATOR</span><h2 style="margin:0;font-weight:800;font-size:clamp(38px,4.6vw,64px);letter-spacing:-.04em;line-height:.98">Your first flow, <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">in 3 clicks</span></h2></div>
+<p style="margin:0;max-width:40ch;font-size:17px;line-height:1.6;color:#4A4740">Every automation works like this: something happens, the system acts and someone gets notified.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:22px;align-items:stretch">
+<div class="rv" style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:22px;background:#FFFFFF;border-radius:30px;padding:28px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<sc-for list="{{simGroups}}" as="g" hint-placeholder-count="3">
+<div role="group" aria-label="{{g.label}}" style="display:flex;flex-direction:column;gap:10px">
+<span style="font-weight:800;font-size:17px"><span style="color:{{g.ink}}">{{g.n}}</span> · {{g.label}}</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{g.opts}}" as="op" hint-placeholder-count="4"><button type="button" class="opt" aria-pressed="{{op.sel}}" onClick="{{op.pick}}" style="border:0;padding:11px 14px;border-radius:14px;background:{{op.bg}};color:{{op.fg}};font-weight:700;font-size:14px;box-shadow:inset 0 -3px 0 {{op.edge}}">{{op.l}}</button></sc-for></div>
+</div>
+</sc-for>
+</div>
+<div class="rv" style="flex:1 1 440px;min-width:0;background:#1B1A17;color:#F5F2EC;border-radius:30px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;background-image:radial-gradient(rgba(245,242,236,.08) 1px,transparent 1px);background-size:22px 22px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#C9C3B8">YOUR FLOW</span>
+<div style="display:flex;align-items:center;gap:0">
+<sc-for list="{{simNodes}}" as="sn" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;flex:{{sn.flex}};min-width:0">
+<div class="{{sn.cls}}" style="flex:none;width:clamp(76px,9vw,112px);display:flex;flex-direction:column;align-items:center;gap:10px;animation-delay:{{sn.d}}">
+<span style="width:64px;height:64px;border-radius:20px;background:{{sn.c}};color:{{sn.fg}};display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 {{sn.edge}}"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sn.icon}}"></path></svg></span>
+<span style="font-size:13px;font-weight:700;text-align:center;line-height:1.25">{{sn.l}}</span>
+</div>
+<sc-if value="{{sn.line}}" hint-placeholder-val="{{true}}"><div class="{{simLine}}" style="flex:1;height:3px;margin:0 6px 30px;border-radius:3px;background:repeating-linear-gradient(90deg,#F5F2EC 0 8px,transparent 8px 14px);animation-delay:{{sn.d}}"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<p aria-live="polite" style="margin:0;font-size:clamp(20px,2vw,26px);line-height:1.35;font-weight:600">{{simText}}</p>
+<sc-if value="{{simMatch}}" hint-placeholder-val="{{true}}"><a href="{{simMatchHref}}" onClick="{{simMatchClick}}" style="width:fit-content;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(245,242,236,.1);color:#F5F2EC;font-size:14px;font-weight:600"><span style="width:8px;height:8px;border-radius:50%;background:{{simMatchDot}}"></span>Similar to a real project: {{simMatchName}} →</a></sc-if>
+<a href="#contacto" style="width:fit-content;padding:14px 20px;border-radius:999px;background:#F5F2EC;color:#1B1A17;font-weight:700">Shall we build it for real? Let’s talk →</a>
+</div>
+</div>
+</section>
+<section id="notas" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 110px">
+<div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">WORKSHOP NOTES</span><h2 style="margin:0;font-weight:800;font-size:clamp(38px,4.6vw,64px);letter-spacing:-.04em;line-height:.98">What I learn, <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">in writing</span></h2></div>
+<p style="margin:0;max-width:40ch;font-size:17px;line-height:1.6;color:#4A4740">Short notes on how I solve real problems with automation.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px">
+<sc-for list="{{notes}}" as="nt" hint-placeholder-count="3">
+<div class="card rv" style="background:#FFFFFF;border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:{{nt.ink}}"><span style="width:10px;height:10px;border-radius:50%;background:{{nt.c}}"></span>{{nt.tag}}</span><span style="font-size:12px;font-weight:700;color:#5F5B53">{{nt.min}}</span></div>
+<span style="font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em">{{nt.t}}</span>
+<span style="font-size:16px;line-height:1.55;color:#4A4740">{{nt.ex}}</span>
+<div class="acc" style="display:grid;grid-template-rows:{{nt.rows}}"><div style="overflow:hidden"><div style="display:flex;flex-direction:column;gap:10px;padding:6px 0 4px;border-top:1px solid rgba(27,26,23,.1)"><sc-for list="{{nt.body}}" as="pa" hint-placeholder-count="4"><p style="margin:0;font-size:15px;line-height:1.6;color:#1B1A17">{{pa}}</p></sc-for></div></div></div>
+<button type="button" onClick="{{nt.toggle}}" aria-expanded="{{nt.open}}" style="margin-top:auto;align-self:flex-start;border:0;background:#F5F2EC;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;color:#1B1A17;display:flex;align-items:center;gap:8px">{{nt.btn}}<span aria-hidden="true" style="display:inline-block;transition:transform .3s;transform:rotate({{nt.rot}})">↓</span></button>
+</div>
+</sc-for>
+</div>
+</section>
+<section id="preguntas" style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,48px) 110px">
+<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div class="rv" style="flex:0 1 360px;min-width:260px;display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:700;letter-spacing:.1em;color:#5F5B53">FAQ</span><h2 style="margin:0;font-weight:800;font-size:clamp(38px,4.6vw,64px);letter-spacing:-.04em;line-height:.98">What people usually <span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400">ask</span></h2></div>
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{faq}}" as="fq" hint-placeholder-count="5">
+<div class="rv" style="background:#FFFFFF;border-radius:22px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
+<button type="button" onClick="{{fq.toggle}}" aria-expanded="{{fq.open}}" style="width:100%;border:0;background:transparent;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font-weight:700;font-size:18px;color:#1B1A17">{{fq.q}}<span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:50%;background:#F5F2EC;display:flex;align-items:center;justify-content:center;font-size:20px;transition:transform .3s;transform:rotate({{fq.rot}})">+</span></button>
+<div class="acc" style="display:grid;grid-template-rows:{{fq.rows}}"><div style="overflow:hidden"><p style="margin:0;padding:0 24px 22px;font-size:16px;line-height:1.6;color:#4A4740">{{fq.a}}</p></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<section id="contacto" class="orb" style="position:relative;max-width:1280px;margin:0 auto;padding:130px clamp(20px,4vw,48px);display:flex;justify-content:center;align-items:center;min-height:1000px;overflow:hidden">
+<div class="ring hidem" style="position:absolute;left:50%;top:50%;width:min(860px,94vw);height:min(860px,94vw);margin-left:calc(min(860px,94vw) / -2);margin-top:calc(min(860px,94vw) / -2);border:1.5px dashed rgba(27,26,23,.18);border-radius:50%">
+<sc-for list="{{orbit}}" as="o" hint-placeholder-count="5">
+<span style="position:absolute;left:{{o.x}};top:{{o.y}};transform:translate(-50%,-50%)"><span class="chip" style="display:block"><a href="{{o.href}}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#FFFFFF;box-shadow:0 10px 24px rgba(27,26,23,.12);font-weight:600;font-size:15px;white-space:nowrap"><span style="width:10px;height:10px;border-radius:50%;background:{{o.c}}"></span>{{o.t}}</a></span></span>
+</sc-for>
+</div>
+<div class="rv" style="position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
+<img class="av" src="/_blob/566c369939a89e39d8769c8bd8d8c79e" alt="Felipe Marti" style="width:132px;height:132px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 6px #FFFFFF,0 20px 40px rgba(27,26,23,.18)">
+<h2 style="margin:0;font-weight:800;font-size:clamp(44px,5.6vw,84px);letter-spacing:-.045em;line-height:.95">Shall we build something<br><span style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.12em;color:#2F5BF0">together?</span></h2>
+<p style="margin:0;max-width:40ch;font-size:18px;line-height:1.55;color:#4A4740">A short call is enough to see what can be automated in your business.</p>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+<a href="mailto:fmart3186@gmail.com" style="padding:16px 24px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:700;font-size:16px">Send an email</a>
+<button type="button" onClick="{{copyMail}}" style="padding:16px 22px;border-radius:999px;border:1.5px solid #1B1A17;background:{{copyBg2}};font-weight:700;font-size:16px">{{copyLabel2}}</button>
+<a href="#contacto" style="display:flex;align-items:center;gap:10px;padding:16px 22px;border-radius:999px;background:#FFFFFF;border:1.5px solid #1B1A17;font-weight:700;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Download CV</a>
+</div>
+</div>
+</section>
+
+<footer style="padding:30px clamp(20px,4vw,48px) 36px;border-top:1px solid rgba(27,26,23,.12);overflow:hidden">
+<a class="wm" href="#inicio" aria-label="felipe marti, back to top" style="display:block;text-align:center;font-weight:800;font-size:clamp(60px,14vw,212px);letter-spacing:-.06em;line-height:1;white-space:nowrap;padding:10px 0 20px">
+<sc-for list="{{wordA}}" as="wa" hint-placeholder-count="6"><span aria-hidden="true" style="transition-delay:{{wa.d}}">{{wa.ch}}</span></sc-for><span aria-hidden="true" style="font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#2F5BF0;margin-left:.06em">marti</span>
+</a>
+<div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;font-size:14px;color:#5F5B53">
+<span>© 2026 Felipe Marti · Process, sales and marketing automation</span>
+<span style="display:flex;flex-wrap:wrap;gap:16px"><a href="mailto:fmart3186@gmail.com" style="color:#1B1A17;font-weight:600">Email</a><a href="https://www.upwork.com/freelancers/~018bf914afbbb1659a" style="color:#1B1A17;font-weight:600">Upwork ↗</a><a href="https://www.linkedin.com/in/felipe-marti-157565293/" style="color:#1B1A17;font-weight:600">LinkedIn ↗</a></span>
+<a href="#inicio" class="mini" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:#FFFFFF;font-weight:700;color:#1B1A17;box-shadow:inset 0 -4px 0 rgba(27,26,23,.14)">↑ Back to top</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10710}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { take: 0, menu: false, lang: 'en', copied: false, eco: false, nex: false, trig: 0, act: 0, noti: 0, simN: 0, faq: 0, cl: 0, note: -1, now: Date.now() };
+  }
+  componentDidMount() {
+    this.iv = setInterval(() => this.setState({ now: Date.now() }), 20000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv);
+    clearTimeout(this.ct);
+  }
+  renderVals() {
+    const s = this.state;
+    const bump = (patch) => this.setState((st) => Object.assign({}, patch, { simN: st.simN + 1 }));
+    const goSim = (patch) => () => { bump(patch); try { const el = document.getElementById('simulador'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { } };
+    const ICON = {
+      bolt: 'M13 2 4 14h7l-1 8 9-12h-7l1-8z',
+      user: 'M20 21v-1a5 5 0 0 0-5-5H9a5 5 0 0 0-5 5v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',
+      form: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
+      mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
+      table: 'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16',
+      crm: 'M4 5h16v5H4zM4 14h10v5H4zM17 15l2 2 3-4',
+      spark: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7L19 16z',
+      box: 'M3 7l9-4 9 4v10l-9 4-9-4V7zM3 7l9 4 9-4M12 11v10',
+      bell: 'M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2zM10 20a2 2 0 0 0 4 0',
+      chart: 'M3 3v18h18M7 15l4-4 3 3 6-7'
+    };
+    const keys = [
+      { label: 'n8n', go: goSim({}), tip: 'The engine that connects everything', x: '6%', y: '17%', rot: '-12deg', bg: '#FF7A2F', fg: '#1B1A17', edge: '#C24A0B', size: '86px', d: '.2s', dx: '-26px', dy: '-18px', cls: 'hidem' },
+      { label: 'Sheets', go: goSim({ act: 0 }), tip: 'Spreadsheets that work like a system', x: '84%', y: '10%', rot: '10deg', bg: '#19B36B', fg: '#06240F', edge: '#0B7A45', size: '94px', d: '.35s', dx: '22px', dy: '-14px', cls: 'hidem' },
+      { label: 'HubSpot', go: goSim({ act: 1 }), tip: 'A CRM to track every lead', x: '87%', y: '52%', rot: '-8deg', bg: '#FFFFFF', fg: '#1B1A17', edge: '#CFC8BA', size: '98px', d: '.5s', dx: '30px', dy: '16px', cls: 'hidem' },
+      { label: 'AI', go: goSim({ act: 2 }), tip: 'Reads and sorts replies', x: '4%', y: '60%', rot: '9deg', bg: '#8B5CF6', fg: '#FFFFFF', edge: '#5B33B8', size: '78px', d: '.65s', dx: '-30px', dy: '20px', cls: 'hidem' },
+      { label: 'Gmail', go: goSim({ noti: 0 }), tip: 'Automatic alerts and follow-ups', x: '12%', y: '38%', rot: '6deg', bg: '#FFFFFF', fg: '#1B1A17', edge: '#CFC8BA', size: '82px', d: '.8s', dx: '-16px', dy: '8px', cls: 'hidem' },
+      { label: 'API', go: goSim({ trig: 2 }), tip: 'Connects tools that don’t talk to each other', x: '79%', y: '76%', rot: '-14deg', bg: '#2F5BF0', fg: '#FFFFFF', edge: '#1F3FBF', size: '74px', d: '.95s', dx: '18px', dy: '26px', cls: 'hidem' },
+      { label: 'Looker', go: goSim({ noti: 2 }), tip: 'Dashboards that update themselves', x: '15%', y: '80%', rot: '-6deg', bg: '#FFE58A', fg: '#1B1A17', edge: '#D6B23A', size: '80px', d: '1.1s', dx: '-12px', dy: '24px', cls: 'hidem' }
+    ];
+    const hl = (n, i) => 'hl ' + (n * 0.6).toFixed(1) + 's linear ' + (i * 0.6).toFixed(1) + 's infinite';
+    const fa = ['Order comes in', 'Validated', 'Logged', 'Stock updated', 'Customer notified'];
+    const fb = ['Lead comes in', 'Created in HubSpot', 'Email follow-up', 'AI reads the reply', 'Lead classified'];
+    const ribbonWords = [['process automation', '#3D6BFF'], ['sales & CRM', '#19B36B'], ['marketing', '#FF7A2F'], ['applied AI', '#8B5CF6'], ['n8n', '#FFE58A'], ['Google Sheets', '#19B36B'], ['HubSpot', '#FF7A2F'], ['APIs and webhooks', '#3D6BFF']];
+    const ribbon = ribbonWords.concat(ribbonWords).map(([t, c]) => ({ t, c }));
+    const triggers = [
+      { l: 'An order comes in', s: 'an order comes in', icon: ICON.box },
+      { l: 'A new lead arrives', s: 'a new lead arrives', icon: ICON.user },
+      { l: 'A form is submitted', s: 'someone submits a form', icon: ICON.form },
+      { l: 'An email arrives', s: 'an email arrives', icon: ICON.mail }
+    ];
+    const actions = [
+      { l: 'Save to Google Sheets', s: 'it’s saved to Google Sheets', icon: ICON.table },
+      { l: 'Create in HubSpot', s: 'it’s created in HubSpot', icon: ICON.crm },
+      { l: 'Classify with AI', s: 'AI classifies it', icon: ICON.spark },
+      { l: 'Update stock', s: 'stock is updated', icon: ICON.box }
+    ];
+    const notifs = [
+      { l: 'Email the customer', s: 'the customer gets an email', icon: ICON.mail },
+      { l: 'Alert the team', s: 'the team gets an alert', icon: ICON.bell },
+      { l: 'Update the dashboard', s: 'the dashboard updates', icon: ICON.chart }
+    ];
+    const mkOpts = (list, cur, key, color, edge, soft) => list.map((o, i) => ({
+      l: o.l, sel: cur === i, pick: () => bump({ [key]: i }),
+      bg: cur === i ? color : soft, fg: cur === i ? '#FFFFFF' : '#1B1A17', edge: cur === i ? edge : 'rgba(27,26,23,.12)'
+    }));
+    const t = triggers[s.trig], a = actions[s.act], nn = notifs[s.noti];
+    const alt = s.simN % 2 === 0;
+    const now = new Date(s.now);
+    let clock = '--:--', clockDay = 'Buenos Aires';
+    try {
+      clock = now.toLocaleTimeString('en-GB', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hour12: false });
+      clockDay = now.toLocaleDateString('en-US', { timeZone: 'America/Argentina/Buenos_Aires', weekday: 'long' });
+      clockDay = clockDay.charAt(0).toUpperCase() + clockDay.slice(1);
+    } catch (e) { }
+    const faqData = [
+      { q: 'Do I need to be good with tech?', a: 'No. You just tell me how things work today. I handle the technical side, and at the end everything is running and explained.' },
+      { q: 'Which tools do you use?', a: 'Mainly n8n, Google Sheets, Gmail, HubSpot and APIs. If your business already uses other tools, we look at how to integrate them.' },
+      { q: 'What happens if something breaks?', a: 'Every flow is tested with real cases and edge cases before handover. During the first weeks I stay close and adjust whatever is needed.' },
+      { q: 'How long does a project take?', a: 'It depends on the scope. We define it during discovery, before starting, so there are no surprises.' },
+      { q: 'Can we work remotely?', a: 'Yes. All my work is remote, in English or Spanish, with clients from any country.' }
+    ];
+    const notesData = [
+      { tag: 'Operations', c: '#3D6BFF', ink: '#1F3FBF', min: '3 min read', t: 'How to validate orders in n8n before they reach the spreadsheet',
+        ex: 'One badly entered order breaks the stock count, the cash and the report. Better to stop it at the door.',
+        body: ['When an order comes in through a form, a catalog or WhatsApp, the first thing I do in n8n is check it before saving it. Three simple checks prevent most problems.',
+          '1. Required fields: name, product, quantity and payment method. If something is missing, the flow asks for it instead of saving a half-finished order.',
+          '2. Format: quantities as numbers, phone numbers without spaces and amounts with the same decimal separator. A few lines of JavaScript in a Code node make everything consistent.',
+          '3. Duplicates: if the same customer sends the same order twice within a few minutes, it gets flagged for review instead of deducting stock twice.',
+          'Anything that fails the checks goes to a “review” tab with the reason. The main spreadsheet stays clean, and nobody has to fix numbers at the end of the month.'] },
+      { tag: 'Sales & CRM', c: '#19B36B', ink: '#0B7A45', min: '3 min read', t: 'HubSpot + AI: classifying replies without reading them one by one',
+        ex: 'When lots of replies come in, AI can do the first pass and surface only the ones that matter.',
+        body: ['In the lead management system, every reply from a contact goes through an AI step before reaching HubSpot. It doesn’t answer for anyone: it only classifies.',
+          'I ask it for one of three categories: interested, has a question, or not interested. With that, n8n updates the lead stage and, if there is interest, alerts the salesperson.',
+          'Two rules I always follow: the AI picks from a closed list, never free text, and when it isn’t sure, the lead goes to human review.',
+          'The result: the team opens HubSpot and sees first who is worth calling today, instead of reading the whole inbox.'] },
+      { tag: 'Data', c: '#FF7A2F', ink: '#A33E08', min: '4 min read', t: 'Google Sheets as a database: when it works and when it doesn’t',
+        ex: 'For many small businesses, a well-built spreadsheet is enough. The trouble starts when it is used for everything.',
+        body: ['Google Sheets is the starting point for almost all my projects: it’s free, the team already knows it and it connects easily with n8n and Looker Studio.',
+          'It works well with one tab per type of data (orders, products, customers), one row per record and columns that never get renamed. With a few thousand rows per tab, it runs perfectly.',
+          'It starts falling short when several people edit the same thing at once, when you need complex relationships between data, or when volume grows a lot. That’s when it makes sense to move to a database like Airtable or Supabase.',
+          'My rule: start with Sheets, get the structure right from day one, and migrate only when the business asks for it.'] }
+    ];
+    const servicesData = [
+        { k: 'OPERATIONS', t: 'Orders, stock and internal tasks', d: 'So what is done by hand today runs on its own.', ink: '#1F3FBF', grad: 'radial-gradient(circle at 32% 28%,#A9BFFF 0%,#3D6BFF 45%,#1F3FBF 100%)',
+          ex: [{ a: 'New order', b: 'logged, stock updated' }, { a: 'Low stock', b: 'team alert' }, { a: 'Invoice', b: 'saved to Drive + alert' }] },
+        { k: 'SALES & CRM', t: 'Leads that don’t go cold', d: 'So no enquiry goes unanswered.', ink: '#0B7A45', grad: 'radial-gradient(circle at 32% 28%,#A8F0CB 0%,#19B36B 45%,#0B7A45 100%)',
+          ex: [{ a: 'New enquiry', b: 'lead in HubSpot' }, { a: 'No reply', b: 'automatic follow-up' }, { a: 'Reply', b: 'AI classifies it' }] },
+        { k: 'MARKETING', t: 'Contacts that become customers', d: 'So every contact gets what they need, on time.', ink: '#A33E08', grad: 'radial-gradient(circle at 32% 28%,#FFD2B3 0%,#FF7A2F 45%,#C24A0B 100%)',
+          ex: [{ a: 'Form', b: 'contact list' }, { a: 'New customer', b: 'welcome email' }, { a: 'Every Monday', b: 'results report' }] }
+    ];
+    const clientsData = [
+      { name: 'ONE MORE', mono: '+1', logo: '/_blob/6832a0b7996058d5fc721372130695ce', rubro: 'Supplements and fitness culture · Hurlingham', color: '#A6E35F', ink: '#3B5E12', soft: '#EEF9DD', status: 'Being implemented', stBg: '#E6F6CF', stFg: '#3B5E12',
+        sys: 'WhatsApp orders and Partners program',
+        quote: '“Felipe took the time to understand how we sell before suggesting any tool. The automated replies already take the usual questions off our hands, and the orders and Partners system is built around the way we work.”', who: 'Tomi · ONE MORE', draft: false, draftNote: '', hasLabel: false, qLabel: '',
+        challenge: 'Orders come in through the web catalog, Instagram and WhatsApp, with different delivery and payment options. On top of that, the Partners program needs to keep track of each trainer’s sales.',
+        solves: ['Automated replies on Instagram and WhatsApp: prices, how to buy and catalog', 'Every catalog order is logged with its delivery and payment method', 'Stock kept up to date, with an alert when a product sells out', 'Sales per Partner, with their monthly limit and reward calculated'],
+        tools: ['n8n', 'WhatsApp', 'Instagram', 'Google Sheets', 'Mercado Pago'],
+        steps: [{ t: 'Order comes in', d: 'From the web catalog, which opens WhatsApp with the cart ready.' }, { t: 'Logged', d: 'Customer, products, delivery and payment method in a spreadsheet.' }, { t: 'Stock and payment', d: 'Stock is deducted and payment details are sent.' }, { t: 'Partner', d: 'If it carries a Partner code, the sale counts toward their month.' }, { t: 'Weekly summary', d: 'Sales, most-ordered products and active Partners.' }] },
+      { name: 'F&F Soluciones Técnicas', mono: 'F&F', logo: '/_blob/824d90265f8da62d7056e95305d4d088', rubro: 'Electrical services · Buenos Aires', color: '#FFC93C', ink: '#7A4D00', soft: '#FFF4D6', status: 'Being implemented', stBg: '#FFF1D6', stFg: '#7A4D00',
+        sys: 'Enquiries, quotes and site visits',
+        quote: '“Our enquiries were scattered across WhatsApp, Google and our own memory. Felipe designed a simple flow so every enquiry gets a quote, a visit and a follow-up, without any slipping through.”', who: 'Fran · F&F Soluciones Técnicas', draft: false, draftNote: '', hasLabel: false, qLabel: '',
+        challenge: 'Enquiries arrive via WhatsApp and Google, every job needs its own quote and site visits are scheduled by hand.',
+        solves: ['Every enquiry goes into the CRM with area and job type', 'Quotes built from per-service templates: switchboards, lighting, wiring', 'Site visits booked with an automatic reminder to the customer', 'Follow-up with prospects and a review request once the job is done'],
+        tools: ['n8n', 'WhatsApp Business', 'Google Calendar', 'Google Sheets', 'Google Business'],
+        steps: [{ t: 'Enquiry comes in', d: 'Via WhatsApp Business, Google or the web form.' }, { t: 'Into the CRM', d: 'Logged with area, job type and urgency.' }, { t: 'Quote', d: 'Built from the service template and sent.' }, { t: 'Visit', d: 'Booked in Google Calendar, with a reminder.' }, { t: 'Review', d: 'Once the job is done, a Google review is requested.' }] },
+      { name: 'PreActivity', mono: 'PA', logo: '/_blob/5d4d8a9a0fe7e1eaa3553f0bf1d3ccde', rubro: 'Supplement store · Hurlingham', color: '#FF6B5E', ink: '#9B1C14', soft: '#FFE6E2', status: 'Design case · real operation', stBg: '#FFE6E2', stFg: '#9B1C14',
+        sys: 'Stock, cash and restocking',
+        quote: '“I ran PreActivity from behind the counter: sales, cash, suppliers and stock in spreadsheets that had to be updated by hand every day. This system is what I wish I’d had from day one.”', who: 'Felipe Marti · PreActivity', draft: false, draftNote: '', hasLabel: false, qLabel: '',
+        challenge: 'Counter and message sales, daily cash, changing prices and products with expiry dates: all in spreadsheets that had to be updated by hand.',
+        solves: ['Every sale deducts stock and adds to the day’s cash', 'Alerts for low stock and upcoming expiry dates', 'Restocking list based on each product’s turnover', 'Weekly report on sales, cash and best-selling products'],
+        tools: ['n8n', 'Google Sheets', 'Gmail', 'Looker Studio'],
+        steps: [{ t: 'Sale', d: 'At the counter or by message, entered in a simple form.' }, { t: 'Stock and cash', d: 'The product is deducted and added to the day’s cash.' }, { t: 'Alerts', d: 'Warnings for low stock and close expiry dates.' }, { t: 'Restocking', d: 'Shopping list based on turnover, ready for the supplier.' }, { t: 'Report', d: 'Weekly summary in a dashboard.' }] }
+    ];
+    const mapC = (c) => Object.assign({}, c, { steps: c.steps.map((st, i) => Object.assign({}, st, { n: String(i + 1), anim: 'stepOn ' + c.steps.length + 's linear ' + i + 's infinite' })) });
+    let match = null;
+    if (s.trig === 1 || s.act === 1 || s.act === 2) match = { n: '“Automated lead management”', href: '#cap-crm', dot: '#19B36B' };
+    else if (s.trig === 0 || s.act === 3) match = { n: '“E-commerce operations system”', href: '#cap-ops', dot: '#3D6BFF' };
+    else if (s.trig === 2) match = { n: 'the F&F Soluciones Técnicas system', href: '#clientes', dot: '#FFC93C', cl: 1 };
+    const copy = () => {
+      const done = () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1800); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('fmart3186@gmail.com').then(done, done);
+        else done();
+      } catch (e) { done(); }
+    };
+    return {
+      setEs: () => this.setState({ lang: 'es' }), setEn: () => this.setState({ lang: 'en' }),
+      esBg: s.lang === 'es' ? '#1B1A17' : 'transparent', esFg: s.lang === 'es' ? '#F5F2EC' : '#1B1A17',
+      enBg: s.lang === 'en' ? '#1B1A17' : 'transparent', enFg: s.lang === 'en' ? '#F5F2EC' : '#1B1A17',
+      menu: s.menu,
+      toggleMenu: () => this.setState({ menu: !s.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      menuIcon: s.menu ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16',
+      mobLinks: [
+        { t: 'Hello', href: '#hola', c: '#FFE58A' }, { t: 'Projects', href: '#proyectos', c: '#3D6BFF' }, { t: 'Clients', href: '#clientes', c: '#A6E35F' },
+        { t: 'Process', href: '#proceso', c: '#19B36B' }, { t: 'Simulator', href: '#simulador', c: '#FF7A2F' }, { t: 'Contact', href: '#contacto', c: '#8B5CF6' }
+      ],
+      par: (e) => {
+        const el = e.currentTarget;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+        el.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+      },
+      wCls: s.take % 2 ? 'wa' : 'wb',
+      pCls: s.take % 2 ? 'pa' : 'pb',
+      uCls: s.take % 2 ? 'ua' : 'ub',
+      rewrite: () => this.setState({ take: s.take + 1 }),
+      keys,
+      mobKeys: keys.slice(0, 4).map((k, i) => ({ label: k.label, bg: k.bg, fg: k.fg, edge: k.edge, rot: k.rot, d: (i * 0.4).toFixed(1) + 's' })),
+      ribbon,
+      copyMail: copy,
+      copyLabel: s.copied ? 'Copied!' : 'Copy',
+      copyBg: s.copied ? '#19B36B' : '#F5F2EC',
+      copyLabel2: s.copied ? 'Email copied!' : 'Copy email',
+      copyBg2: s.copied ? '#DDF6E9' : 'transparent',
+      tools: ['n8n', 'Google Sheets', 'HubSpot', 'Gmail', 'WhatsApp Business', 'Google Calendar', 'Looker Studio', 'Gemini', 'Webhooks', 'REST APIs', 'JavaScript'],
+      skills: [
+        { t: 'Process automation', c: '#FFB347' }, { t: 'Orders, stock and operations', c: '#3D6BFF' },
+        { t: 'CRM and lead follow-up', c: '#19B36B' }, { t: 'Marketing automation', c: '#FF7A2F' }, { t: 'AI for replies and data', c: '#8B5CF6' }
+      ],
+      route: [
+        { t: 'n8n', s: 'In use', bg: '#DDF6E9', fg: '#0B5C34', dot: '#19B36B', ring: '#19B36B' },
+        { t: 'APIs and webhooks', s: 'In use', bg: '#DDF6E9', fg: '#0B5C34', dot: '#19B36B', ring: '#19B36B' },
+        { t: 'JavaScript', s: 'Learned', bg: '#DDF6E9', fg: '#0B5C34', dot: '#19B36B', ring: '#19B36B' },
+        { t: 'SQL', s: 'Learning', bg: '#FFF1D6', fg: '#7A4D00', dot: '#FFFFFF', ring: '#FFB347' },
+        { t: 'Power BI', s: 'Next', bg: '#EFEBE3', fg: '#4A4740', dot: '#FFFFFF', ring: '#D9D3C7' }
+      ],
+      clock, clockDay,
+      orders: [
+        { id: '#1041', n: 'Juan', a: 'Validating…', b: 'Validated', d: '0s' },
+        { id: '#1042', n: 'Marta', a: 'Checking stock', b: 'Stock OK', d: '1s' },
+        { id: '#1043', n: 'Lucía', a: 'Sending email', b: 'Email sent', d: '2s' }
+      ],
+      ecoOpen: s.eco, ecoRows: s.eco ? '1fr' : '0fr', ecoBtn: s.eco ? 'Close details' : 'How it works',
+      tgEco: () => this.setState({ eco: !s.eco }),
+      nexOpen: s.nex, nexRows: s.nex ? '1fr' : '0fr', nexBtn: s.nex ? 'Close details' : 'How it works',
+      tgNex: () => this.setState({ nex: !s.nex }),
+      ecoBuilt: ['Order intake with data and quantity validation', 'Sales and stock records in Google Sheets', 'Automatic confirmation via Gmail', 'Sales dashboard in Looker Studio'],
+      nexBuilt: ['Lead capture and creation in HubSpot', 'Automatic follow-up via Gmail', 'AI that reads and classifies replies', 'Five coordinated n8n workflows'],
+      flowA: fa.map((x, i) => ({ t: x, n: '0' + (i + 1), anim: hl(fa.length, i) })),
+      flowB: fb.map((x, i) => ({ t: x, n: '0' + (i + 1), anim: hl(fb.length, i) })),
+      stages: [
+        { t: 'Flow design', bg: '#E6ECFF', fg: '#1F3FBF', dot: '#3D6BFF', anim: 'pulse 2s infinite' },
+        { t: 'Build', bg: '#EFEBE3', fg: '#4A4740', dot: '#B9B2A5', anim: 'none' },
+        { t: 'Testing', bg: '#EFEBE3', fg: '#4A4740', dot: '#B9B2A5', anim: 'none' },
+        { t: 'Case published', bg: '#EFEBE3', fg: '#4A4740', dot: '#B9B2A5', anim: 'none' }
+      ],
+      steps: [
+        { n: '1', t: 'Discovery', p: 'How things work today, what repeats and where time gets lost.', x: '4.17%', y: '70.45%', c: '#3D6BFF', fg: '#FFFFFF', edge: '#1F3FBF', rot: '-6deg', cardTop: '-178px', ax: '-20%' },
+        { n: '2', t: 'Flow design', p: 'The system is mapped out before it’s built: inputs, rules and alerts.', x: '27.5%', y: '31.82%', c: '#19B36B', fg: '#06240F', edge: '#0B7A45', rot: '5deg', cardTop: '44px', ax: '-50%' },
+        { n: '3', t: 'Build and testing', p: 'n8n workflows, tested with real cases and edge cases.', x: '50%', y: '68.18%', c: '#FF7A2F', fg: '#1B1A17', edge: '#C24A0B', rot: '-4deg', cardTop: '-190px', ax: '-50%' },
+        { n: '4', t: 'Handover', p: 'Everything running, documented and explained.', x: '72.5%', y: '29.55%', c: '#8B5CF6', fg: '#FFFFFF', edge: '#5B33B8', rot: '6deg', cardTop: '44px', ax: '-62%' },
+        { n: '5', t: 'Fine-tuning', p: 'I stay with you for the first weeks and adjust whatever is needed.', x: '95.83%', y: '63.64%', c: '#FFE58A', fg: '#1B1A17', edge: '#D6B23A', rot: '-5deg', cardTop: '-178px', ax: '-88%' }
+      ],
+      svc0: servicesData[0].ex, svc1: servicesData[1].ex, svc2: servicesData[2].ex,
+      simGroups: [
+        { n: '1', label: 'When…', ink: '#1F3FBF', opts: mkOpts(triggers, s.trig, 'trig', '#2F5BF0', '#1F3FBF', '#EEF2FF') },
+        { n: '2', label: 'The system…', ink: '#0B7A45', opts: mkOpts(actions, s.act, 'act', '#0B7A45', '#06401F', '#E8F7EF') },
+        { n: '3', label: 'And notifies…', ink: '#A33E08', opts: mkOpts(notifs, s.noti, 'noti', '#A33E08', '#6B2804', '#FFF0E6') }
+      ],
+      simNodes: [
+        { l: t.l, icon: t.icon, c: '#2F5BF0', fg: '#FFFFFF', edge: '#1F3FBF', cls: alt ? 'na' : 'nb', d: '0s', line: true, flex: '1 1 0' },
+        { l: a.l, icon: a.icon, c: '#19B36B', fg: '#06240F', edge: '#0B7A45', cls: alt ? 'na' : 'nb', d: '.15s', line: true, flex: '1 1 0' },
+        { l: nn.l, icon: nn.icon, c: '#FF7A2F', fg: '#1B1A17', edge: '#C24A0B', cls: alt ? 'na' : 'nb', d: '.3s', line: false, flex: '0 0 auto' }
+      ],
+      simLine: alt ? 'la' : 'lb',
+      simText: 'When ' + t.s + ', ' + a.s + ' and ' + nn.s + '.',
+      faq: faqData.map((f, i) => ({ ...f, open: s.faq === i, rows: s.faq === i ? '1fr' : '0fr', rot: s.faq === i ? '45deg' : '0deg', toggle: () => this.setState({ faq: s.faq === i ? -1 : i }) })),
+      notes: notesData.map((n, i) => Object.assign({}, n, { open: s.note === i, rows: s.note === i ? '1fr' : '0fr', rot: s.note === i ? '180deg' : '0deg', btn: s.note === i ? 'Close note' : 'Read note', toggle: () => this.setState({ note: s.note === i ? -1 : i }) })),
+      orbit: [
+        { t: 'Email', href: 'mailto:fmart3186@gmail.com', x: '50%', y: '0%', c: '#3D6BFF' },
+        { t: 'Upwork', href: 'https://www.upwork.com/freelancers/~018bf914afbbb1659a', x: '97.5%', y: '34.5%', c: '#19B36B' },
+        { t: 'LinkedIn', href: 'https://www.linkedin.com/in/felipe-marti-157565293/', x: '79.4%', y: '90.5%', c: '#2F5BF0' },
+        { t: 'Hurlingham, BA', href: '#contacto', x: '20.6%', y: '90.5%', c: '#FF7A2F' },
+        { t: 'English · Español', href: '#contacto', x: '2.5%', y: '34.5%', c: '#8B5CF6' }
+      ],
+      c0: mapC(clientsData[0]), c1: mapC(clientsData[1]), c2: mapC(clientsData[2]),
+      showC0: s.cl === 0, showC1: s.cl === 1, showC2: s.cl === 2,
+      clientTabs: clientsData.map((c, i) => ({ name: c.name, rubro: c.rubro, color: c.color, mono: c.mono, logo: c.logo, sel: s.cl === i, pick: () => this.setState({ cl: i }),
+        bd: s.cl === i ? '#1B1A17' : 'transparent', bg: s.cl === i ? '#FFFFFF' : 'rgba(255,255,255,.6)', sh: s.cl === i ? '0 14px 30px rgba(27,26,23,.12)' : 'none' })),
+      pickC0: () => this.setState({ cl: 0 }), pickC1: () => this.setState({ cl: 1 }), pickC2: () => this.setState({ cl: 2 }),
+      simMatch: !!match, simMatchName: match ? match.n : '', simMatchHref: match ? match.href : '#simulador', simMatchDot: match ? match.dot : '#FFFFFF',
+      simMatchClick: () => { if (match && match.cl != null) this.setState({ cl: match.cl }); },
+      courses: [
+        { org: 'SANTANDER SKILLS FOR WORK', t: 'Data Analyst', s: 'Completed · 2026', bg: '#DDF6E9', fg: '#0B5C34' },
+        { org: 'CAME', t: 'Marketing for small businesses', s: 'In progress', bg: '#FFF1D6', fg: '#7A4D00' },
+        { org: 'CAME', t: 'Small business management', s: 'In progress', bg: '#FFF1D6', fg: '#7A4D00' },
+        { org: 'CAME', t: 'Advanced Excel: data analysis', s: 'In progress', bg: '#FFF1D6', fg: '#7A4D00' }
+      ],
+      selfTaught: [
+        { org: 'ONLINE TRAINING + PROJECTS', t: 'Automation with n8n', u: 'The foundation of both projects and every client system.', s: 'Applied', bg: '#DDF6E9', fg: '#0B5C34' },
+        { org: 'OFFICIAL DOCS', t: 'APIs, webhooks and JSON', u: 'To connect HubSpot, Gmail, Google Sheets and WhatsApp.', s: 'Applied', bg: '#DDF6E9', fg: '#0B5C34' },
+        { org: 'ONLINE COURSE + PRACTICE', t: 'JavaScript for Code nodes', u: 'To clean, validate and transform data inside n8n.', s: 'Learned', bg: '#DDF6E9', fg: '#0B5C34' },
+        { org: 'HANDS-ON PROJECTS', t: 'CRM and dashboards', u: 'HubSpot in Project 02, and Looker Studio in Project 01 and PreActivity.', s: 'Applied', bg: '#DDF6E9', fg: '#0B5C34' }
+      ],
+      wordA: 'felipe'.split('').map((ch, i) => ({ ch, d: (i * 0.03).toFixed(2) + 's' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
