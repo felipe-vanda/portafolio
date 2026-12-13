@@ -60,8 +60,12 @@ export function capitulosHome(ctx) {
   if (!copy) throw new Error(`No hay textos de cabecera para el idioma "${lang}" en scripts/lib/capitulos.mjs.`);
   let src = fs.readFileSync(path.join(ROOT, file), 'utf8');
 
-  // Botón de CV: se muestra cuando exista el archivo (por ahora no hay CV publicado).
-  src = src.replace(/<a href="#contacto"[^>]*>\s*<svg[^>]*>[\s\S]*?<\/svg>\s*(?:Descargar CV|Download CV)<\/a>\n?/, '');
+  // Botón de CV: apunta al PDF de cada idioma (src/static/cv/). Si el archivo no existe, el botón no se muestra.
+  const cvFile = `cv/Felipe-Marti-CV-${lang.toUpperCase()}.pdf`;
+  const hasCv = fs.existsSync(path.join(ROOT, 'src', 'static', cvFile));
+  src = src.replace(/<a href="#contacto"([^>]*>\s*<svg[^>]*>[\s\S]*?<\/svg>\s*(?:Descargar CV|Download CV)<\/a>)\n?/, (_, rest) =>
+    hasCv ? `<a href="${ctx.url(cvFile)}" download${rest}\n` : ''
+  );
 
   // Imágenes del lienzo -> archivos del sitio.
   src = src.replace(/\/_blob\/[0-9a-f]+/g, (blob) => {
