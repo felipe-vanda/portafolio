@@ -1,0 +1,109 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.730
+Quince cafeterías. Tres zonas de reparto. Un solo stock.
+
+2
+00:00:04.130 --> 00:00:07.200
+Así trabaja Velmora, un tostador de café mayorista.
+
+3
+00:00:08.600 --> 00:00:11.165
+Cada cliente tiene su tarifa,
+
+4
+00:00:11.165 --> 00:00:16.650
+cada zona su horario de cierre, y el stock cambia todo el día.
+
+5
+00:00:17.000 --> 00:00:20.040
+Cargar todo a mano es lento y deja lugar a errores.
+
+6
+00:00:21.640 --> 00:00:27.230
+La solución: un asistente de pedidos con n8n, Gemini y Supabase.
+
+7
+00:00:27.530 --> 00:00:29.048
+Conversa con el cliente,
+
+8
+00:00:29.048 --> 00:00:32.210
+cotiza con datos reales y registra el pedido solo.
+
+9
+00:00:34.760 --> 00:00:39.280
+Amy, de Copper Kettle Cafe, pide cuatro bolsas de House Blend.
+
+10
+00:00:40.530 --> 00:00:43.053
+El asistente responde con el precio de su cuenta,
+
+11
+00:00:43.053 --> 00:00:44.650
+el total y la fecha de entrega.
+
+12
+00:00:46.550 --> 00:00:49.980
+Si cambia la cantidad, recalcula al instante.
+
+13
+00:00:51.880 --> 00:00:55.170
+Y solo registra el pedido cuando el cliente confirma.
+
+14
+00:00:57.970 --> 00:01:00.783
+Una función en Supabase aplica la tarifa,
+
+15
+00:01:00.783 --> 00:01:03.390
+calcula la entrega y reserva el stock.
+
+16
+00:01:03.840 --> 00:01:06.136
+Cada mensaje tiene su identificador:
+
+17
+00:01:06.136 --> 00:01:08.750
+el mismo pedido nunca se carga dos veces.
+
+18
+00:01:10.550 --> 00:01:13.470
+Si un producto no alcanza, el pedido queda parcial.
+
+19
+00:01:13.870 --> 00:01:17.380
+El cliente lo sabe en el chat, y el dueño recibe un aviso por mail.
+
+20
+00:01:19.480 --> 00:01:23.330
+A las once, sale un recordatorio para quienes todavía no pidieron.
+
+21
+00:01:23.730 --> 00:01:27.580
+Al cierre de cada zona, la lista de preparación llega al depósito.
+
+22
+00:01:27.980 --> 00:01:31.750
+Los reclamos pasan a una persona, y cada error queda registrado.
+
+23
+00:01:34.050 --> 00:01:35.070
+Precios correctos.
+
+24
+00:01:35.320 --> 00:01:37.190
+Fechas de entrega exactas.
+
+25
+00:01:37.440 --> 00:01:38.340
+Stock al día.
+
+26
+00:01:38.590 --> 00:01:40.160
+Ningún pedido repetido.
+
+27
+00:01:41.760 --> 00:01:44.170
+Pedidos mayoristas que se cargan solos.

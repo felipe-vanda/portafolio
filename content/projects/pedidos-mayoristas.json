@@ -1,0 +1,309 @@
+{
+  "id": "pedidos-mayoristas",
+  "order": 3,
+  "slug": { "es": "sistema-de-pedidos-mayoristas", "en": "wholesale-ordering-system" },
+  "status": "completed",
+  "year": 2026,
+  "type": { "es": "Proyecto de portafolio", "en": "Portfolio project" },
+  "title": { "es": "Sistema de pedidos mayoristas con IA", "en": "AI Wholesale Ordering System" },
+  "company": {
+    "name": "Velmora Coffee Roasters",
+    "note": { "es": "empresa ficticia", "en": "fictional company" }
+  },
+  "category": {
+    "es": "Pedidos, inventario e inteligencia artificial",
+    "en": "Orders, inventory and artificial intelligence"
+  },
+  "summary": {
+    "es": "Velmora recibe pedidos mayoristas por chat. Un asistente con Gemini cotiza con la tarifa de cada cliente, calcula la entrega según el cierre de su zona y registra el pedido en Supabase solo cuando el cliente confirma.",
+    "en": "Velmora takes wholesale orders through chat. A Gemini assistant quotes each customer's price tier, works out the delivery date from their zone's cutoff and records the order in Supabase only after the customer confirms."
+  },
+  "seo": {
+    "title": {
+      "es": "Sistema de pedidos mayoristas con n8n, Supabase y Gemini | Felipe Marti",
+      "en": "Wholesale ordering system with n8n, Supabase and Gemini | Felipe Marti"
+    },
+    "description": {
+      "es": "Demo de Velmora: un asistente con IA toma pedidos por chat, aplica la tarifa de cada cliente, reserva stock en Supabase y evita pedidos duplicados.",
+      "en": "Velmora demo: an AI assistant takes orders by chat, applies each customer's price tier, reserves stock in Supabase and blocks duplicate orders."
+    }
+  },
+  "ogImage": { "es": "og-velmora-es.jpg", "en": "og-velmora-en.jpg" },
+  "card": {
+    "image": { "es": "velmora-poster-es.jpg", "en": "velmora-poster-en.jpg" },
+    "width": 1280,
+    "height": 720,
+    "video": "video"
+  },
+  "facts": [
+    { "label": { "es": "Workflows", "en": "Workflows" }, "value": { "es": "9 en n8n", "en": "9 in n8n" } },
+    { "label": { "es": "Base de datos", "en": "Database" }, "value": { "es": "Supabase, 13 tablas", "en": "Supabase, 13 tables" } },
+    { "label": { "es": "Entorno", "en": "Environment" }, "value": { "es": "Demostración, datos de prueba", "en": "Demo, test data" } }
+  ],
+  "stack": {
+    "es": ["n8n", "Supabase", "PostgreSQL", "SQL", "Gemini", "JavaScript", "Gmail", "Chat web"],
+    "en": ["n8n", "Supabase", "PostgreSQL", "SQL", "Gemini", "JavaScript", "Gmail", "Web chat"]
+  },
+  "coverDiagram": "arquitectura",
+  "cta": {
+    "title": {
+      "es": "¿Tus pedidos llegan por todos lados?",
+      "en": "Do your orders arrive from everywhere?"
+    },
+    "text": {
+      "es": "Cuéntame cómo recibes hoy los pedidos y te propongo cómo centralizarlos con precios, stock y avisos automáticos.",
+      "en": "Tell me how orders reach you today and I will suggest how to bring them together with automatic pricing, stock and alerts."
+    },
+    "button": { "es": "Consultar por un proyecto", "en": "Discuss a project" }
+  },
+  "sections": [
+    {
+      "type": "videos",
+      "id": { "es": "video", "en": "video" },
+      "title": { "es": "Video demostrativo", "en": "Demo video" },
+      "intro": {
+        "es": "Un pedido de prueba de punta a punta: el chat con el cliente, el registro en Supabase y lo que pasa durante el día. La empresa es ficticia y los datos son de prueba.",
+        "en": "A test order from start to finish: the customer chat, the record in Supabase and what happens during the day. The company is fictional and the data is test data."
+      },
+      "items": [
+        {
+          "provider": "file",
+          "src": { "es": "Velmora-ES.mp4", "en": "Velmora-EN.mp4" },
+          "poster": { "es": "velmora-poster-es.jpg", "en": "velmora-poster-en.jpg" },
+          "captions": {
+            "es": { "src": "Velmora-ES.vtt", "srclang": "es", "label": "Español" },
+            "en": { "src": "Velmora-EN.vtt", "srclang": "en", "label": "English" }
+          },
+          "width": 1920,
+          "height": 1080,
+          "duration": "1:50",
+          "uploadDate": "2026-12-13",
+          "title": { "es": "Pedidos mayoristas en Velmora", "en": "Wholesale orders at Velmora" },
+          "description": {
+            "es": "Chat con IA, tarifas por cliente, stock, recordatorios y reparto automático.",
+            "en": "AI chat, customer price tiers, stock, reminders and automatic dispatch."
+          },
+          "meta": { "es": "1:50 · Audio y subtítulos en español", "en": "1:50 · English audio and captions" }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": { "es": "contexto", "en": "context" },
+      "title": { "es": "Contexto empresarial", "en": "Business context" },
+      "body": {
+        "es": [
+          "Velmora Coffee Roasters es un tostador de café mayorista ficticio que abastece a quince cafeterías, cadenas y tiendas, repartidas en tres zonas de entrega.",
+          "Cada cliente paga según su tarifa, cada zona tiene su horario de cierre y el stock cambia todo el día. Cargar los pedidos a mano obliga a revisar precios, fechas y disponibilidad en cada mensaje, y cualquier error termina en un pedido mal cobrado o mal entregado."
+        ],
+        "en": [
+          "Velmora Coffee Roasters is a fictional wholesale coffee roaster that supplies fifteen cafés, chains and shops across three delivery zones.",
+          "Every customer pays their own price tier, every zone has its own cutoff time and stock changes all day. Entering orders by hand means checking prices, dates and availability for every message, and any mistake ends in a wrongly priced or wrongly delivered order."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": { "es": "solucion", "en": "solution" },
+      "title": { "es": "Cómo funciona", "en": "How it works" },
+      "body": {
+        "es": [
+          "El cliente pide por un chat privado. Un asistente con Gemini lee el mensaje, consulta en Supabase el catálogo con su tarifa, el stock disponible y la próxima entrega de su zona, y responde con un resumen del pedido.",
+          "Solo cuando el cliente escribe «Confirmo», una función SQL registra el pedido: aplica la tarifa, reserva el stock, calcula la fecha de entrega y bloquea los mensajes repetidos. Durante el día, otros workflows recuerdan el cierre a quienes no pidieron, arman la lista de preparación para el depósito, pasan los reclamos a una persona y registran cualquier error."
+        ],
+        "en": [
+          "The customer orders through a private chat. A Gemini assistant reads the message, looks up the catalogue with their price tier, the available stock and their zone's next delivery in Supabase, and replies with an order summary.",
+          "Only when the customer types “Confirm” does a SQL function record the order: it applies the price tier, reserves stock, sets the delivery date and blocks repeated messages. During the day, other workflows remind customers who haven't ordered before the cutoff, build the warehouse pick list, hand complaints to a person and log any error."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": { "es": "arquitectura", "en": "architecture" },
+      "title": { "es": "Arquitectura del sistema", "en": "System architecture" },
+      "diagram": "arquitectura",
+      "caption": {
+        "es": "Los workflows del sistema y los servicios que usa cada uno. Toca un paso para ver qué datos maneja.",
+        "en": "The system's workflows and the services each one uses. Tap a step to see the data it handles."
+      }
+    },
+    {
+      "type": "code",
+      "id": { "es": "datos", "en": "data" },
+      "title": { "es": "Un pedido de prueba", "en": "A test order" },
+      "intro": {
+        "es": "Datos del pedido VEL-000021 de Copper Kettle Cafe, simplificados: lo que recibe la función y lo que devuelve.",
+        "en": "Order VEL-000021 from Copper Kettle Cafe, simplified: what the function receives and what it returns."
+      },
+      "layout": "pair",
+      "blocks": [
+        {
+          "label": { "es": "Entrada de place_order()", "en": "place_order() input" },
+          "language": "json",
+          "code": "{\n  \"customer_id\": 1,\n  \"channel\": \"webchat\",\n  \"source_message_id\": \"vm-web-241\",\n  \"items\": [\n    { \"sku\": \"HB-1K\", \"qty\": 6 }\n  ]\n}"
+        },
+        {
+          "label": { "es": "Resultado", "en": "Result" },
+          "language": "json",
+          "code": "{\n  \"order_number\": \"VEL-000021\",\n  \"status\": \"confirmed\",\n  \"delivery_date\": \"2026-12-15\",\n  \"total\": 132.00,\n  \"items\": [\n    { \"sku\": \"HB-1K\", \"qty\": 6, \"confirmed\": 6, \"unit_price\": 22.00 }\n  ],\n  \"duplicate\": false\n}"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "id": { "es": "tecnologias", "en": "technology" },
+      "title": { "es": "Tecnologías", "en": "Technology" },
+      "items": [
+        { "name": "n8n", "icon": "flow", "role": { "es": "Orquesta los nueve workflows: chat, carga, recordatorios, reparto, errores y pase a una persona.", "en": "Orchestrates the nine workflows: chat, order intake, reminders, dispatch, errors and human handoff." } },
+        { "name": "Supabase", "icon": "database", "role": { "es": "Base PostgreSQL con clientes, zonas, precios, stock y pedidos.", "en": "PostgreSQL database with customers, zones, prices, stock and orders." } },
+        { "name": "SQL", "icon": "code", "role": { "es": "Funciones que aplican la tarifa, calculan la entrega, reservan stock y cierran el reparto.", "en": "Functions that apply price tiers, set delivery dates, reserve stock and close dispatch batches." } },
+        { "name": "Gemini", "icon": "sparkles", "role": { "es": "Entiende el pedido en español o inglés y arma el resumen para confirmar.", "en": "Understands orders in English or Spanish and writes the summary to confirm." } },
+        { "name": "JavaScript", "icon": "code", "role": { "es": "Normaliza los productos y cantidades y arma la lista de preparación.", "en": "Normalizes products and quantities and builds the pick list." } },
+        { "name": "Gmail", "icon": "mail", "role": { "es": "Recordatorios de cierre, avisos de stock, listas para el depósito y alertas de error.", "en": "Cutoff reminders, stock alerts, warehouse lists and error alerts." } },
+        { "name": { "es": "Chat web", "en": "Web chat" }, "icon": "chat", "role": { "es": "Canal privado de cada cliente. WhatsApp y mail tienen sus flujos listos para conectar.", "en": "Each customer's private channel. WhatsApp and email have their flows ready to connect." } }
+      ]
+    },
+    {
+      "type": "benefits",
+      "id": { "es": "beneficios", "en": "benefits" },
+      "title": { "es": "Beneficios esperados", "en": "Expected benefits" },
+      "intro": {
+        "es": "Objetivos de la automatización. La demostración usa una empresa ficticia y datos de prueba.",
+        "en": "Goals of the automation. This demonstration uses a fictional company and test data."
+      },
+      "items": [
+        { "icon": "hash", "title": { "es": "El precio correcto", "en": "The right price" }, "text": { "es": "La tarifa de cada cliente sale de la base, no de la memoria de nadie.", "en": "Each customer's tier comes from the database, not from anyone's memory." } },
+        { "icon": "calendar", "title": { "es": "Fechas de entrega exactas", "en": "Exact delivery dates" }, "text": { "es": "La entrega se calcula con el cierre de cada zona.", "en": "Delivery is worked out from each zone's cutoff." } },
+        { "icon": "box", "title": { "es": "Stock reservado al confirmar", "en": "Stock reserved on confirmation" }, "text": { "es": "Si un producto no alcanza, el pedido queda parcial y se avisa en el momento.", "en": "If a product runs short, the order is marked partial and everyone is told right away." } },
+        { "icon": "shield", "title": { "es": "Ningún pedido repetido", "en": "No duplicate orders" }, "text": { "es": "Cada mensaje tiene su identificador y el mismo pedido no se carga dos veces.", "en": "Every message has its own ID, so the same order is never recorded twice." } },
+        { "icon": "truck", "title": { "es": "Reparto ordenado", "en": "Organized dispatch" }, "text": { "es": "La lista de preparación llega sola al depósito al cierre de cada zona.", "en": "The pick list reaches the warehouse on its own when each zone closes." } },
+        { "icon": "users", "title": { "es": "Personas donde hacen falta", "en": "People where they matter" }, "text": { "es": "Los reclamos y pedidos especiales pasan a alguien del equipo.", "en": "Complaints and special requests go to someone on the team." } }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": { "es": "estado", "en": "status" },
+      "title": { "es": "Funciones implementadas", "en": "Implemented features" },
+      "intro": {
+        "es": "Los workflows 03 a 07 están activos. El chat se probó con pedidos de prueba como el VEL-000021. Los canales de WhatsApp y mail están construidos y falta conectarlos.",
+        "en": "Workflows 03 to 07 are active. The chat was tested with test orders such as VEL-000021. The WhatsApp and email channels are built and still need to be connected."
+      },
+      "workflowLabel": { "es": "Workflow", "en": "Workflow" },
+      "allLabel": { "es": "Todos", "en": "All" },
+      "items": [
+        { "workflow": "09", "title": { "es": "Chat privado con el asistente de pedidos", "en": "Private chat with the ordering assistant" }, "status": "done" },
+        { "workflow": "03", "title": { "es": "Carga del pedido con tarifa, stock y fecha de entrega", "en": "Order intake with price tier, stock and delivery date" }, "status": "done" },
+        { "workflow": "03", "title": { "es": "Aviso por stock parcial", "en": "Partial stock alert" }, "status": "done" },
+        { "workflow": "04", "title": { "es": "Recordatorio de cierre a las 11:00", "en": "Cutoff reminder at 11:00" }, "status": "done" },
+        { "workflow": "05", "title": { "es": "Cierre del reparto y lista de preparación", "en": "Dispatch close and pick list" }, "status": "done" },
+        { "workflow": "06", "title": { "es": "Registro de errores con aviso por mail", "en": "Error log with email alert" }, "status": "done" },
+        { "workflow": "07", "title": { "es": "Pase a una persona", "en": "Human handoff" }, "status": "done" },
+        { "workflow": "08", "title": { "es": "Pruebas automáticas de la base", "en": "Automated database tests" }, "status": "done" },
+        { "workflow": "01", "title": { "es": "Pedidos por WhatsApp", "en": "WhatsApp orders" }, "status": "in-progress" },
+        { "workflow": "02", "title": { "es": "Pedidos por mail", "en": "Email orders" }, "status": "in-progress" }
+      ]
+    }
+  ],
+  "diagrams": {
+    "arquitectura": {
+      "title": { "es": "Arquitectura del sistema", "en": "System architecture" },
+      "description": {
+        "es": "El chat con IA toma el pedido, una función SQL lo registra en Supabase y otros workflows se ocupan de los recordatorios, el reparto, los errores y los reclamos.",
+        "en": "The AI chat takes the order, a SQL function records it in Supabase and other workflows handle reminders, dispatch, errors and complaints."
+      },
+      "nodes": [
+        {
+          "id": "chat", "step": 0, "lane": 0, "kind": "trigger", "icon": "chat",
+          "label": { "es": "Chat del cliente", "en": "Customer chat" },
+          "detail": { "es": "Workflow 09", "en": "Workflow 09" },
+          "info": { "es": "Cada cliente tiene un chat privado. El mensaje entra con su identificador y la sesión de memoria de esa conversación.", "en": "Each customer has a private chat. The message comes in with its ID and the memory session for that conversation." },
+          "data": {
+            "es": "{\n  \"cliente\": \"Copper Kettle Cafe\",\n  \"mensaje\": \"Hola, necesito 4 bolsas de House Blend de 1 kg. ¿Cuánto sale y cuándo llega?\"\n}",
+            "en": "{\n  \"customer\": \"Copper Kettle Cafe\",\n  \"message\": \"Can I get 4 one-kilo bags of House Blend? How much and when can you deliver?\"\n}"
+          }
+        },
+        {
+          "id": "canales", "step": 0, "lane": 1, "kind": "trigger", "icon": "inbox",
+          "label": { "es": "WhatsApp y mail", "en": "WhatsApp and email" },
+          "detail": { "es": "Workflows 01 y 02, listos para conectar", "en": "Workflows 01 and 02, ready to connect" },
+          "info": { "es": "Los mismos pedidos pueden entrar por WhatsApp o por mail. Los flujos están construidos y falta conectar el número y la casilla definitivos.", "en": "The same orders can come in by WhatsApp or email. The flows are built; the final number and inbox still need to be connected." }
+        },
+        {
+          "id": "asistente", "step": 1, "lane": 0, "kind": "decision", "icon": "sparkles",
+          "label": { "es": "Asistente de pedidos", "en": "Ordering assistant" },
+          "detail": { "es": "Gemini, tarifa y fecha", "en": "Gemini, tier and date" },
+          "info": { "es": "Consulta el catálogo con la tarifa del cliente, el stock y la próxima entrega. Responde con un resumen y espera «Confirmo» antes de registrar nada.", "en": "Looks up the catalogue with the customer's tier, stock and next delivery. Replies with a summary and waits for “Confirm” before recording anything." },
+          "data": {
+            "es": "{\n  \"tarifa\": \"cafe\",\n  \"sku\": \"HB-1K\",\n  \"cantidad\": 6,\n  \"precio_unitario\": 22.00,\n  \"total\": 132.00,\n  \"entrega\": \"2026-12-15\",\n  \"espera\": \"Confirmo\"\n}",
+            "en": "{\n  \"tier\": \"cafe\",\n  \"sku\": \"HB-1K\",\n  \"qty\": 6,\n  \"unit_price\": 22.00,\n  \"total\": 132.00,\n  \"delivery\": \"2026-12-15\",\n  \"waits_for\": \"Confirm\"\n}"
+          }
+        },
+        {
+          "id": "persona", "step": 1, "lane": 1, "kind": "output", "icon": "users", "tone": "warn",
+          "label": { "es": "Pase a una persona", "en": "Human handoff" },
+          "detail": { "es": "Workflow 07", "en": "Workflow 07" },
+          "info": { "es": "Si hay un reclamo, un pedido especial o una duda, el asistente pasa la conversación a alguien del equipo y le manda el motivo por mail.", "en": "For a complaint, a special request or a doubt, the assistant hands the conversation to a team member and emails them the reason." }
+        },
+        {
+          "id": "carga", "step": 2, "lane": 0, "kind": "process", "icon": "database",
+          "label": { "es": "Carga del pedido", "en": "Order intake" },
+          "detail": { "es": "Workflow 03", "en": "Workflow 03" },
+          "info": { "es": "Una sola función SQL aplica la tarifa, reserva el stock, calcula la entrega y bloquea los mensajes repetidos. Si falta stock, el pedido queda parcial y se avisa al dueño.", "en": "A single SQL function applies the tier, reserves stock, sets the delivery date and blocks repeated messages. If stock runs short, the order is marked partial and the owner is alerted." },
+          "data": {
+            "es": "{\n  \"order_number\": \"VEL-000021\",\n  \"status\": \"confirmed\",\n  \"delivery_date\": \"2026-12-15\",\n  \"total\": 132.00,\n  \"duplicate\": false\n}",
+            "en": "{\n  \"order_number\": \"VEL-000021\",\n  \"status\": \"confirmed\",\n  \"delivery_date\": \"2026-12-15\",\n  \"total\": 132.00,\n  \"duplicate\": false\n}"
+          }
+        },
+        {
+          "id": "supabase", "step": 2, "lane": 1, "kind": "storage", "icon": "database",
+          "label": { "es": "Supabase", "en": "Supabase" },
+          "detail": { "es": "13 tablas", "en": "13 tables" },
+          "info": { "es": "Clientes, zonas, listas de precios, stock, pedidos, eventos, conversaciones y registro de errores.", "en": "Customers, zones, price lists, stock, orders, events, conversations and the error log." }
+        },
+        {
+          "id": "recordatorio", "step": 3, "lane": 0, "kind": "process", "icon": "clock",
+          "label": { "es": "Recordatorio de cierre", "en": "Cutoff reminder" },
+          "detail": { "es": "Workflow 04, 11:00", "en": "Workflow 04, 11:00" },
+          "info": { "es": "Todos los días a las 11:00 busca las zonas que cierran hoy y le escribe a cada cliente que todavía no pidió.", "en": "Every day at 11:00 it finds the zones closing today and writes to each customer who hasn't ordered yet." },
+          "data": {
+            "es": "{\n  \"cliente\": \"The Daily Grind\",\n  \"zona\": \"North\",\n  \"cierre\": \"16:00\",\n  \"entrega\": \"martes 15 de diciembre\"\n}",
+            "en": "{\n  \"customer\": \"The Daily Grind\",\n  \"zone\": \"North\",\n  \"cutoff\": \"16:00\",\n  \"delivery\": \"Tuesday 15 December\"\n}"
+          }
+        },
+        {
+          "id": "gmail", "step": 3, "lane": 1, "kind": "output", "icon": "mail",
+          "label": { "es": "Gmail", "en": "Gmail" },
+          "detail": { "es": "Avisos y listas", "en": "Alerts and lists" },
+          "info": { "es": "Recordatorios a clientes, avisos de stock al dueño y listas de preparación para el depósito.", "en": "Reminders to customers, stock alerts to the owner and pick lists for the warehouse." }
+        },
+        {
+          "id": "reparto", "step": 4, "lane": 0, "kind": "output", "icon": "truck",
+          "label": { "es": "Reparto del día", "en": "Daily dispatch" },
+          "detail": { "es": "Workflow 05, cada 30 min", "en": "Workflow 05, every 30 min" },
+          "info": { "es": "Entre las 14:00 y las 18:00 cierra las entregas cuyo horario ya pasó, descuenta el stock una sola vez y manda la lista de preparación por zona.", "en": "Between 14:00 and 18:00 it closes the deliveries past their cutoff, deducts stock only once and sends the pick list by zone." },
+          "data": {
+            "es": "{\n  \"zona\": \"North\",\n  \"entrega\": \"2026-12-15\",\n  \"pedidos\": 1,\n  \"lista\": [{ \"sku\": \"HB-1K\", \"unidades\": 6 }]\n}",
+            "en": "{\n  \"zone\": \"North\",\n  \"delivery\": \"2026-12-15\",\n  \"orders\": 1,\n  \"pick_list\": [{ \"sku\": \"HB-1K\", \"units\": 6 }]\n}"
+          }
+        },
+        {
+          "id": "errores", "step": 4, "lane": 1, "kind": "output", "icon": "alert", "tone": "warn",
+          "label": { "es": "Errores", "en": "Errors" },
+          "detail": { "es": "Workflow 06", "en": "Workflow 06" },
+          "info": { "es": "Si cualquier workflow falla, guarda el error en error_log y avisa por mail, aunque la base esté caída.", "en": "If any workflow fails, it saves the error in error_log and sends an email alert, even if the database is down." }
+        }
+      ],
+      "edges": [
+        { "from": "chat", "to": "asistente" },
+        { "from": "canales", "to": "asistente", "dashed": true, "label": { "es": "próximamente", "en": "coming soon" } },
+        { "from": "asistente", "to": "carga", "label": { "es": "con «Confirmo»", "en": "on “Confirm”" } },
+        { "from": "asistente", "to": "persona", "tone": "warn", "dashed": true, "label": { "es": "reclamo o duda", "en": "complaint or doubt" } },
+        { "from": "carga", "to": "supabase", "label": { "es": "SQL", "en": "SQL" } },
+        { "from": "carga", "to": "recordatorio" },
+        { "from": "recordatorio", "to": "gmail" },
+        { "from": "recordatorio", "to": "reparto" },
+        { "from": "reparto", "to": "errores", "tone": "warn", "dashed": true, "label": { "es": "si falla", "en": "if it fails" } }
+      ]
+    }
+  }
+}

@@ -115,7 +115,7 @@ body{margin:0;background:#F5F2EC} *{box-sizing:border-box} a{color:#1B1A17;text-
 <div class="card rv" style="background:#FFFFFF;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:18px;box-shadow:0 2px 0 rgba(27,26,23,.06)">
 <div style="font-weight:800;font-size:22px">En números</div>
 <div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:3;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#2F5BF0"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">clientes reales, con un sistema a medida</div></div>
-<div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:2;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#0B7A45"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">sistemas completos, con video y caso</div></div>
+<div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:3;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#0B7A45"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">sistemas completos, con video y caso</div></div>
 <div style="display:flex;align-items:baseline;gap:14px"><div class="cnt" style="--n:16;font-weight:800;font-size:56px;letter-spacing:-.04em;line-height:1;color:#A33E08"></div><div style="font-size:15px;color:#4A4740;line-height:1.35">workflows de n8n funcionando</div></div>
 </div>
 
@@ -228,11 +228,41 @@ body{margin:0;background:#F5F2EC} *{box-sizing:border-box} a{color:#1B1A17;text-
 <sc-for list="{{flowA}}" as="f" hint-placeholder-count="5"><div style="position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(27,26,23,.08);animation:{{f.anim}}"><span style="font-size:12px;font-weight:700;opacity:.7">{{f.n}}</span><span style="font-weight:700">{{f.t}}</span></div></sc-for>
 </div>
 </div>
-<div class="rv" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px">
-<div style="padding:24px;border-radius:24px;border:2px dashed rgba(61,107,255,.45);display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">PROYECTO 03 · EN CONSTRUCCIÓN</span><span style="font-weight:800;font-size:22px">Sistema de pedidos mayoristas</span></div>
-<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{stages}}" as="sg" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:{{sg.bg}};color:{{sg.fg}};font-size:13px;font-weight:700"><span style="width:8px;height:8px;border-radius:50%;background:{{sg.dot}};animation:{{sg.anim}}"></span>{{sg.t}}</span></sc-for></div>
+<div style="margin-top:96px;display:flex;flex-wrap:wrap-reverse;gap:40px;align-items:center">
+<div class="rv" style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#1F3FBF">PROYECTO 03 · DEMO · EMPRESA FICTICIA</span>
+<h3 style="margin:0;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1.05">“Pedidos mayoristas con IA para Velmora Coffee Roasters”</h3>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A4740">Nueve workflows de n8n y una base en Supabase: un asistente con Gemini toma el pedido por chat, aplica la tarifa de cada cliente, reserva el stock y organiza el reparto.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">n8n</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Supabase</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">Gemini</span><span class="mini" style="padding:7px 11px;border-radius:10px;background:#FFFFFF;font-size:13px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(27,26,23,.12)">SQL</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="https://felipemarti.netlify.app/en/projects/wholesale-ordering-system/" style="padding:13px 18px;border-radius:999px;background:#1B1A17;color:#F5F2EC;font-weight:600">Ver caso y video ↗</a><button type="button" onClick="{{tgVel}}" aria-expanded="{{velOpen}}" style="padding:13px 18px;border-radius:999px;border:1.5px solid #1B1A17;background:transparent;font-weight:600">{{velBtn}}</button></div>
 </div>
+<div class="card rv" style="flex:1 1 520px;min-width:0;background:#E6ECFF;border-radius:30px;padding:clamp(18px,3vw,34px)">
+<div style="background:#F5EFE6;border-radius:18px;box-shadow:0 20px 40px rgba(31,63,191,.14);overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#2F4A3A;color:#FFFFFF"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="31" fill="#2F4A3A"></circle><circle cx="32" cy="32" r="27" fill="none" stroke="#C99A64" stroke-width="1.3" opacity=".75"></circle><g transform="rotate(-32 32 32)"><ellipse cx="32" cy="32" rx="12.2" ry="16.8" fill="#F3E7D3"></ellipse><path d="M32 15.6c-5.2 6-5.2 10.8 0 16.4s5.2 10.4 0 16.4" fill="none" stroke="#2F4A3A" stroke-width="2.6" stroke-linecap="round"></path></g></svg><span style="display:flex;flex-direction:column;line-height:1.25"><span style="font-weight:700;font-size:14px">Velmora Coffee Roasters</span><span style="font-size:12px;opacity:.8">Pedidos mayoristas · chat privado</span></span></div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:16px;font-size:14px;line-height:1.45">
+<span style="align-self:flex-end;max-width:80%;padding:9px 12px;border-radius:14px 14px 4px 14px;background:#2F4A3A;color:#F4F1EA">Necesito 6 bolsas de House Blend de 1 kg.</span>
+<span style="align-self:flex-start;max-width:86%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#FFFFFF;color:#1F1A16;box-shadow:0 1px 2px rgba(60,40,20,.08)">6 × £22 = <b>£132</b>. Entrega el <b>martes 15 de diciembre</b>. ¿Confirmas el pedido?</span>
+<span style="align-self:flex-end;max-width:80%;padding:9px 12px;border-radius:14px 14px 4px 14px;background:#2F4A3A;color:#F4F1EA">Confirmo</span>
+<span style="align-self:flex-start;max-width:86%;padding:9px 12px;border-radius:14px 14px 14px 4px;background:#FFFFFF;color:#1F1A16;box-shadow:0 1px 2px rgba(60,40,20,.08)">¡Pedido <b>VEL-000021</b> confirmado!</span>
+</div>
+</div>
+</div>
+</div>
+<div class="acc" style="display:grid;grid-template-rows:{{velRows}}"><div style="overflow:hidden">
+<div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px">
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">EL PROBLEMA</span><p style="margin:0;line-height:1.6;color:#4A4740">Escenario: un tostador mayorista recibe pedidos por varios canales, y cada cliente tiene su tarifa, su zona y su horario de cierre.</p></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">QUÉ CONSTRUÍ</span><sc-for list="{{velBuilt}}" as="b" hint-placeholder-count="4"><div style="display:flex;gap:10px;line-height:1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F3FBF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M5 12l4 4 10-10"></path></svg>{{b}}</div></sc-for></div>
+<div style="padding:24px;border-radius:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">RESULTADO</span><p style="margin:0;line-height:1.6;color:#4A4740">El chat, la carga del pedido, los recordatorios, el reparto y los avisos funcionan con datos de prueba. WhatsApp y mail están listos para conectar.</p></div>
+</div>
+</div></div>
+<div class="rv" style="margin-top:34px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;font-weight:700;letter-spacing:.08em;color:#5F5B53">EL FLUJO, PASO A PASO</span>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px">
+<div aria-hidden="true" class="hidem" style="position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(61,107,255,.25)"><span style="position:absolute;top:-4px;width:10px;height:10px;border-radius:50%;background:#3D6BFF;box-shadow:0 0 0 4px rgba(61,107,255,.18);animation:ride 3s linear infinite"></span></div>
+<sc-for list="{{flowC}}" as="f" hint-placeholder-count="5"><div style="position:relative;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:16px;background:#FFFFFF;border:1px solid rgba(27,26,23,.08);animation:{{f.anim}}"><span style="font-size:12px;font-weight:700;opacity:.7">{{f.n}}</span><span style="font-weight:700">{{f.t}}</span></div></sc-for>
+</div>
+</div>
+<div class="rv" style="margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:14px">
 <a href="#clientes" onClick="{{pickC2}}" class="card" style="padding:24px;border-radius:24px;border:2px solid rgba(61,107,255,.35);background:#FFFFFF;display:flex;align-items:center;gap:18px"><img src="/_blob/5d4d8a9a0fe7e1eaa3553f0bf1d3ccde" alt="" style="width:64px;height:64px;flex:none;border-radius:18px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,26,23,.08)"><span style="display:flex;flex-direction:column;gap:6px;min-width:0"><span style="font-size:12px;font-weight:800;letter-spacing:.08em;color:#1F3FBF">CLIENTE</span><span style="font-weight:800;font-size:22px">PreActivity</span><span style="color:#4A4740;line-height:1.5">Sistema: stock, caja y reposición · ver en Clientes →</span></span></a>
 </div>
 </div>
@@ -513,7 +543,7 @@ body{margin:0;background:#F5F2EC} *{box-sizing:border-box} a{color:#1B1A17;text-
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { take: 0, menu: false, lang: 'es', copied: false, eco: false, nex: false, trig: 0, act: 0, noti: 0, simN: 0, faq: 0, cl: 0, note: -1, now: Date.now() };
+    this.state = { take: 0, menu: false, lang: 'es', copied: false, eco: false, nex: false, vel: false, trig: 0, act: 0, noti: 0, simN: 0, faq: 0, cl: 0, note: -1, now: Date.now() };
   }
   componentDidMount() {
     this.iv = setInterval(() => this.setState({ now: Date.now() }), 20000);
@@ -550,6 +580,7 @@ class Component extends DCLogic {
     const hl = (n, i) => 'hl ' + (n * 0.6).toFixed(1) + 's linear ' + (i * 0.6).toFixed(1) + 's infinite';
     const fa = ['Llega el pedido', 'Se valida', 'Se registra', 'Stock al día', 'Aviso al cliente'];
     const fb = ['Entra el lead', 'Alta en HubSpot', 'Seguimiento por email', 'IA lee la respuesta', 'Lead clasificado'];
+    const fc = ['Pide por chat', 'Cotiza con su tarifa', 'Confirma', 'Reserva el stock', 'Lista al depósito'];
     const ribbonWords = [['automatización de procesos', '#3D6BFF'], ['ventas y CRM', '#19B36B'], ['marketing', '#FF7A2F'], ['IA aplicada', '#8B5CF6'], ['n8n', '#FFE58A'], ['Google Sheets', '#19B36B'], ['HubSpot', '#FF7A2F'], ['APIs y webhooks', '#3D6BFF']];
     const ribbon = ribbonWords.concat(ribbonWords).map(([t, c]) => ({ t, c }));
     const triggers = [
@@ -705,10 +736,14 @@ class Component extends DCLogic {
       tgEco: () => this.setState({ eco: !s.eco }),
       nexOpen: s.nex, nexRows: s.nex ? '1fr' : '0fr', nexBtn: s.nex ? 'Cerrar detalle' : 'Cómo funciona',
       tgNex: () => this.setState({ nex: !s.nex }),
+      velOpen: s.vel, velRows: s.vel ? '1fr' : '0fr', velBtn: s.vel ? 'Cerrar detalle' : 'Cómo funciona',
+      tgVel: () => this.setState({ vel: !s.vel }),
       ecoBuilt: ['Alta de pedidos con validación de datos y cantidades', 'Registro de ventas y stock en Google Sheets', 'Confirmación automática por Gmail', 'Dashboard de ventas en Looker Studio'],
       nexBuilt: ['Captura de leads y alta en HubSpot', 'Seguimiento automático por Gmail', 'IA que lee y clasifica las respuestas', 'Cinco workflows coordinados en n8n'],
+      velBuilt: ['Chat con IA que cotiza con la tarifa de cada cliente', 'Carga del pedido en Supabase con una función SQL', 'Recordatorios, reparto y avisos por Gmail', 'Pase a una persona y registro de errores'],
       flowA: fa.map((x, i) => ({ t: x, n: '0' + (i + 1), anim: hl(fa.length, i) })),
       flowB: fb.map((x, i) => ({ t: x, n: '0' + (i + 1), anim: hl(fb.length, i) })),
+      flowC: fc.map((x, i) => ({ t: x, n: '0' + (i + 1), anim: hl(fc.length, i) })),
       stages: [
         { t: 'Diseño del flujo', bg: '#E6ECFF', fg: '#1F3FBF', dot: '#3D6BFF', anim: 'pulse 2s infinite' },
         { t: 'Construcción', bg: '#EFEBE3', fg: '#4A4740', dot: '#B9B2A5', anim: 'none' },
