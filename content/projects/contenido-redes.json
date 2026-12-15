@@ -1,0 +1,433 @@
+{
+  "id": "contenido-redes",
+  "order": 4,
+  "slug": {
+    "es": "sistema-de-contenido-para-redes",
+    "en": "social-media-content-system"
+  },
+  "status": "completed",
+  "year": 2026,
+  "type": {
+    "es": "Proyecto de portafolio",
+    "en": "Portfolio project"
+  },
+  "title": {
+    "es": "Sistema de contenido para redes con IA",
+    "en": "AI Social Media Content System"
+  },
+  "company": {
+    "name": "Ritmo Club",
+    "note": {
+      "es": "empresa ficticia",
+      "en": "fictional company"
+    }
+  },
+  "category": {
+    "es": "Marketing, contenido e inteligencia artificial",
+    "en": "Marketing, content and artificial intelligence"
+  },
+  "summary": {
+    "es": "Ritmo Club graba un video por semana. Gemini lo mira completo y escribe una publicación para cada red con el tono de la marca. Cada post espera aprobación y, al aprobarse, se publica en un feed de demostración y queda registrado en Google Sheets.",
+    "en": "Ritmo Club films one video a week. Gemini watches it in full and writes one post for each network in the brand's voice. Every post waits for approval and, once approved, goes live on a demo feed and is logged in Google Sheets."
+  },
+  "seo": {
+    "title": {
+      "es": "Contenido para redes con n8n, Gemini y Google Sheets | Felipe Marti",
+      "en": "Social media content with n8n, Gemini and Google Sheets | Felipe Marti"
+    },
+    "description": {
+      "es": "Demo de Ritmo Club: Gemini mira cada video, escribe una publicación por red con el tono de la marca y la deja lista para aprobar con un toque.",
+      "en": "Ritmo Club demo: Gemini watches every video, writes one post per network in the brand's voice and gets it ready for one-tap approval."
+    }
+  },
+  "ogImage": {
+    "es": "og-ritmo-es.jpg",
+    "en": "og-ritmo-en.jpg"
+  },
+  "card": {
+    "image": {
+      "es": "ritmo-poster-es.jpg",
+      "en": "ritmo-poster-en.jpg"
+    },
+    "width": 1280,
+    "height": 720,
+    "video": "video"
+  },
+  "facts": [
+    {
+      "label": { "es": "Workflows", "en": "Workflows" },
+      "value": { "es": "7 en n8n", "en": "7 in n8n" }
+    },
+    {
+      "label": { "es": "Inteligencia artificial", "en": "Artificial intelligence" },
+      "value": { "es": "Gemini, con modelo de respaldo", "en": "Gemini, with a fallback model" }
+    },
+    {
+      "label": { "es": "Entorno", "en": "Environment" },
+      "value": { "es": "Demostración, datos de prueba", "en": "Demo, test data" }
+    }
+  ],
+  "stack": {
+    "es": ["n8n", "Gemini", "Google Drive", "Google Sheets", "Gmail", "JavaScript", "Webhooks"],
+    "en": ["n8n", "Gemini", "Google Drive", "Google Sheets", "Gmail", "JavaScript", "Webhooks"]
+  },
+  "coverDiagram": "arquitectura",
+  "cta": {
+    "title": {
+      "es": "¿Grabas videos que nunca llegan a las redes?",
+      "en": "Filming videos that never reach social media?"
+    },
+    "text": {
+      "es": "Cuéntame cómo publicas hoy y te propongo cómo convertir cada video en publicaciones listas para aprobar.",
+      "en": "Tell me how you post today and I will suggest how to turn every video into posts ready for approval."
+    },
+    "button": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    }
+  },
+  "sections": [
+    {
+      "type": "videos",
+      "id": { "es": "video", "en": "video" },
+      "title": { "es": "Video demostrativo", "en": "Demo video" },
+      "intro": {
+        "es": "Un video de prueba de punta a punta: el tip del coach, las cuatro publicaciones que escribe Gemini, la aprobación y el feed. En el video, el envío y la aprobación se muestran como un chat; en el sistema construido, el video entra por una carpeta de Google Drive y la aprobación llega por mail con botones. La empresa es ficticia y los datos son de prueba.",
+        "en": "A test video from start to finish: the coach's tip, the four posts Gemini writes, the approval and the feed. In the video, sending and approving are shown as a chat; in the system as built, the video comes in through a Google Drive folder and the approval arrives by email with buttons. The company is fictional and the data is test data."
+      },
+      "items": [
+        {
+          "provider": "file",
+          "src": {
+            "es": "RitmoClub-ES.mp4",
+            "en": "RitmoClub-EN.mp4"
+          },
+          "poster": {
+            "es": "ritmo-poster-es.jpg",
+            "en": "ritmo-poster-en.jpg"
+          },
+          "captions": {
+            "es": { "src": "RitmoClub-ES.vtt", "srclang": "es", "label": "Español" },
+            "en": { "src": "RitmoClub-EN.vtt", "srclang": "en", "label": "English" }
+          },
+          "width": 1920,
+          "height": 1080,
+          "duration": "1:51",
+          "uploadDate": "2026-12-14",
+          "title": {
+            "es": "Contenido para redes en Ritmo Club",
+            "en": "Social content at Ritmo Club"
+          },
+          "description": {
+            "es": "Un video, cuatro publicaciones con IA, aprobación con un toque y feed de demostración.",
+            "en": "One video, four AI-written posts, one-tap approval and a demo feed."
+          },
+          "meta": {
+            "es": "1:51 · Audio y subtítulos en español",
+            "en": "1:51 · English audio and captions"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": { "es": "contexto", "en": "context" },
+      "title": { "es": "Contexto empresarial", "en": "Business context" },
+      "body": {
+        "es": [
+          "Ritmo Club es un gimnasio boutique ficticio de entrenamiento funcional en la Zona Oeste de Buenos Aires. Cada semana el equipo graba un video corto con un tip del coach.",
+          "Cada red pide algo distinto: un gancho rápido en TikTok, un texto más largo en Instagram, una pregunta en Facebook y un tono profesional en LinkedIn. Escribir y adaptar todo a mano lleva horas, y muchos videos quedan sin publicar."
+        ],
+        "en": [
+          "Ritmo Club is a fictional boutique functional-training gym in western Buenos Aires. Every week the team films a short video with a coach's tip.",
+          "Each network wants something different: a quick hook on TikTok, a longer caption on Instagram, a question on Facebook and a professional tone on LinkedIn. Writing and adapting everything by hand takes hours, and many videos never get posted."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": { "es": "solucion", "en": "solution" },
+      "title": { "es": "Cómo funciona", "en": "How it works" },
+      "body": {
+        "es": [
+          "El coach sube el video a una carpeta de Google Drive. n8n lo detecta, lo descarga y se lo pasa a Gemini, que lo mira completo (imagen, voz y texto en pantalla) y devuelve un resumen, los momentos clave y una publicación por red en JSON validado. El tono, el público, los canales, la llamada a la acción y las palabras prohibidas salen del perfil de marca en Google Sheets.",
+          "Las publicaciones se guardan en Google Sheets y llega un mail con un botón para aprobar o rechazar cada una, o todas juntas. Al aprobar, el estado pasa a publicado y la publicación aparece en un feed de demostración con la portada del video. Si Gemini falla, entra un modelo de respaldo; si algo se rompe, el error queda registrado y llega un aviso por mail."
+        ],
+        "en": [
+          "The coach uploads the video to a Google Drive folder. n8n picks it up, downloads it and hands it to Gemini, which watches it in full (images, voice and on-screen text) and returns a summary, the key moments and one post per network as validated JSON. Tone, audience, channels, call to action and banned words come from the brand profile in Google Sheets.",
+          "The posts are saved in Google Sheets and an email arrives with a button to approve or reject each one, or all of them at once. On approval, the status changes to published and the post shows up on a demo feed with the video's cover. If Gemini fails, a fallback model takes over; if anything breaks, the error is logged and an email alert goes out."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": { "es": "arquitectura", "en": "architecture" },
+      "title": { "es": "Arquitectura del sistema", "en": "System architecture" },
+      "diagram": "arquitectura",
+      "caption": {
+        "es": "Los workflows del sistema y los datos que maneja cada paso. Toca un paso para ver su ficha.",
+        "en": "The system's workflows and the data each step handles. Tap a step to see its details."
+      }
+    },
+    {
+      "type": "code",
+      "id": { "es": "datos", "en": "data" },
+      "title": { "es": "Un video de prueba", "en": "A test video" },
+      "intro": {
+        "es": "Datos reales de la ejecución del 14 de diciembre, simplificados: lo que Gemini entendió del video y una de las publicaciones que escribió.",
+        "en": "Real data from the December 14 run, simplified: what Gemini understood from the video and one of the posts it wrote."
+      },
+      "layout": "pair",
+      "blocks": [
+        {
+          "label": { "es": "Lo que entendió del video", "en": "What it understood from the video" },
+          "language": "json",
+          "code": "{\n  \"video_id\": \"VID-1412-K69E\",\n  \"title\": \"3 errores en la sentadilla\",\n  \"duration_sec\": 15,\n  \"topics\": \"sentadillas, tecnica, entrenamiento funcional\",\n  \"key_moments\": [\n    \"00:03 Rodillas hacia adentro\",\n    \"00:06 Talones que se levantan\",\n    \"00:10 Espalda redondeada\",\n    \"00:13 Clase de prueba gratis\"\n  ],\n  \"model\": \"gemini-3.5-flash-lite\"\n}"
+        },
+        {
+          "label": { "es": "Publicación para Instagram", "en": "Instagram post" },
+          "language": "json",
+          "code": "{\n  \"post_id\": \"VID-1412-K69E-IG\",\n  \"channel\": \"Instagram\",\n  \"format\": \"Reel\",\n  \"hook\": \"¿Hacés sentadillas y sentís que no avanzás?\",\n  \"hashtags\": \"#RitmoClub #EntrenamientoFuncional #ZonaOeste #Sentadillas\",\n  \"cta\": \"Reservá tu clase de prueba gratis por WhatsApp.\",\n  \"best_time\": \"Martes 19:00\",\n  \"status\": \"published\",\n  \"approval_channel\": \"email\"\n}"
+        }
+      ]
+    },
+    {
+      "type": "stack",
+      "id": { "es": "tecnologias", "en": "technology" },
+      "title": { "es": "Tecnologías", "en": "Technology" },
+      "items": [
+        {
+          "name": "n8n",
+          "icon": "flow",
+          "role": {
+            "es": "Orquesta los siete workflows: carga de videos, aprobación, feed, errores, configuración inicial y pruebas.",
+            "en": "Orchestrates the seven workflows: video intake, approval, feed, errors, initial setup and testing."
+          }
+        },
+        {
+          "name": "Gemini",
+          "icon": "sparkles",
+          "role": {
+            "es": "Mira el video completo y escribe una publicación por red en JSON validado. Si el modelo principal falla, usa uno de respaldo.",
+            "en": "Watches the whole video and writes one post per network as validated JSON. If the main model fails, a fallback model steps in."
+          }
+        },
+        {
+          "name": "Google Drive",
+          "icon": "inbox",
+          "role": {
+            "es": "Carpeta de entrada de los videos. Cuando un video se procesa, pasa a «Procesados».",
+            "en": "Inbox folder for the videos. Once a video is processed, it moves to “Processed”."
+          }
+        },
+        {
+          "name": "Google Sheets",
+          "icon": "table",
+          "role": {
+            "es": "Perfil de marca, videos, publicaciones y errores. El tono, el idioma y el modo de aprobación se cambian desde ahí.",
+            "en": "Brand profile, videos, posts and errors. Tone, language and approval mode are changed right there."
+          }
+        },
+        {
+          "name": "Gmail",
+          "icon": "mail",
+          "role": {
+            "es": "Mail de aprobación con un botón por publicación y alertas de error.",
+            "en": "Approval email with one button per post, plus error alerts."
+          }
+        },
+        {
+          "name": "JavaScript",
+          "icon": "code",
+          "role": {
+            "es": "Valida la respuesta de la IA y arma el mail, la página de confirmación y el feed.",
+            "en": "Validates the AI's answer and builds the email, the confirmation page and the feed."
+          }
+        },
+        {
+          "name": "Webhooks",
+          "icon": "link",
+          "role": {
+            "es": "Enlaces de aprobación con token y el feed de demostración en HTML.",
+            "en": "Token-protected approval links and the HTML demo feed."
+          }
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "id": { "es": "beneficios", "en": "benefits" },
+      "title": { "es": "Beneficios esperados", "en": "Expected benefits" },
+      "intro": {
+        "es": "Objetivos de la automatización. La demostración usa una empresa ficticia y datos de prueba.",
+        "en": "Goals of the automation. This demonstration uses a fictional company and test data."
+      },
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": { "es": "Un video, cuatro publicaciones", "en": "One video, four posts" },
+          "text": { "es": "Gemini escribe una para cada red a partir del mismo video.", "en": "Gemini writes one for each network from the same video." }
+        },
+        {
+          "icon": "chat",
+          "title": { "es": "La voz de la marca", "en": "The brand's voice" },
+          "text": { "es": "Tono, público, llamada a la acción y palabras prohibidas salen de la planilla.", "en": "Tone, audience, call to action and banned words come from the spreadsheet." }
+        },
+        {
+          "icon": "checkcircle",
+          "title": { "es": "Nada sale sin aprobación", "en": "Nothing goes out unapproved" },
+          "text": { "es": "Cada publicación tiene su propio enlace seguro para aprobarla o rechazarla.", "en": "Every post has its own secure link to approve or reject it." }
+        },
+        {
+          "icon": "sliders",
+          "title": { "es": "Se ajusta sin código", "en": "Tuned without code" },
+          "text": { "es": "El modo manual o automático y el idioma se cambian en Google Sheets.", "en": "Manual or automatic mode and the language are changed in Google Sheets." }
+        },
+        {
+          "icon": "refresh",
+          "title": { "es": "Modelo de respaldo", "en": "Fallback model" },
+          "text": { "es": "Si el modelo principal falla, otro modelo termina el trabajo.", "en": "If the main model fails, another model finishes the job." }
+        },
+        {
+          "icon": "alert",
+          "title": { "es": "Errores a la vista", "en": "Errors in plain sight" },
+          "text": { "es": "Cada falla queda registrada y llega un aviso por mail.", "en": "Every failure is logged and an email alert goes out." }
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": { "es": "estado", "en": "status" },
+      "title": { "es": "Funciones implementadas", "en": "Implemented features" },
+      "intro": {
+        "es": "Los workflows 01 a 04 están publicados. El sistema se probó de punta a punta con el video «3 errores en la sentadilla»: cuatro publicaciones escritas, aprobadas y publicadas en el feed de demostración. El envío por chat y la publicación en las redes reales son los próximos pasos.",
+        "en": "Workflows 01 to 04 are live. The system was tested end to end with the video “3 errores en la sentadilla”: four posts written, approved and published on the demo feed. Chat delivery and posting to the real networks are the next steps."
+      },
+      "workflowLabel": { "es": "Workflow", "en": "Workflow" },
+      "allLabel": { "es": "Todos", "en": "All" },
+      "items": [
+        { "workflow": "00", "status": "done", "title": { "es": "Configuración inicial de Sheets y Drive", "en": "Initial Sheets and Drive setup" } },
+        { "workflow": "01", "status": "done", "title": { "es": "Carga del video desde Google Drive", "en": "Video intake from Google Drive" } },
+        { "workflow": "01", "status": "done", "title": { "es": "Publicaciones con Gemini y modelo de respaldo", "en": "Posts with Gemini and a fallback model" } },
+        { "workflow": "01", "status": "done", "title": { "es": "Portada del video para el feed", "en": "Video cover for the feed" } },
+        { "workflow": "02", "status": "done", "title": { "es": "Aprobación por mail con un enlace por publicación", "en": "Email approval with one link per post" } },
+        { "workflow": "03", "status": "done", "title": { "es": "Feed de demostración", "en": "Demo feed" } },
+        { "workflow": "04", "status": "done", "title": { "es": "Registro de errores con aviso por mail", "en": "Error log with email alert" } },
+        { "workflow": "05", "status": "planned", "title": { "es": "Envío y aprobación desde WhatsApp o Telegram", "en": "Sending and approving from WhatsApp or Telegram" } },
+        { "workflow": "03", "status": "planned", "title": { "es": "Publicación en las redes reales", "en": "Posting to the real networks" } }
+      ]
+    }
+  ],
+  "diagrams": {
+    "arquitectura": {
+      "title": { "es": "Arquitectura del sistema", "en": "System architecture" },
+      "description": {
+        "es": "El video entra por Google Drive, Gemini escribe las publicaciones con el perfil de marca, todo queda en Google Sheets y cada post espera su aprobación antes de llegar al feed.",
+        "en": "The video comes in through Google Drive, Gemini writes the posts with the brand profile, everything lands in Google Sheets and each post waits for approval before reaching the feed."
+      },
+      "nodes": [
+        {
+          "id": "video", "step": 0, "lane": 0, "kind": "trigger", "icon": "inbox",
+          "label": { "es": "Video del coach", "en": "Coach's video" },
+          "detail": { "es": "Carpeta de Drive · Workflow 01", "en": "Drive folder · Workflow 01" },
+          "info": {
+            "es": "n8n revisa la carpeta «1. Videos nuevos» cada minuto y solo deja pasar archivos de video.",
+            "en": "n8n checks the “1. Videos nuevos” folder every minute and only lets video files through."
+          },
+          "data": {
+            "es": "{\n  \"archivo\": \"tip-sentadilla-3-errores.mp4\",\n  \"duracion_seg\": 15\n}",
+            "en": "{\n  \"file\": \"tip-sentadilla-3-errores.mp4\",\n  \"duration_sec\": 15\n}"
+          }
+        },
+        {
+          "id": "marca", "step": 1, "lane": 0, "kind": "process", "icon": "sliders",
+          "label": { "es": "Perfil de marca", "en": "Brand profile" },
+          "detail": { "es": "Google Sheets · Brand", "en": "Google Sheets · Brand" },
+          "info": {
+            "es": "Tono, público, canales, llamada a la acción, hashtags fijos y palabras prohibidas. Con eso se arma la consigna para Gemini.",
+            "en": "Tone, audience, channels, call to action, fixed hashtags and banned words. They become the brief for Gemini."
+          },
+          "data": {
+            "es": "{\n  \"tono\": \"Cercano, motivador y claro\",\n  \"canales\": \"Instagram, TikTok, Facebook, LinkedIn\",\n  \"idioma\": \"Español (Argentina)\",\n  \"aprobacion\": \"manual\"\n}",
+            "en": "{\n  \"tone\": \"Warm, motivating and clear\",\n  \"channels\": \"Instagram, TikTok, Facebook, LinkedIn\",\n  \"language\": \"Spanish (Argentina)\",\n  \"approval\": \"manual\"\n}"
+          }
+        },
+        {
+          "id": "gemini", "step": 2, "lane": 0, "kind": "decision", "icon": "sparkles",
+          "label": { "es": "Gemini mira el video", "en": "Gemini watches the video" },
+          "detail": { "es": "Resumen y una publicación por red", "en": "Summary and one post per network" },
+          "info": {
+            "es": "Sube el video a Gemini y pide una respuesta con esquema JSON: resumen, momentos clave y una publicación por canal. Un nodo de código valida cada campo.",
+            "en": "Uploads the video to Gemini and asks for an answer with a JSON schema: summary, key moments and one post per channel. A code node validates every field."
+          },
+          "data": {
+            "es": "{\n  \"titulo\": \"3 errores en la sentadilla\",\n  \"publicaciones\": 4,\n  \"modelo\": \"gemini-3.5-flash-lite\"\n}",
+            "en": "{\n  \"title\": \"3 errores en la sentadilla\",\n  \"posts\": 4,\n  \"model\": \"gemini-3.5-flash-lite\"\n}"
+          }
+        },
+        {
+          "id": "respaldo", "step": 2, "lane": 1, "kind": "process", "icon": "refresh", "tone": "warn",
+          "label": { "es": "Modelo de respaldo", "en": "Fallback model" },
+          "detail": { "es": "gemini-3.1-flash-lite", "en": "gemini-3.1-flash-lite" },
+          "info": {
+            "es": "Si el modelo principal falla después de tres intentos, el mismo pedido pasa a otro modelo.",
+            "en": "If the main model still fails after three tries, the same request goes to another model."
+          }
+        },
+        {
+          "id": "sheets", "step": 3, "lane": 0, "kind": "storage", "icon": "table",
+          "label": { "es": "Google Sheets", "en": "Google Sheets" },
+          "detail": { "es": "Videos y publicaciones", "en": "Videos and posts" },
+          "info": {
+            "es": "Una fila por video y una por publicación, con su estado, su token de aprobación y la portada del video.",
+            "en": "One row per video and one per post, with its status, its approval token and the video's cover."
+          },
+          "data": {
+            "es": "{\n  \"post_id\": \"VID-1412-K69E-IG\",\n  \"canal\": \"Instagram\",\n  \"estado\": \"pending\"\n}",
+            "en": "{\n  \"post_id\": \"VID-1412-K69E-IG\",\n  \"channel\": \"Instagram\",\n  \"status\": \"pending\"\n}"
+          }
+        },
+        {
+          "id": "aprobacion", "step": 4, "lane": 0, "kind": "process", "icon": "mail",
+          "label": { "es": "Aprobación", "en": "Approval" },
+          "detail": { "es": "Mail con botones · Workflow 02", "en": "Email with buttons · Workflow 02" },
+          "info": {
+            "es": "Cada publicación tiene su enlace con token para aprobar o rechazar. En modo automático se publica sin esperar.",
+            "en": "Each post has its own token link to approve or reject it. In automatic mode it goes live without waiting."
+          },
+          "data": {
+            "es": "{\n  \"accion\": \"approve_all\",\n  \"aprobadas\": 4,\n  \"estado\": \"published\"\n}",
+            "en": "{\n  \"action\": \"approve_all\",\n  \"approved\": 4,\n  \"status\": \"published\"\n}"
+          }
+        },
+        {
+          "id": "errores", "step": 4, "lane": 1, "kind": "output", "icon": "alert", "tone": "warn",
+          "label": { "es": "Errores", "en": "Errors" },
+          "detail": { "es": "Workflow 04", "en": "Workflow 04" },
+          "info": {
+            "es": "Si un workflow falla, el error queda en la hoja Errors y llega un aviso por mail.",
+            "en": "If a workflow fails, the error goes to the Errors tab and an email alert is sent."
+          }
+        },
+        {
+          "id": "feed", "step": 5, "lane": 0, "kind": "output", "icon": "globe",
+          "label": { "es": "Feed de demostración", "en": "Demo feed" },
+          "detail": { "es": "Workflow 03", "en": "Workflow 03" },
+          "info": {
+            "es": "Una página que muestra cada publicación aprobada con el formato de su red y la portada del video.",
+            "en": "A page that shows every approved post in its network's format, with the video's cover."
+          }
+        }
+      ],
+      "edges": [
+        { "from": "video", "to": "marca" },
+        { "from": "marca", "to": "gemini" },
+        { "from": "gemini", "to": "respaldo", "tone": "warn", "dashed": true, "label": { "es": "si falla", "en": "if it fails" } },
+        { "from": "gemini", "to": "sheets", "label": { "es": "JSON validado", "en": "validated JSON" } },
+        { "from": "sheets", "to": "aprobacion" },
+        { "from": "aprobacion", "to": "feed", "label": { "es": "aprobada", "en": "approved" } },
+        { "from": "aprobacion", "to": "errores", "tone": "warn", "dashed": true, "label": { "es": "si algo falla", "en": "if anything fails" } }
+      ]
+    }
+  }
+}

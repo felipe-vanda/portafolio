@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:01.950
+One video a week.
+
+2
+00:00:02.390 --> 00:00:03.570
+Four social networks.
+
+3
+00:00:03.930 --> 00:00:05.060
+A small team.
+
+4
+00:00:05.410 --> 00:00:08.530
+Meet Ritmo Club, a boutique functional training gym.
+
+5
+00:00:10.030 --> 00:00:13.750
+Every network wants its own format: a quick hook for TikTok,
+
+6
+00:00:13.750 --> 00:00:15.835
+a longer caption for Instagram,
+
+7
+00:00:15.835 --> 00:00:17.300
+a different tone for LinkedIn.
+
+8
+00:00:17.850 --> 00:00:20.225
+Writing it all by hand takes hours,
+
+9
+00:00:20.225 --> 00:00:22.110
+and many videos never get posted.
+
+10
+00:00:23.610 --> 00:00:27.200
+The solution: a content system built with n8n,
+
+11
+00:00:27.200 --> 00:00:28.890
+Gemini and Google Sheets.
+
+12
+00:00:29.370 --> 00:00:30.760
+It watches every video,
+
+13
+00:00:30.760 --> 00:00:33.540
+writes the posts and gets them ready for approval.
+
+14
+00:00:35.040 --> 00:00:37.650
+Sofía, the coach, sends this week's tip:
+
+15
+00:00:37.650 --> 00:00:39.460
+three common squat mistakes.
+
+16
+00:00:39.970 --> 00:00:41.758
+Gemini watches the whole video
+
+17
+00:00:41.758 --> 00:00:44.320
+and picks up the topic and the key moments.
+
+18
+00:00:46.540 --> 00:00:49.590
+Then it writes four posts, one per network,
+
+19
+00:00:49.590 --> 00:00:51.680
+in the brand's own voice and language.
+
+20
+00:00:52.110 --> 00:00:54.075
+Each with a hook, a caption,
+
+21
+00:00:54.075 --> 00:00:56.680
+a call to action and the best time to post.
+
+22
+00:00:58.180 --> 00:00:59.900
+Nothing goes out without approval:
+
+23
+00:00:59.900 --> 00:01:02.730
+Sofía reviews them and approves with one tap.
+
+24
+00:01:03.080 --> 00:01:05.380
+The status updates itself in Google Sheets.
+
+25
+00:01:07.780 --> 00:01:10.215
+Approved posts go live on a demo feed,
+
+26
+00:01:10.215 --> 00:01:11.590
+with the video's cover.
+
+27
+00:01:14.780 --> 00:01:18.635
+Behind the scenes, seven n8n workflows connect Drive,
+
+28
+00:01:18.635 --> 00:01:20.760
+Gemini, Sheets and Gmail.
+
+29
+00:01:21.190 --> 00:01:23.940
+If the main model fails, a backup takes over,
+
+30
+00:01:23.940 --> 00:01:26.210
+and every error is logged with an email alert.
+
+31
+00:01:27.710 --> 00:01:31.470
+Tone, language and approval mode all live in a spreadsheet,
+
+32
+00:01:31.470 --> 00:01:33.670
+so changing them takes no code.
+
+33
+00:01:35.170 --> 00:01:35.810
+One video.
+
+34
+00:01:36.200 --> 00:01:37.100
+Four posts.
+
+35
+00:01:37.450 --> 00:01:38.350
+The brand's voice.
+
+36
+00:01:38.800 --> 00:01:40.250
+Approved with one tap.
+
+37
+00:01:42.770 --> 00:01:44.610
+Social content that writes itself.
