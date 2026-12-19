@@ -67,6 +67,11 @@ export function capitulosHome(ctx) {
     hasCv ? `<a href="${ctx.url(cvFile)}" download${rest}\n` : ''
   );
 
+  // Enlace al CV en la tarjeta «Conectemos»: mismo PDF que el botón de contacto. Si no existe, el enlace no se muestra.
+  src = src.replace(/<a href="#cv-tarjeta"([^>]*>[\s\S]*?<\/a>)\n?/, (_, rest) =>
+    hasCv ? `<a href="${ctx.url(cvFile)}" download${rest}\n` : ''
+  );
+
   // Imágenes del lienzo -> archivos del sitio.
   src = src.replace(/\/_blob\/[0-9a-f]+/g, (blob) => {
     if (!BLOBS[blob]) throw new Error(`${file}: la imagen ${blob} no tiene archivo asignado en scripts/lib/capitulos.mjs (BLOBS).`);
