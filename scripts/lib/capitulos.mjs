@@ -74,8 +74,14 @@ export function capitulosHome(ctx) {
   });
 
   // «En números»: los totales salen de content/projects, así se actualizan solos al sumar un proyecto.
-  const done = content.projects.filter((p) => p.status === 'completed');
-  const totals = { sistemas: done.length, workflows: done.reduce((sum, p) => sum + (p.workflowsLive ?? 0), 0) };
+  // Sistemas = proyectos publicados + sistemas diseñados para clientes (clientsData). Herramientas = la lista «Herramientas».
+  const clients = (src.match(/\bmono: '/g) ?? []).length;
+  const tools = (src.match(/tools: \[([^\]]*'HubSpot'[^\]]*)\]/)?.[1].match(/'[^']+'/g) ?? []).length;
+  const totals = {
+    sistemas: content.projects.filter((p) => p.status !== 'in-progress').length + clients,
+    workflows: content.projects.reduce((sum, p) => sum + (p.workflowsLive ?? 0), 0),
+    herramientas: tools,
+  };
   for (const [key, value] of Object.entries(totals)) {
     const mark = new RegExp(`(data-total="${key}" style="--n:)\\d+`);
     if (!mark.test(src)) throw new Error(`${file}: no se encontró el total "${key}" en «En números».`);

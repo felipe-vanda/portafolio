@@ -162,7 +162,7 @@
         { "name": "Gemini", "icon": "sparkles", "role": { "es": "Entiende el pedido en español o inglés y arma el resumen para confirmar.", "en": "Understands orders in English or Spanish and writes the summary to confirm." } },
         { "name": "JavaScript", "icon": "code", "role": { "es": "Normaliza los productos y cantidades y arma la lista de preparación.", "en": "Normalizes products and quantities and builds the pick list." } },
         { "name": "Gmail", "icon": "mail", "role": { "es": "Recordatorios de cierre, avisos de stock, listas para el depósito y alertas de error.", "en": "Cutoff reminders, stock alerts, warehouse lists and error alerts." } },
-        { "name": { "es": "Chat web", "en": "Web chat" }, "icon": "chat", "role": { "es": "Canal privado de cada cliente. WhatsApp y mail tienen sus flujos listos para conectar.", "en": "Each customer's private channel. WhatsApp and email have their flows ready to connect." } }
+        { "name": { "es": "Chat web", "en": "Web chat" }, "icon": "chat", "role": { "es": "Canal privado de cada cliente. WhatsApp y mail son canales opcionales.", "en": "Each customer's private channel. WhatsApp and email are optional channels." } }
       ]
     },
     {
@@ -187,8 +187,8 @@
       "id": { "es": "estado", "en": "status" },
       "title": { "es": "Funciones implementadas", "en": "Implemented features" },
       "intro": {
-        "es": "Los workflows 03 a 07 están activos. El chat se probó con pedidos de prueba como el VEL-000021. Los canales de WhatsApp y mail están construidos y falta conectarlos.",
-        "en": "Workflows 03 to 07 are active. The chat was tested with test orders such as VEL-000021. The WhatsApp and email channels are built and still need to be connected."
+        "es": "El sistema está terminado y probado con pedidos de prueba como el VEL-000021. La demostración funciona por chat web; WhatsApp y mail son canales opcionales que se conectan con las cuentas de cada empresa.",
+        "en": "The system is finished and was tested with orders such as VEL-000021. The demo runs on web chat; WhatsApp and email are optional channels that connect to each company's own accounts."
       },
       "workflowLabel": { "es": "Workflow", "en": "Workflow" },
       "allLabel": { "es": "Todos", "en": "All" },
@@ -200,9 +200,7 @@
         { "workflow": "05", "title": { "es": "Cierre del reparto y lista de preparación", "en": "Dispatch close and pick list" }, "status": "done" },
         { "workflow": "06", "title": { "es": "Registro de errores con aviso por mail", "en": "Error log with email alert" }, "status": "done" },
         { "workflow": "07", "title": { "es": "Pase a una persona", "en": "Human handoff" }, "status": "done" },
-        { "workflow": "08", "title": { "es": "Pruebas automáticas de la base", "en": "Automated database tests" }, "status": "done" },
-        { "workflow": "01", "title": { "es": "Pedidos por WhatsApp", "en": "WhatsApp orders" }, "status": "in-progress" },
-        { "workflow": "02", "title": { "es": "Pedidos por mail", "en": "Email orders" }, "status": "in-progress" }
+        { "workflow": "08", "title": { "es": "Pruebas automáticas de la base", "en": "Automated database tests" }, "status": "done" }
       ]
     }
   ],
@@ -227,8 +225,8 @@
         {
           "id": "canales", "step": 0, "lane": 1, "kind": "trigger", "icon": "inbox",
           "label": { "es": "WhatsApp y mail", "en": "WhatsApp and email" },
-          "detail": { "es": "Workflows 01 y 02, listos para conectar", "en": "Workflows 01 and 02, ready to connect" },
-          "info": { "es": "Los mismos pedidos pueden entrar por WhatsApp o por mail. Los flujos están construidos y falta conectar el número y la casilla definitivos.", "en": "The same orders can come in by WhatsApp or email. The flows are built; the final number and inbox still need to be connected." }
+          "detail": { "es": "Workflows 01 y 02, canales opcionales", "en": "Workflows 01 and 02, optional channels" },
+          "info": { "es": "Los mismos pedidos pueden entrar por WhatsApp o por mail. Los flujos están construidos y se conectan con el número y la casilla de cada empresa; la demostración usa el chat web.", "en": "The same orders can come in by WhatsApp or email. The flows are built and connect to each company's own number and inbox; the demo uses web chat." }
         },
         {
           "id": "asistente", "step": 1, "lane": 0, "kind": "decision", "icon": "sparkles",
@@ -297,7 +295,7 @@
       ],
       "edges": [
         { "from": "chat", "to": "asistente" },
-        { "from": "canales", "to": "asistente", "dashed": true, "label": { "es": "próximamente", "en": "coming soon" } },
+        { "from": "canales", "to": "asistente", "dashed": true, "label": { "es": "opcional", "en": "optional" } },
         { "from": "asistente", "to": "carga", "label": { "es": "con «Confirmo»", "en": "on “Confirm”" } },
         { "from": "asistente", "to": "persona", "tone": "warn", "dashed": true, "label": { "es": "reclamo o duda", "en": "complaint or doubt" } },
         { "from": "carga", "to": "supabase", "label": { "es": "SQL", "en": "SQL" } },

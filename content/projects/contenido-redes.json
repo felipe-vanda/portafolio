@@ -302,8 +302,8 @@
       "id": { "es": "estado", "en": "status" },
       "title": { "es": "Funciones implementadas", "en": "Implemented features" },
       "intro": {
-        "es": "Los workflows 01 a 04 están publicados. El sistema se probó de punta a punta con el video «3 errores en la sentadilla»: cuatro publicaciones escritas, aprobadas y publicadas en el feed de demostración. El envío por chat y la publicación en las redes reales son los próximos pasos.",
-        "en": "Workflows 01 to 04 are live. The system was tested end to end with the video “3 errores en la sentadilla”: four posts written, approved and published on the demo feed. Chat delivery and posting to the real networks are the next steps."
+        "es": "El sistema está terminado y se probó de punta a punta con el video «3 errores en la sentadilla»: cuatro publicaciones escritas, aprobadas y publicadas en el feed de demostración. Para una empresa real, se puede ampliar con envío por chat y publicación en sus propias redes.",
+        "en": "The system is finished and was tested end to end with the video “3 errores en la sentadilla”: four posts written, approved and published on the demo feed. For a real company, it can be extended with chat delivery and posting to its own networks."
       },
       "workflowLabel": { "es": "Workflow", "en": "Workflow" },
       "allLabel": { "es": "Todos", "en": "All" },
@@ -314,9 +314,7 @@
         { "workflow": "01", "status": "done", "title": { "es": "Portada del video para el feed", "en": "Video cover for the feed" } },
         { "workflow": "02", "status": "done", "title": { "es": "Aprobación por mail con un enlace por publicación", "en": "Email approval with one link per post" } },
         { "workflow": "03", "status": "done", "title": { "es": "Feed de demostración", "en": "Demo feed" } },
-        { "workflow": "04", "status": "done", "title": { "es": "Registro de errores con aviso por mail", "en": "Error log with email alert" } },
-        { "workflow": "05", "status": "planned", "title": { "es": "Envío y aprobación desde WhatsApp o Telegram", "en": "Sending and approving from WhatsApp or Telegram" } },
-        { "workflow": "03", "status": "planned", "title": { "es": "Publicación en las redes reales", "en": "Posting to the real networks" } }
+        { "workflow": "04", "status": "done", "title": { "es": "Registro de errores con aviso por mail", "en": "Error log with email alert" } }
       ]
     }
   ],

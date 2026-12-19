@@ -17,6 +17,8 @@
 }
 .case[data-chapter="crm"] { --accent: #0b7a45; --accent-mid: #19b36b; --accent-soft: #ddf6e9; --accent-light: #a8f0cb; }
 .case[data-chapter="mkt"] { --accent: #a33e08; --accent-mid: #ff7a2f; --accent-soft: #ffe7d8; --accent-light: #ffd2b3; }
+.case[data-chapter="adm"] { --accent: #5b2fb0; --accent-mid: #8b5cf6; --accent-soft: #ece4ff; --accent-light: #cdb8ff; }
+.status-pill[data-status="tested"] { --st: 47, 191, 111; }
 :focus-visible { border-radius: 12px; }
 
 /* Botones */

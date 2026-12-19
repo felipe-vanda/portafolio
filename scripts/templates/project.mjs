@@ -74,6 +74,7 @@ const CHAPTERS = {
   ops: { number: '01', es: 'Operaciones', en: 'Operations' },
   crm: { number: '02', es: 'Ventas y CRM', en: 'Sales & CRM' },
   mkt: { number: '03', es: 'Marketing', en: 'Marketing' },
+  adm: { number: '04', es: 'Administración', en: 'Administration' },
 };
 
 export function projectPage(ctx, project) {

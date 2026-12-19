@@ -245,7 +245,8 @@ export const CASE_SECTIONS = {
     const { t, ui } = ctx;
     const items = s.items ?? [];
     const count = (st) => items.filter((i) => i.status === st).length;
-    const summary = (ui.roadmap?.summary ?? '')
+    const allDone = items.length > 0 && count('done') === items.length;
+    const summary = ((allDone && ui.roadmap?.summaryDone) || ui.roadmap?.summary || '')
       .replace('{done}', count('done'))
       .replace('{total}', items.length)
       .replace('{progress}', count('in-progress'));

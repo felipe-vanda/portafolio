@@ -58,6 +58,7 @@
   },
   "status": {
     "in-progress": "En desarrollo",
+    "tested": "Reglas probadas",
     "completed": "Completado"
   },
   "diagram": {
@@ -155,6 +156,7 @@
     "planned": "Planificado",
     "in-progress": "En desarrollo",
     "done": "Listo",
-    "summary": "{done} de {total} funciones listas, {progress} en desarrollo."
+    "summary": "{done} de {total} funciones listas, {progress} en desarrollo.",
+    "summaryDone": "{total} funciones listas y probadas."
   }
 }

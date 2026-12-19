@@ -1,0 +1,590 @@
+{
+  "id": "facturas-ia",
+  "order": 5,
+  "chapter": "adm",
+  "workflowsLive": 0,
+  "slug": {
+    "es": "facturas-de-proveedores-con-ia",
+    "en": "ai-supplier-invoices"
+  },
+  "status": "tested",
+  "year": 2026,
+  "type": {
+    "es": "Proyecto de portafolio",
+    "en": "Portfolio project"
+  },
+  "title": {
+    "es": "Facturas de proveedores con IA",
+    "en": "AI Supplier Invoice Processing"
+  },
+  "company": {
+    "name": "Tallowbrook Facility Services",
+    "note": {
+      "es": "empresa ficticia",
+      "en": "fictional company"
+    }
+  },
+  "category": {
+    "es": "Administración, cuentas a pagar e inteligencia artificial",
+    "en": "Administration, accounts payable and artificial intelligence"
+  },
+  "summary": {
+    "es": "Gemini lee cada factura en PDF o foto. Después, reglas fijas la comparan con el proveedor, la orden de compra y las facturas ya cargadas, y deciden si se aprueba sola, si la firma alguien o si se frena por posible fraude.",
+    "en": "Gemini reads every invoice, PDF or photo. Fixed rules then check it against the vendor, the purchase order and past invoices, and decide whether it is approved automatically, needs a signature or is stopped as possible fraud."
+  },
+  "seo": {
+    "title": {
+      "es": "Facturas de proveedores con n8n, Gemini y Supabase | Felipe Marti",
+      "en": "Supplier invoices with n8n, Gemini and Supabase | Felipe Marti"
+    },
+    "description": {
+      "es": "Demo de Tallowbrook: la IA lee cada factura y 28 casos de prueba validan las reglas de aprobación, duplicadas, órdenes de compra y fraude.",
+      "en": "Tallowbrook demo: AI reads every invoice and 28 test cases check the rules for approvals, duplicates, purchase orders and fraud."
+    }
+  },
+  "ogImage": {
+    "es": "home/og-es.jpg",
+    "en": "home/og-en.jpg"
+  },
+  "facts": [
+    {
+      "label": {
+        "es": "Workflows",
+        "en": "Workflows"
+      },
+      "value": {
+        "es": "10 en n8n",
+        "en": "10 in n8n"
+      }
+    },
+    {
+      "label": {
+        "es": "Pruebas de reglas y base",
+        "en": "Rule and database tests"
+      },
+      "value": {
+        "es": "40 de 40 pasan",
+        "en": "40 of 40 pass"
+      }
+    },
+    {
+      "label": {
+        "es": "Entorno",
+        "en": "Environment"
+      },
+      "value": {
+        "es": "Demostración, datos de prueba",
+        "en": "Demo, test data"
+      }
+    }
+  ],
+  "stack": [
+    "n8n",
+    "Gemini",
+    "Supabase",
+    "PostgreSQL",
+    "JavaScript",
+    "Gmail",
+    "QuickBooks API"
+  ],
+  "coverDiagram": "arquitectura",
+  "cta": {
+    "title": {
+      "es": "¿Cargas facturas a mano?",
+      "en": "Still typing in invoices by hand?"
+    },
+    "text": {
+      "es": "Cuéntame cómo llegan y quién las aprueba, y te propongo cómo ordenar el circuito sin perder el control.",
+      "en": "Tell me how they arrive and who approves them, and I will suggest how to organize the process without losing control."
+    },
+    "button": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    }
+  },
+  "sections": [
+    {
+      "type": "text",
+      "id": {
+        "es": "contexto",
+        "en": "context"
+      },
+      "title": {
+        "es": "Contexto empresarial",
+        "en": "Business context"
+      },
+      "body": {
+        "es": [
+          "Tallowbrook Facility Services es una empresa ficticia de mantenimiento de edificios en Texas. Recibe facturas de muchos proveedores, en PDF o en foto, y cada una se carga a mano.",
+          "El riesgo no es solo el tiempo: una factura repetida, un total que no cierra o un cambio de cuenta bancaria falso pueden terminar en un pago equivocado."
+        ],
+        "en": [
+          "Tallowbrook Facility Services is a fictional building maintenance company in Texas. Invoices come in from many vendors, as PDFs or photos, and each one is entered by hand.",
+          "Time is not the only risk: a duplicate invoice, a total that does not add up or a fake change of bank account can end in a wrong payment."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": {
+        "es": "solucion",
+        "en": "solution"
+      },
+      "title": {
+        "es": "Cómo funciona",
+        "en": "How it works"
+      },
+      "body": {
+        "es": [
+          "La factura entra por correo o por un formulario. Gemini la lee y devuelve los datos en un formato fijo; si el modelo principal falla, entra uno de respaldo. Ahí termina el trabajo de la IA: **la decisión la toman reglas escritas en código**, siempre iguales y fáciles de revisar.",
+          "Hasta USD 1.000 y sin problemas, la factura se aprueba sola. Hasta USD 5.000 la aprueba el gerente y, por encima, el director. Desde USD 2.500 hace falta una orden de compra. Si cambió la cuenta bancaria del proveedor, se bloquea hasta confirmarlo por teléfono."
+        ],
+        "en": [
+          "Invoices come in by email or through a form. Gemini reads them and returns the data in a fixed format; if the main model fails, a fallback takes over. That is where the AI's job ends: **the decision is made by rules written in code**, always the same and easy to review.",
+          "Up to USD 1,000 with no issues, the invoice is approved automatically. Up to USD 5,000 the manager approves it and, above that, the director. From USD 2,500 a purchase order is required. If the vendor's bank account changed, the invoice is blocked until it is confirmed by phone."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": {
+        "es": "arquitectura",
+        "en": "architecture"
+      },
+      "title": {
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
+      },
+      "diagram": "arquitectura",
+      "caption": {
+        "es": "El camino de una factura y los workflows que intervienen. Toca un paso para ver su ficha.",
+        "en": "The path of an invoice and the workflows involved. Tap a step to see its details."
+      }
+    },
+    {
+      "type": "code",
+      "id": {
+        "es": "datos",
+        "en": "data"
+      },
+      "title": {
+        "es": "Una factura de prueba",
+        "en": "A test invoice"
+      },
+      "intro": {
+        "es": "El primero de los 28 casos de prueba, simplificado: una factura limpia de un proveedor conocido.",
+        "en": "The first of the 28 test cases, simplified: a clean invoice from a known vendor."
+      },
+      "layout": "pair",
+      "blocks": [
+        {
+          "label": {
+            "es": "Datos de la factura",
+            "en": "Invoice data"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"proveedor\": \"Ashgrove Electrical Supply\",\n  \"numero\": \"AE-21044\",\n  \"fecha\": \"2026-12-10\",\n  \"vencimiento\": \"2027-01-09\",\n  \"moneda\": \"USD\",\n  \"subtotal\": 675.0,\n  \"impuesto\": 55.69,\n  \"total\": 730.69,\n  \"confianza\": 0.97\n}",
+            "en": "{\n  \"vendor\": \"Ashgrove Electrical Supply\",\n  \"number\": \"AE-21044\",\n  \"date\": \"2026-12-10\",\n  \"due_date\": \"2027-01-09\",\n  \"currency\": \"USD\",\n  \"subtotal\": 675.0,\n  \"tax\": 55.69,\n  \"total\": 730.69,\n  \"confidence\": 0.97\n}"
+          }
+        },
+        {
+          "label": {
+            "es": "Lo que deciden las reglas",
+            "en": "What the rules decide"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"decision\": \"auto\",\n  \"urgente\": false,\n  \"cuenta\": \"Supplies\"\n}",
+            "en": "{\n  \"decision\": \"auto\",\n  \"urgent\": false,\n  \"account\": \"Supplies\"\n}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": {
+        "es": "pruebas",
+        "en": "tests"
+      },
+      "title": {
+        "es": "Qué se probó",
+        "en": "What was tested"
+      },
+      "items": {
+        "es": [
+          "**28 casos de reglas:** aprobación automática, montos, órdenes de compra, cambio de cuenta bancaria, duplicadas, notas de crédito, fechas en español, vencimientos y reporte semanal.",
+          "**12 pruebas de la base** en Supabase, que se deshacen solas al terminar para no dejar datos sueltos.",
+          "**Resultado del 19 de diciembre de 2026:** 40 de 40 pasan. Cubren las reglas y la base de datos."
+        ],
+        "en": [
+          "**28 rule cases:** automatic approval, amounts, purchase orders, bank account changes, duplicates, credit notes, dates in Spanish, due dates and the weekly report.",
+          "**12 database tests** in Supabase, which undo themselves at the end so no stray data is left behind.",
+          "**Result on December 19, 2026:** 40 of 40 pass. They cover the rules and the database."
+        ]
+      }
+    },
+    {
+      "type": "stack",
+      "id": {
+        "es": "tecnologias",
+        "en": "technology"
+      },
+      "title": {
+        "es": "Tecnologías",
+        "en": "Technology"
+      },
+      "items": [
+        {
+          "name": "n8n",
+          "icon": "flow",
+          "role": {
+            "es": "Diez workflows: entrada, lectura, reglas, aprobación, registro, vencimientos, errores, pruebas, QuickBooks e instalación.",
+            "en": "Ten workflows: intake, reading, rules, approval, posting, due dates, errors, tests, QuickBooks and setup."
+          }
+        },
+        {
+          "name": "Gemini",
+          "icon": "sparkles",
+          "role": {
+            "es": "Lee el PDF o la foto y devuelve los datos en un formato fijo. No decide pagos.",
+            "en": "Reads the PDF or photo and returns the data in a fixed format. It does not decide payments."
+          }
+        },
+        {
+          "name": "Supabase",
+          "icon": "database",
+          "role": {
+            "es": "Proveedores, órdenes de compra, facturas, documentos y registro de errores.",
+            "en": "Vendors, purchase orders, invoices, documents and the error log."
+          }
+        },
+        {
+          "name": "JavaScript",
+          "icon": "code",
+          "role": {
+            "es": "Todas las reglas de cuentas a pagar, en un solo lugar.",
+            "en": "Every accounts payable rule, in a single place."
+          }
+        },
+        {
+          "name": "Gmail",
+          "icon": "mail",
+          "role": {
+            "es": "Recibe las facturas y envía los avisos.",
+            "en": "Receives invoices and sends alerts."
+          }
+        },
+        {
+          "name": "QuickBooks",
+          "icon": "link",
+          "role": {
+            "es": "Opcional. De fábrica, el registro contable es simulado y no toca una cuenta real.",
+            "en": "Optional. By default, accounting entries are simulated and never touch a real account."
+          }
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "id": {
+        "es": "beneficios",
+        "en": "benefits"
+      },
+      "title": {
+        "es": "Beneficios esperados",
+        "en": "Expected benefits"
+      },
+      "intro": {
+        "es": "Objetivos de la automatización. La demostración usa una empresa ficticia y datos de prueba.",
+        "en": "Goals of the automation. This demonstration uses a fictional company and test data."
+      },
+      "items": [
+        {
+          "icon": "file",
+          "title": {
+            "es": "Menos carga manual",
+            "en": "Less manual entry"
+          },
+          "text": {
+            "es": "Los datos salen del PDF o de la foto.",
+            "en": "The data comes straight from the PDF or photo."
+          }
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "es": "Freno al fraude",
+            "en": "Fraud stopped early"
+          },
+          "text": {
+            "es": "Un cambio de cuenta bancaria bloquea la factura.",
+            "en": "A change of bank account blocks the invoice."
+          }
+        },
+        {
+          "icon": "copy",
+          "title": {
+            "es": "Sin pagos repetidos",
+            "en": "No duplicate payments"
+          },
+          "text": {
+            "es": "Detecta el mismo archivo y la misma factura.",
+            "en": "It spots the same file and the same invoice."
+          }
+        },
+        {
+          "icon": "users",
+          "title": {
+            "es": "Firma quien corresponde",
+            "en": "The right person signs"
+          },
+          "text": {
+            "es": "El monto define si aprueba el gerente o el director.",
+            "en": "The amount decides whether the manager or the director approves."
+          }
+        },
+        {
+          "icon": "calendar",
+          "title": {
+            "es": "Vencimientos a la vista",
+            "en": "Due dates in sight"
+          },
+          "text": {
+            "es": "Un aviso diario muestra lo vencido y lo que está por vencer.",
+            "en": "A daily alert shows what is overdue and what is coming up."
+          }
+        },
+        {
+          "icon": "listcheck",
+          "title": {
+            "es": "Decisiones explicables",
+            "en": "Decisions you can explain"
+          },
+          "text": {
+            "es": "Cada factura guarda el motivo de su resultado.",
+            "en": "Every invoice keeps the reason for its outcome."
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": {
+    "arquitectura": {
+      "title": {
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
+      },
+      "nodes": [
+        {
+          "id": "entrada",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "inbox",
+          "label": {
+            "es": "Llega la factura",
+            "en": "Invoice arrives"
+          },
+          "detail": {
+            "es": "Workflow 01",
+            "en": "Workflow 01"
+          },
+          "info": {
+            "es": "Entra por correo o formulario. Separa los adjuntos, ignora logos y firmas y reconoce si el mismo archivo ya había llegado.",
+            "en": "Comes in by email or form. It splits attachments, ignores logos and signatures and recognizes a file it has already received."
+          }
+        },
+        {
+          "id": "lectura",
+          "step": 1,
+          "lane": 0,
+          "kind": "process",
+          "icon": "sparkles",
+          "label": {
+            "es": "Gemini la lee",
+            "en": "Gemini reads it"
+          },
+          "detail": {
+            "es": "Workflow 02",
+            "en": "Workflow 02"
+          },
+          "info": {
+            "es": "Lee el PDF o la foto y devuelve los datos en un formato fijo, con un modelo de respaldo.",
+            "en": "Reads the PDF or photo and returns the data in a fixed format, with a fallback model."
+          },
+          "data": {
+            "es": "{\n  \"proveedor\": \"Ashgrove Electrical Supply\",\n  \"numero\": \"AE-21044\",\n  \"fecha\": \"2026-12-10\",\n  \"vencimiento\": \"2027-01-09\",\n  \"moneda\": \"USD\",\n  \"subtotal\": 675.0,\n  \"impuesto\": 55.69,\n  \"total\": 730.69,\n  \"confianza\": 0.97\n}",
+            "en": "{\n  \"vendor\": \"Ashgrove Electrical Supply\",\n  \"number\": \"AE-21044\",\n  \"date\": \"2026-12-10\",\n  \"due_date\": \"2027-01-09\",\n  \"currency\": \"USD\",\n  \"subtotal\": 675.0,\n  \"tax\": 55.69,\n  \"total\": 730.69,\n  \"confidence\": 0.97\n}"
+          }
+        },
+        {
+          "id": "base",
+          "step": 1,
+          "lane": 1,
+          "kind": "storage",
+          "icon": "database",
+          "label": {
+            "es": "Supabase",
+            "en": "Supabase"
+          },
+          "detail": {
+            "es": "Proveedor, OC, duplicadas",
+            "en": "Vendor, PO, duplicates"
+          },
+          "info": {
+            "es": "Busca el proveedor, la orden de compra y las facturas parecidas que ya están cargadas.",
+            "en": "Looks up the vendor, the purchase order and similar invoices already on file."
+          }
+        },
+        {
+          "id": "reglas",
+          "step": 2,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "shield",
+          "label": {
+            "es": "Reglas",
+            "en": "Rules"
+          },
+          "detail": {
+            "es": "Workflow 03, sin IA",
+            "en": "Workflow 03, no AI"
+          },
+          "info": {
+            "es": "Revisa montos, impuestos, fechas, orden de compra, banco y duplicadas. Decide: se aprueba sola, la aprueba alguien o se bloquea.",
+            "en": "Checks amounts, tax, dates, purchase order, bank and duplicates. It decides: approved automatically, approved by someone or blocked."
+          },
+          "data": {
+            "es": "{\n  \"decision\": \"auto\",\n  \"urgente\": false,\n  \"cuenta\": \"Supplies\"\n}",
+            "en": "{\n  \"decision\": \"auto\",\n  \"urgent\": false,\n  \"account\": \"Supplies\"\n}"
+          }
+        },
+        {
+          "id": "bloqueo",
+          "step": 2,
+          "lane": 1,
+          "kind": "output",
+          "icon": "alert",
+          "label": {
+            "es": "Bloqueada",
+            "en": "Blocked"
+          },
+          "detail": {
+            "es": "Posible fraude",
+            "en": "Possible fraud"
+          },
+          "info": {
+            "es": "Si cambió la cuenta bancaria, avisa al gerente y al director y no sigue hasta confirmarlo.",
+            "en": "If the bank account changed, it alerts the manager and the director and stops until confirmed."
+          },
+          "tone": "warn"
+        },
+        {
+          "id": "aprobacion",
+          "step": 3,
+          "lane": 0,
+          "kind": "process",
+          "icon": "users",
+          "label": {
+            "es": "Aprobación",
+            "en": "Approval"
+          },
+          "detail": {
+            "es": "Workflow 04",
+            "en": "Workflow 04"
+          },
+          "info": {
+            "es": "La factura llega con botones para aprobar o rechazar a quien corresponde según el monto.",
+            "en": "The invoice reaches the right person, based on the amount, with approve and reject buttons."
+          }
+        },
+        {
+          "id": "registro",
+          "step": 4,
+          "lane": 0,
+          "kind": "output",
+          "icon": "table",
+          "label": {
+            "es": "Registro contable",
+            "en": "Accounting entry"
+          },
+          "detail": {
+            "es": "Workflow 05, simulado",
+            "en": "Workflow 05, simulated"
+          },
+          "info": {
+            "es": "Arma el comprobante contable con identificadores de prueba. QuickBooks es una conexión opcional.",
+            "en": "Builds the accounting entry with test IDs. QuickBooks is an optional connection."
+          }
+        },
+        {
+          "id": "errores",
+          "step": 4,
+          "lane": 1,
+          "kind": "output",
+          "icon": "xcircle",
+          "label": {
+            "es": "Errores",
+            "en": "Errors"
+          },
+          "detail": {
+            "es": "Workflow 07",
+            "en": "Workflow 07"
+          },
+          "info": {
+            "es": "Si algo falla, guarda el error y avisa por correo.",
+            "en": "If anything fails, it logs the error and sends an email alert."
+          },
+          "tone": "warn"
+        }
+      ],
+      "edges": [
+        {
+          "from": "entrada",
+          "to": "lectura"
+        },
+        {
+          "from": "lectura",
+          "to": "base"
+        },
+        {
+          "from": "lectura",
+          "to": "reglas"
+        },
+        {
+          "from": "reglas",
+          "to": "bloqueo",
+          "tone": "warn",
+          "dashed": true,
+          "label": {
+            "es": "banco distinto",
+            "en": "bank changed"
+          }
+        },
+        {
+          "from": "reglas",
+          "to": "aprobacion"
+        },
+        {
+          "from": "aprobacion",
+          "to": "registro",
+          "label": {
+            "es": "aprobada",
+            "en": "approved"
+          }
+        },
+        {
+          "from": "registro",
+          "to": "errores",
+          "tone": "warn",
+          "dashed": true,
+          "label": {
+            "es": "si falla",
+            "en": "if it fails"
+          }
+        }
+      ]
+    }
+  }
+}

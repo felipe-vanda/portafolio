@@ -58,6 +58,7 @@
   },
   "status": {
     "in-progress": "In progress",
+    "tested": "Rules tested",
     "completed": "Completed"
   },
   "diagram": {
@@ -155,6 +156,7 @@
     "planned": "Planned",
     "in-progress": "In development",
     "done": "Done",
-    "summary": "{done} of {total} features done, {progress} in development."
+    "summary": "{done} of {total} features done, {progress} in development.",
+    "summaryDone": "{total} features done and tested."
   }
 }

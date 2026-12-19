@@ -133,7 +133,7 @@ function validateContent({ site, home, services, projects, i18n }) {
       if (seenSlugs.has(key)) errors.push(`${where}: el slug "${slug}" (${lang}) está repetido.`);
       seenSlugs.add(key);
     }
-    if (!['in-progress', 'completed'].includes(p.status)) errors.push(`${where}: "status" debe ser "in-progress" o "completed".`);
+    if (!['in-progress', 'tested', 'completed'].includes(p.status)) errors.push(`${where}: "status" debe ser "in-progress", "tested" o "completed".`);
     for (const [id, def] of Object.entries(p.diagrams ?? {})) errors.push(...validateDiagram(def, `${where} › diagrams.${id}`, languages));
     if (p.coverDiagram && !p.diagrams?.[p.coverDiagram]) errors.push(`${where}: "coverDiagram" apunta a "${p.coverDiagram}", que no existe en "diagrams".`);
     (p.sections ?? []).forEach((s, i) => {
