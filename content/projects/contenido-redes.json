@@ -1,6 +1,8 @@
 {
   "id": "contenido-redes",
   "order": 4,
+  "chapter": "mkt",
+  "workflowsLive": 4,
   "slug": {
     "es": "sistema-de-contenido-para-redes",
     "en": "social-media-content-system"

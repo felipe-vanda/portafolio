@@ -69,6 +69,13 @@ function section(ctx, s, project) {
 </section>`;
 }
 
+/** Capítulo del inicio al que pertenece cada proyecto: define el color y la etiqueta de su página. */
+const CHAPTERS = {
+  ops: { number: '01', es: 'Operaciones', en: 'Operations' },
+  crm: { number: '02', es: 'Ventas y CRM', en: 'Sales & CRM' },
+  mkt: { number: '03', es: 'Marketing', en: 'Marketing' },
+};
+
 export function projectPage(ctx, project) {
   const { t, ui, lang, site, content } = ctx;
   const title = t(project.title);
@@ -92,12 +99,16 @@ export function projectPage(ctx, project) {
     { label: ui.common.author, value: site.person.name },
     { label: ui.common.tools, value: stack.join(', '), wide: true },
   ];
-  const body = html`<article class="case">
+  const chapter = CHAPTERS[project.chapter];
+  const eyebrow = [`${lang === 'en' ? 'Project' : 'Proyecto'} ${String(project.order).padStart(2, '0')}`, 'Demo', ...(project.company ? [t(project.company.note)] : [])].join(' · ');
+  const body = html`<article class="case" data-chapter="${project.chapter ?? 'ops'}">
   <header class="case__head">
     <div class="container">
       <a class="back-link" href="${back}">${icon('arrowleft', { size: 18 })}<span>${ui.common.backToProjects}</span></a>
       <div class="case__intro">
         <div>
+          ${chapter ? html`<p class="case__chapter"><a href="${ctx.url(`${homePath}#cap-${project.chapter}`)}"><span class="case__blob" aria-hidden="true"></span><b>${chapter.number}</b> ${chapter[lang] ?? chapter.es}</a></p>` : ''}
+          <p class="case__eyebrow">${eyebrow}</p>
           <h1 class="case__title" style="view-transition-name: pt-${project.id}">${title}</h1>
           <p class="case__summary">${t(project.summary)}</p>
         </div>

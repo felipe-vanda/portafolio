@@ -206,7 +206,8 @@ export async function build({ quiet = false } = {}) {
   copyDir(path.join(ROOT, 'src', 'videos'), path.join(DIST, 'assets', 'videos'));
 
   // CSS y JS con huella en el nombre, para que el navegador nunca use una versión vieja
-  const css = minifyCss(fs.readFileSync(path.join(ROOT, 'src', 'css', 'main.css'), 'utf8'));
+  // main.css es la base y capitulos.css le da a los casos la estética del inicio.
+  const css = minifyCss(['main.css', 'capitulos.css'].map((f) => fs.readFileSync(path.join(ROOT, 'src', 'css', f), 'utf8')).join('\n'));
   const js = fs.readFileSync(path.join(ROOT, 'src', 'js', 'main.js'), 'utf8');
   const assets = { css: `assets/css/main.${hashOf(css)}.css`, js: `assets/js/main.${hashOf(js)}.js` };
   writeFile(path.join(DIST, assets.css), css);

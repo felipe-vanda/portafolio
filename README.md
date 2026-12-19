@@ -9,7 +9,9 @@ La página de inicio, en español y en inglés, se genera desde `design/capitulo
 - Las imágenes del inicio están en `src/img/home/`. Si el diseño suma una imagen nueva, agrégala ahí y en `BLOBS` dentro de `scripts/lib/capitulos.mjs`.
 - El título, la descripción y la imagen para redes de cada idioma están en `COPY`, en el mismo archivo.
 - El botón «Descargar CV» usa `src/static/cv/Felipe-Marti-CV-ES.pdf` y `Felipe-Marti-CV-EN.pdf`. Para actualizar el CV, reemplaza esos archivos con el mismo nombre.
-- Las páginas de los casos de estudio siguen usando las plantillas de `scripts/templates/`. La descripción de abajo corresponde al inicio anterior.
+- Las páginas de los casos de estudio usan las plantillas de `scripts/templates/` con la estética «Capítulos» (`src/css/capitulos.css`, que se suma a `main.css`). El color sale del campo `chapter` de cada proyecto: `ops`, `crm` o `mkt`.
+- Los totales de «En números» se calculan solos: proyectos con `"status": "completed"` y la suma de `workflowsLive` (workflows que funcionan en cada uno).
+- La descripción de abajo corresponde al inicio anterior.
 
 ## Qué incluye
 

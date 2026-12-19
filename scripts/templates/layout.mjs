@@ -31,26 +31,35 @@ ${others.map((loc) => html`<meta property="og:locale:alternate" content="${loc}"
 ` : ''}<meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">`;
 }
 
+/** Secciones del inicio «Capítulos»: las mismas, en el mismo orden, que muestra su menú. */
+const HOME_NAV = {
+  es: [['hola', 'Hola'], ['proyectos', 'Proyectos'], ['clientes', 'Clientes'], ['proceso', 'Proceso'], ['simulador', 'Simulador'], ['contacto', 'Contacto']],
+  en: [['about', 'Hello'], ['projects', 'Projects'], ['clients', 'Clients'], ['process', 'Process'], ['simulator', 'Simulator'], ['contact', 'Contact']],
+};
+const HOME_TEXT = {
+  es: { talk: 'Hablemos', tagline: 'Automatización de procesos, ventas y marketing', top: 'Volver arriba' },
+  en: { talk: "Let's talk", tagline: 'Process, sales and marketing automation', top: 'Back to top' },
+};
+
+const wordmark = html`<span class="brand__name">felipe<i>marti</i></span>`;
+
 export function siteHeader(ctx) {
   const { ui, site, lang, page } = ctx;
   const home = ctx.url(ctx.paths.home(lang));
-  const anchor = (key) => ctx.url(`${ctx.paths.home(lang)}#${ui.sections[key]}`);
+  const anchor = (id) => ctx.url(`${ctx.paths.home(lang)}#${id}`);
+  const nav = HOME_NAV[lang] ?? HOME_NAV.es;
+  const text = HOME_TEXT[lang] ?? HOME_TEXT.es;
   const langLinks = site.languages.map((l) => {
     const target = page.alternates?.[l] ?? ctx.paths.home(l);
     const current = l === lang;
     return html`<li><a href="${ctx.url(target)}" hreflang="${l}" lang="${l}" title="${ctx.allUi[l].langName}" data-lang-link="${l}"${raw(current ? ' aria-current="true"' : '')}>${ctx.allUi[l].langShort}</a></li>`;
   });
   return html`<header class="site-header" data-header>
-  <div class="scroll-cable" aria-hidden="true"><span data-scroll-cable></span></div>
-  <div class="container site-header__bar">
-    <a class="brand" href="${home}">
-      <span class="brand__mark" aria-hidden="true"></span>
-      <span class="brand__name">${site.person.name}</span>
+  <div class="site-header__bar">
+    <a class="brand" href="${home}" aria-label="${site.person.name}">
+      <img class="brand__avatar" src="${ctx.url('assets/img/home/felipe-avatar.jpg')}" alt="" width="38" height="38">
+      ${wordmark}
     </a>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="${ui.theme.dark}" title="${ui.theme.dark}">
-      <span class="theme-toggle__icon theme-toggle__icon--moon">${icon('moon', { size: 19 })}</span>
-      <span class="theme-toggle__icon theme-toggle__icon--sun">${icon('sun', { size: 19 })}</span>
-    </button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle data-label-open="${ui.nav.menu}" data-label-close="${ui.nav.closeMenu}">
       <span class="menu-toggle__icon menu-toggle__icon--open">${icon('menu')}</span>
       <span class="menu-toggle__icon menu-toggle__icon--close">${icon('close')}</span>
@@ -58,14 +67,11 @@ export function siteHeader(ctx) {
     </button>
     <nav class="site-nav" id="site-nav" aria-label="${ui.nav.main}" data-nav>
       <ul class="site-nav__list">
-        <li><a href="${anchor('services')}">${ui.nav.services}</a></li>
-        <li><a href="${anchor('projects')}">${ui.nav.projects}</a></li>
-        <li><a href="${anchor('process')}">${ui.nav.process}</a></li>
-        <li><a href="${anchor('about')}">${ui.nav.about}</a></li>
+        ${nav.map(([id, label]) => html`<li><a href="${anchor(id)}">${label}</a></li>`)}
       </ul>
       <div class="site-nav__extra">
         <ul class="lang-switch" aria-label="${ui.nav.language}">${langLinks}</ul>
-        <a class="btn btn--primary btn--small" href="${anchor('contact')}">${ui.nav.contact}</a>
+        <a class="btn btn--primary btn--small" href="${anchor(nav.at(-1)[0])}">${text.talk}</a>
       </div>
     </nav>
   </div>
@@ -73,34 +79,15 @@ export function siteHeader(ctx) {
 }
 
 export function siteFooter(ctx) {
-  const { ui, site, lang, t, page } = ctx;
-  const home = ctx.url(ctx.paths.home(lang));
-  const anchor = (key) => ctx.url(`${ctx.paths.home(lang)}#${ui.sections[key]}`);
+  const { site, lang } = ctx;
+  const text = HOME_TEXT[lang] ?? HOME_TEXT.es;
+  const links = [['Email', site.person.email && `mailto:${site.person.email}`], ['Upwork ↗', site.links?.upwork], ['LinkedIn ↗', site.links?.linkedin]].filter(([, href]) => href);
   return html`<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__id">
-      <a class="brand brand--footer" href="${home}"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">${site.person.name}</span></a>
-      <p>${t(site.person.role)}</p>
-      <p>${site.person.city}, ${site.person.region}, ${t(site.person.country)}</p>
-    </div>
-    <nav class="site-footer__nav" aria-label="${ui.nav.main}">
-      <ul>
-        <li><a href="${anchor('services')}">${ui.nav.services}</a></li>
-        <li><a href="${anchor('projects')}">${ui.nav.projects}</a></li>
-        <li><a href="${anchor('process')}">${ui.nav.process}</a></li>
-        <li><a href="${anchor('about')}">${ui.nav.about}</a></li>
-        <li><a href="${anchor('contact')}">${ui.nav.contact}</a></li>
-      </ul>
-    </nav>
-    <ul class="site-footer__langs" aria-label="${ui.nav.language}">
-      ${site.languages.map((l) => {
-        const target = page.alternates?.[l] ?? ctx.paths.home(l);
-        return html`<li><a href="${ctx.url(target)}" hreflang="${l}" lang="${l}" data-lang-link="${l}"${raw(l === lang ? ' aria-current="true"' : '')}>${ctx.allUi[l].langName}</a></li>`;
-      })}
-    </ul>
-  </div>
-  <div class="container site-footer__legal">
-    <p>© ${ctx.year} ${site.person.name}</p>
+  <a class="site-footer__wordmark" href="${ctx.url(ctx.paths.home(lang))}" aria-label="${site.person.name}">${wordmark}</a>
+  <div class="site-footer__bar">
+    <span>© ${ctx.year} ${site.person.name} · ${text.tagline}</span>
+    <span class="site-footer__links">${links.map(([label, href]) => html`<a href="${href}">${label}</a>`)}</span>
+    <a class="site-footer__top" href="#main">↑ ${text.top}</a>
   </div>
 </footer>`;
 }
@@ -114,7 +101,7 @@ export function layout(ctx, opts) {
   const { title, description, body, jsonLd, ogImage, ogType = 'website', bodyClass, noindex, header = true } = opts;
   const canonical = ctx.abs(page.path);
   const asset = (p) => (page.absoluteAssets ? `${ctx.basePath}${p}` : ctx.url(p));
-  const doc = html`<html lang="${lang}" class="no-js">
+  const doc = html`<html lang="${lang}" class="no-js" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,16 +110,16 @@ export function layout(ctx, opts) {
 ${noindex ? html`<meta name="robots" content="noindex">
 ` : ''}${canonical && !noindex ? html`<link rel="canonical" href="${canonical}">
 ` : ''}${hreflangLinks(ctx)}
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0c141c" data-theme-color>
-<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}var d=document.documentElement;d.setAttribute('data-theme',t);var m=document.querySelector('[data-theme-color]');if(m)m.setAttribute('content',t==='dark'?'#0c141c':'#ffffff')})();</script>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5F2EC">
 ${socialMeta(ctx, { title, description, ogType, ogImage })}
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${asset('favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${asset('apple-touch-icon.png')}">
 <link rel="manifest" href="${asset('site.webmanifest')}">
-<link rel="preload" href="${asset('assets/fonts/fira-sans-400.woff')}" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="${asset('assets/fonts/fira-sans-800.woff')}" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${asset(assets.css)}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 ${site.seo?.googleSiteVerification ? html`<meta name="google-site-verification" content="${site.seo.googleSiteVerification}">

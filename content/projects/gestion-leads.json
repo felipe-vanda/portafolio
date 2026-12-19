@@ -1,6 +1,8 @@
 {
   "id": "gestion-leads",
   "order": 2,
+  "chapter": "crm",
+  "workflowsLive": 5,
   "slug": {
     "es": "gestion-automatizada-de-leads",
     "en": "automated-lead-management"

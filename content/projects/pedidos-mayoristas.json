@@ -1,6 +1,8 @@
 {
   "id": "pedidos-mayoristas",
   "order": 3,
+  "chapter": "ops",
+  "workflowsLive": 7,
   "slug": { "es": "sistema-de-pedidos-mayoristas", "en": "wholesale-ordering-system" },
   "status": "completed",
   "year": 2026,

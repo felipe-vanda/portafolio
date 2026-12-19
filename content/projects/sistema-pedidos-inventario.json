@@ -1,6 +1,8 @@
 {
   "id": "sistema-pedidos-inventario",
   "order": 1,
+  "chapter": "ops",
+  "workflowsLive": 4,
   "slug": {
     "es": "automatizacion-operaciones-ecommerce",
     "en": "ecommerce-operations-automation"

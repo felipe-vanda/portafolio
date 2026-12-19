@@ -73,6 +73,15 @@ export function capitulosHome(ctx) {
     return ctx.url(BLOBS[blob]);
   });
 
+  // «En números»: los totales salen de content/projects, así se actualizan solos al sumar un proyecto.
+  const done = content.projects.filter((p) => p.status === 'completed');
+  const totals = { sistemas: done.length, workflows: done.reduce((sum, p) => sum + (p.workflowsLive ?? 0), 0) };
+  for (const [key, value] of Object.entries(totals)) {
+    const mark = new RegExp(`(data-total="${key}" style="--n:)\\d+`);
+    if (!mark.test(src)) throw new Error(`${file}: no se encontró el total "${key}" en «En números».`);
+    src = src.replace(mark, `$1${value}`);
+  }
+
   // Enlaces a los casos de estudio -> página del caso en este idioma.
   src = src.replace(/https:\/\/felipemarti\.netlify\.app\/(?:es|en)\/(?:proyectos|projects)\/([a-z0-9-]+)\//g, (whole, slug) => {
     const project = content.projects.find((p) => Object.values(p.slug ?? {}).includes(slug));
