@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:02.570
+Cuarenta facturas por semana.
+
+2
+00:00:03.110 --> 00:00:06.040
+En PDF, en foto, por correo.
+
+3
+00:00:06.430 --> 00:00:08.588
+Así trabaja el equipo de administración
+
+4
+00:00:08.588 --> 00:00:10.415
+de Tallowbrook Facility Services,
+
+5
+00:00:10.415 --> 00:00:13.680
+una empresa de mantenimiento de edificios en Austin, Texas.
+
+6
+00:00:15.180 --> 00:00:18.425
+Cada factura había que leerla, cargarla a mano,
+
+7
+00:00:18.425 --> 00:00:21.770
+buscar la orden de compra y perseguir a quien la aprueba.
+
+8
+00:00:22.320 --> 00:00:24.935
+Y una cuenta bancaria cambiada a escondidas
+
+9
+00:00:24.935 --> 00:00:26.890
+puede costar miles de dólares.
+
+10
+00:00:28.390 --> 00:00:32.185
+La solución: un sistema de cuentas a pagar
+
+11
+00:00:32.185 --> 00:00:33.960
+con n8n, Gemini y Supabase.
+
+12
+00:00:34.310 --> 00:00:37.340
+Lee cada factura, la controla con reglas claras
+
+13
+00:00:37.340 --> 00:00:39.580
+y pide aprobación solo cuando hace falta.
+
+14
+00:00:41.080 --> 00:00:43.075
+Esta factura llega en español,
+
+15
+00:00:43.075 --> 00:00:45.180
+desde México, por el formulario.
+
+16
+00:00:45.540 --> 00:00:49.680
+Gemini la lee y devuelve los datos en un formato fijo:
+
+17
+00:00:49.680 --> 00:00:54.200
+proveedor, número, fechas, orden de compra, líneas y total.
+
+18
+00:00:55.700 --> 00:00:59.300
+Pero la que decide no es la IA: es un código con reglas.
+
+19
+00:00:59.660 --> 00:01:03.595
+Busca al proveedor, la orden de compra y posibles duplicadas,
+
+20
+00:01:03.595 --> 00:01:08.000
+revisa sumas, impuesto y cuenta bancaria, y elige el camino.
+
+21
+00:01:09.500 --> 00:01:12.510
+Las facturas chicas y limpias se registran solas.
+
+22
+00:01:12.870 --> 00:01:15.910
+Las demás van al gerente o al director, según el monto.
+
+23
+00:01:16.460 --> 00:01:19.400
+Y si algo huele mal, como una cuenta bancaria nueva,
+
+24
+00:01:19.400 --> 00:01:21.860
+la factura se bloquea y avisa a los dos.
+
+25
+00:01:23.360 --> 00:01:25.810
+El aprobador recibe un correo con dos botones.
+
+26
+00:01:26.280 --> 00:01:28.130
+Abre la página, confirma,
+
+27
+00:01:28.130 --> 00:01:31.350
+y la factura queda aprobada y registrada en contabilidad.
+
+28
+00:01:31.800 --> 00:01:34.640
+Si la rechaza, escribe el motivo y queda guardado.
+
+29
+00:01:36.140 --> 00:01:38.825
+Todas las mañanas llega un resumen con lo vencido,
+
+30
+00:01:38.825 --> 00:01:41.610
+lo que vence pronto y lo que sigue esperando aprobación.
+
+31
+00:01:43.940 --> 00:01:47.886
+Por detrás, once workflows de n8n, una base en Supabase
+
+32
+00:01:47.886 --> 00:01:51.310
+y cuarenta pruebas automáticas que pasan todas.
+
+33
+00:01:51.740 --> 00:01:54.500
+Si Gemini falla, entra un modelo de respaldo,
+
+34
+00:01:54.500 --> 00:01:57.550
+y cada error queda registrado con un aviso por correo.
+
+35
+00:01:59.050 --> 00:02:01.100
+Facturas leídas en segundos.
+
+36
+00:02:01.560 --> 00:02:03.030
+Reglas que no se saltean.
+
+37
+00:02:03.580 --> 00:02:05.070
+Aprobación con un clic.
+
+38
+00:02:05.530 --> 00:02:07.280
+Fraude frenado antes de pagar.
+
+39
+00:02:08.780 --> 00:02:10.810
+Cuentas a pagar, en piloto automático.

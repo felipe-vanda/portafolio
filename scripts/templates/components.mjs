@@ -163,7 +163,7 @@ export function videoCard(ctx, video) {
       </video>
       <button class="video__play video__play--file" type="button" data-play-file aria-label="${fmt(ui.video.play, { title })}" hidden>
         <span class="video__button">${pilot('play')}</span>
-        ${video.duration ? html`<span class="video__time">${video.duration}</span>` : ''}
+        ${t(video.duration) ? html`<span class="video__time">${t(video.duration)}</span>` : ''}
       </button>
     </div>`;
   } else {

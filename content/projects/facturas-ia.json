@@ -2,13 +2,13 @@
   "id": "facturas-ia",
   "order": 5,
   "chapter": "adm",
-  "workflowsLive": 0,
+  "workflowsLive": 7,
   "testsPassed": 40,
   "slug": {
     "es": "facturas-de-proveedores-con-ia",
     "en": "ai-supplier-invoices"
   },
-  "status": "tested",
+  "status": "completed",
   "year": 2026,
   "type": {
     "es": "Proyecto de portafolio",
@@ -39,13 +39,22 @@
       "en": "Supplier invoices with n8n, Gemini and Supabase | Felipe Marti"
     },
     "description": {
-      "es": "Demo de Tallowbrook: la IA lee cada factura y 28 casos de prueba validan las reglas de aprobación, duplicadas, órdenes de compra y fraude.",
-      "en": "Tallowbrook demo: AI reads every invoice and 28 test cases check the rules for approvals, duplicates, purchase orders and fraud."
+      "es": "Demo de Tallowbrook: Gemini lee cada factura, reglas fijas eligen la ruta y la aprobación llega por mail con botones. Con video y 40 pruebas.",
+      "en": "Tallowbrook demo: Gemini reads each invoice, fixed rules pick the route and approvals arrive by email with buttons. With video and 40 tests."
     }
   },
   "ogImage": {
-    "es": "home/og-es.jpg",
-    "en": "home/og-en.jpg"
+    "es": "og-tallowbrook-es.jpg",
+    "en": "og-tallowbrook-en.jpg"
+  },
+  "card": {
+    "image": {
+      "es": "tallowbrook-poster-es.jpg",
+      "en": "tallowbrook-poster-en.jpg"
+    },
+    "width": 1280,
+    "height": 720,
+    "video": "video"
   },
   "facts": [
     {
@@ -54,8 +63,8 @@
         "en": "Workflows"
       },
       "value": {
-        "es": "10 en n8n",
-        "en": "10 in n8n"
+        "es": "11 en n8n",
+        "en": "11 in n8n"
       }
     },
     {
@@ -86,6 +95,7 @@
     "PostgreSQL",
     "JavaScript",
     "Gmail",
+    "Webhooks",
     "QuickBooks API"
   ],
   "coverDiagram": "arquitectura",
@@ -104,6 +114,65 @@
     }
   },
   "sections": [
+    {
+      "type": "videos",
+      "id": {
+        "es": "video",
+        "en": "video"
+      },
+      "title": {
+        "es": "Video demostrativo",
+        "en": "Demo video"
+      },
+      "intro": {
+        "es": "Seis facturas de prueba, de punta a punta: Gemini lee cada una, las reglas eligen la ruta, el gerente aprueba con el botón del mail y el director rechaza otra con un motivo. La factura con un cambio de cuenta bancaria queda bloqueada. Los correos, las páginas y los datos que se ven salen de una corrida real del sistema; la empresa es ficticia y los datos son de prueba.",
+        "en": "Six test invoices, start to finish: Gemini reads each one, the rules pick the route, the manager approves with the button in the email and the director rejects another with a reason. The invoice with a bank account change is blocked. The emails, pages and data on screen come from a real run of the system; the company is fictional and the data is test data."
+      },
+      "items": [
+        {
+          "provider": "file",
+          "src": {
+            "es": "Tallowbrook-ES.mp4",
+            "en": "Tallowbrook-EN.mp4"
+          },
+          "poster": {
+            "es": "tallowbrook-poster-es.jpg",
+            "en": "tallowbrook-poster-en.jpg"
+          },
+          "captions": {
+            "es": {
+              "src": "Tallowbrook-ES.vtt",
+              "srclang": "es",
+              "label": "Español"
+            },
+            "en": {
+              "src": "Tallowbrook-EN.vtt",
+              "srclang": "en",
+              "label": "English"
+            }
+          },
+          "width": 1920,
+          "height": 1080,
+          "duration": {
+            "es": "2:17",
+            "en": "2:12"
+          },
+          "uploadDate": "2026-12-19",
+          "title": {
+            "es": "Facturas con IA en Tallowbrook",
+            "en": "AI invoices at Tallowbrook"
+          },
+          "description": {
+            "es": "Seis facturas, seis rutas: lectura con Gemini, reglas fijas, aprobación por mail con botones y fraude frenado antes de pagar.",
+            "en": "Six invoices, six routes: reading with Gemini, fixed rules, email approval with buttons and fraud stopped before payment."
+          },
+          "meta": {
+            "es": "2:17 · Audio y subtítulos en español",
+            "en": "2:12 · English audio and captions"
+          }
+        }
+      ]
+    },
     {
       "type": "text",
       "id": {
@@ -138,11 +207,11 @@
       "body": {
         "es": [
           "La factura entra por correo o por un formulario. Gemini la lee y devuelve los datos en un formato fijo; si el modelo principal falla, entra uno de respaldo. Ahí termina el trabajo de la IA: **la decisión la toman reglas escritas en código**, siempre iguales y fáciles de revisar.",
-          "Hasta USD 1.000 y sin problemas, la factura se aprueba sola. Hasta USD 5.000 la aprueba el gerente y, por encima, el director. Desde USD 2.500 hace falta una orden de compra. Si cambió la cuenta bancaria del proveedor, se bloquea hasta confirmarlo por teléfono."
+          "Hasta USD 1.000 y sin problemas, la factura se aprueba sola. Hasta USD 5.000 la aprueba el gerente y, por encima, el director: les llega un mail con dos botones, aprobar o rechazar, y si rechazan escriben el motivo. Desde USD 2.500 hace falta una orden de compra. Si cambió la cuenta bancaria del proveedor, se bloquea hasta confirmarlo por teléfono."
         ],
         "en": [
           "Invoices come in by email or through a form. Gemini reads them and returns the data in a fixed format; if the main model fails, a fallback takes over. That is where the AI's job ends: **the decision is made by rules written in code**, always the same and easy to review.",
-          "Up to USD 1,000 with no issues, the invoice is approved automatically. Up to USD 5,000 the manager approves it and, above that, the director. From USD 2,500 a purchase order is required. If the vendor's bank account changed, the invoice is blocked until it is confirmed by phone."
+          "Up to USD 1,000 with no issues, the invoice is approved automatically. Up to USD 5,000 the manager approves it and, above that, the director: they get an email with two buttons, approve or reject, and a rejection asks for the reason. From USD 2,500 a purchase order is required. If the vendor's bank account changed, the invoice is blocked until it is confirmed by phone."
         ]
       }
     },
@@ -216,12 +285,16 @@
         "es": [
           "**28 casos de reglas:** aprobación automática, montos, órdenes de compra, cambio de cuenta bancaria, duplicadas, notas de crédito, fechas en español, vencimientos y reporte semanal.",
           "**12 pruebas de la base** en Supabase, que se deshacen solas al terminar para no dejar datos sueltos.",
-          "**Resultado del 19 de diciembre de 2026:** 40 de 40 pasan. Cubren las reglas y la base de datos."
+          "**Resultado del 19 de diciembre de 2026:** 40 de 40 pasan. Cubren las reglas y la base de datos.",
+          "**Prueba de punta a punta del mismo día:** seis facturas de prueba, una por ruta. Una se aprobó sola, una la aprobó el gerente desde el mail, una la rechazó el director con su motivo, una se bloqueó por cambio de cuenta bancaria, una se frenó por duplicada y un presupuesto se descartó por no ser factura.",
+          "**También se probaron** la entrada por correo, el aviso de archivo repetido, el resumen diario de vencimientos, el reporte semanal y el registro de errores."
         ],
         "en": [
           "**28 rule cases:** automatic approval, amounts, purchase orders, bank account changes, duplicates, credit notes, dates in Spanish, due dates and the weekly report.",
           "**12 database tests** in Supabase, which undo themselves at the end so no stray data is left behind.",
-          "**Result on December 19, 2026:** 40 of 40 pass. They cover the rules and the database."
+          "**Result on December 19, 2026:** 40 of 40 pass. They cover the rules and the database.",
+          "**End-to-end test the same day:** six test invoices, one per route. One was approved automatically, one by the manager from the email, one was rejected by the director with a reason, one was blocked over a bank account change, one was stopped as a duplicate and an estimate was set aside as not an invoice.",
+          "**Also tested:** email intake, the repeated-file notice, the daily due-date summary, the weekly report and the error log."
         ]
       }
     },
@@ -240,8 +313,8 @@
           "name": "n8n",
           "icon": "flow",
           "role": {
-            "es": "Diez workflows: entrada, lectura, reglas, aprobación, registro, vencimientos, errores, pruebas, QuickBooks e instalación.",
-            "en": "Ten workflows: intake, reading, rules, approval, posting, due dates, errors, tests, QuickBooks and setup."
+            "es": "Once workflows: entrada, lectura, reglas, aprobación, respuesta a la aprobación, registro, vencimientos, errores, pruebas, QuickBooks e instalación.",
+            "en": "Eleven workflows: intake, reading, rules, approval, approval response, posting, due dates, errors, tests, QuickBooks and setup."
           }
         },
         {
@@ -272,8 +345,8 @@
           "name": "Gmail",
           "icon": "mail",
           "role": {
-            "es": "Recibe las facturas y envía los avisos.",
-            "en": "Receives invoices and sends alerts."
+            "es": "Recibe las facturas y envía los pedidos de aprobación con botones y los avisos.",
+            "en": "Receives invoices and sends approval requests with buttons, plus the alerts."
           }
         },
         {
@@ -365,6 +438,103 @@
           "text": {
             "es": "Cada factura guarda el motivo de su resultado.",
             "en": "Every invoice keeps the reason for its outcome."
+          }
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": {
+        "es": "estado",
+        "en": "status"
+      },
+      "title": {
+        "es": "Funciones implementadas",
+        "en": "Implemented features"
+      },
+      "intro": {
+        "es": "El sistema está terminado y se probó de punta a punta el 19 de diciembre de 2026 con seis facturas de prueba, una por cada ruta. Para una empresa real, se activa el resumen diario y se conecta su cuenta de QuickBooks; en la demo, el registro contable es simulado.",
+        "en": "The system is finished and was tested end to end on December 19, 2026 with six test invoices, one for each route. For a real company, the daily summary is switched on and its QuickBooks account is connected; in the demo, accounting entries are simulated."
+      },
+      "workflowLabel": {
+        "es": "Workflow",
+        "en": "Workflow"
+      },
+      "allLabel": {
+        "es": "Todos",
+        "en": "All"
+      },
+      "items": [
+        {
+          "workflow": "01",
+          "status": "done",
+          "title": {
+            "es": "Entrada por correo y por formulario, con aviso de archivo repetido",
+            "en": "Intake by email and form, with a repeated-file notice"
+          }
+        },
+        {
+          "workflow": "02",
+          "status": "done",
+          "title": {
+            "es": "Lectura con Gemini y modelo de respaldo",
+            "en": "Reading with Gemini and a fallback model"
+          }
+        },
+        {
+          "workflow": "03",
+          "status": "done",
+          "title": {
+            "es": "Reglas en código: montos, orden de compra, duplicadas y cuenta bancaria",
+            "en": "Rules in code: amounts, purchase order, duplicates and bank account"
+          }
+        },
+        {
+          "workflow": "04",
+          "status": "done",
+          "title": {
+            "es": "Pedido de aprobación por mail con botones, al gerente o al director",
+            "en": "Approval request by email with buttons, to the manager or the director"
+          }
+        },
+        {
+          "workflow": "10",
+          "status": "done",
+          "title": {
+            "es": "Página para aprobar o rechazar, con el motivo del rechazo",
+            "en": "Page to approve or reject, with the reason for a rejection"
+          }
+        },
+        {
+          "workflow": "05",
+          "status": "done",
+          "title": {
+            "es": "Registro contable simulado con aviso por mail",
+            "en": "Simulated accounting entry with an email notice"
+          }
+        },
+        {
+          "workflow": "06",
+          "status": "done",
+          "title": {
+            "es": "Resumen diario de vencimientos y reporte semanal",
+            "en": "Daily due-date summary and weekly report"
+          }
+        },
+        {
+          "workflow": "07",
+          "status": "done",
+          "title": {
+            "es": "Registro de errores con aviso por mail",
+            "en": "Error log with email alert"
+          }
+        },
+        {
+          "workflow": "08",
+          "status": "done",
+          "title": {
+            "es": "40 pruebas automáticas de reglas y base",
+            "en": "40 automated rule and database tests"
           }
         }
       ]
@@ -492,12 +662,12 @@
             "en": "Approval"
           },
           "detail": {
-            "es": "Workflow 04",
-            "en": "Workflow 04"
+            "es": "Workflows 04 y 10",
+            "en": "Workflows 04 and 10"
           },
           "info": {
-            "es": "La factura llega con botones para aprobar o rechazar a quien corresponde según el monto.",
-            "en": "The invoice reaches the right person, based on the amount, with approve and reject buttons."
+            "es": "A quien corresponde según el monto le llega un mail con dos botones. Cada uno abre una página para confirmar y, si rechaza, escribe el motivo.",
+            "en": "The right person, based on the amount, gets an email with two buttons. Each one opens a page to confirm, and a rejection asks for the reason."
           }
         },
         {

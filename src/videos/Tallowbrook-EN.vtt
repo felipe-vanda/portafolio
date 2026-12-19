@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:02.720
+Forty invoices a week.
+
+2
+00:00:03.100 --> 00:00:06.050
+As PDFs, as photos, by email.
+
+3
+00:00:06.400 --> 00:00:08.293
+This is the accounts payable team
+
+4
+00:00:08.293 --> 00:00:10.186
+at Tallowbrook Facility Services,
+
+5
+00:00:10.186 --> 00:00:12.940
+a building maintenance company in Austin, Texas.
+
+6
+00:00:14.440 --> 00:00:17.246
+Every invoice had to be read, typed in by hand,
+
+7
+00:00:17.246 --> 00:00:20.410
+matched to a purchase order, and chased for approval.
+
+8
+00:00:20.760 --> 00:00:22.904
+And one quietly changed bank account
+
+9
+00:00:22.904 --> 00:00:24.690
+can cost thousands of dollars.
+
+10
+00:00:26.190 --> 00:00:28.915
+The solution: an accounts payable system
+
+11
+00:00:28.915 --> 00:00:31.640
+built with n8n, Gemini and Supabase.
+
+12
+00:00:31.990 --> 00:00:35.090
+It reads every invoice, checks it with clear rules,
+
+13
+00:00:35.090 --> 00:00:37.460
+and asks for approval only when it's needed.
+
+14
+00:00:38.960 --> 00:00:40.635
+This invoice comes in Spanish,
+
+15
+00:00:40.635 --> 00:00:42.700
+from Mexico, through the upload form.
+
+16
+00:00:43.110 --> 00:00:46.535
+Gemini reads it and returns the data in a fixed format:
+
+17
+00:00:46.535 --> 00:00:50.840
+vendor, number, dates, purchase order, line items and total.
+
+18
+00:00:52.340 --> 00:00:56.010
+But the AI doesn't make the call: a set of coded rules does.
+
+19
+00:00:56.370 --> 00:01:00.160
+It finds the vendor, the purchase order and possible duplicates,
+
+20
+00:01:00.160 --> 00:01:03.680
+checks totals, tax and bank details, and picks the route.
+
+21
+00:01:05.180 --> 00:01:07.820
+Small, clean invoices are posted automatically.
+
+22
+00:01:08.230 --> 00:01:10.502
+The rest go to the manager or the director,
+
+23
+00:01:10.502 --> 00:01:11.770
+depending on the amount.
+
+24
+00:01:12.120 --> 00:01:14.850
+And if something looks wrong, like a new bank account,
+
+25
+00:01:14.850 --> 00:01:17.650
+the invoice is blocked and both of them are alerted.
+
+26
+00:01:19.150 --> 00:01:21.370
+The approver gets an email with two buttons.
+
+27
+00:01:21.720 --> 00:01:23.635
+They open the page, confirm,
+
+28
+00:01:23.635 --> 00:01:26.320
+and the invoice is approved and posted to accounting.
+
+29
+00:01:26.770 --> 00:01:29.460
+If they reject it, they type the reason and it's saved.
+
+30
+00:01:31.650 --> 00:01:33.904
+Every morning, a summary lists what's overdue,
+
+31
+00:01:33.904 --> 00:01:36.600
+what's due soon, and what's still waiting for approval.
+
+32
+00:01:39.450 --> 00:01:44.076
+Behind the scenes: eleven n8n workflows, a Supabase database,
+
+33
+00:01:44.076 --> 00:01:47.110
+and forty automated tests that all pass.
+
+34
+00:01:47.610 --> 00:01:50.093
+If Gemini fails, a backup model takes over,
+
+35
+00:01:50.093 --> 00:01:52.750
+and every error is logged with an email alert.
+
+36
+00:01:54.250 --> 00:01:55.830
+Invoices read in seconds.
+
+37
+00:01:56.180 --> 00:01:57.780
+Rules that never get skipped.
+
+38
+00:01:58.130 --> 00:01:59.690
+Approval in one click.
+
+39
+00:02:00.040 --> 00:02:01.710
+Fraud stopped before payment.
+
+40
+00:02:03.210 --> 00:02:05.050
+Accounts payable, on autopilot.

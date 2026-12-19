@@ -109,7 +109,7 @@ export function projectJsonLd(ctx, { project, pageAbs, homeAbs, title }) {
       description: t(video.description),
       thumbnailUrl: video.poster ? ctx.abs(`assets/img/${t(video.poster)}`) : undefined,
       uploadDate: video.uploadDate,
-      duration: isoDuration(video.duration),
+      duration: isoDuration(t(video.duration)),
       contentUrl,
       inLanguage: lang,
       author: { '@type': 'Person', name: ctx.site.person.name, url: homeAbs || undefined },

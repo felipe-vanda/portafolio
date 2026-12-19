@@ -325,7 +325,7 @@ function projects(ctx) {
         const videoHref = video && p.card?.video ? `${href}#${t(p.card.video)}` : '';
         const kind = image ? 'image' : p.cover ?? 'diagram';
         const visual = image
-          ? html`<a class="project__visual project__visual--image" href="${videoHref || href}" tabindex="-1" aria-hidden="true"><img src="${ctx.url(`assets/img/${image}`)}" alt=""${raw(p.card.width ? ` width="${Number(p.card.width)}" height="${Number(p.card.height)}"` : '')} loading="lazy" decoding="async">${videoHref && video.duration ? html`<span class="project__badge">${icon('play', { size: 14 })}<span>${fmt(ui.video.badge, { duration: video.duration })}</span></span>` : ''}</a>`
+          ? html`<a class="project__visual project__visual--image" href="${videoHref || href}" tabindex="-1" aria-hidden="true"><img src="${ctx.url(`assets/img/${image}`)}" alt=""${raw(p.card.width ? ` width="${Number(p.card.width)}" height="${Number(p.card.height)}"` : '')} loading="lazy" decoding="async">${videoHref && t(video.duration) ? html`<span class="project__badge">${icon('play', { size: 14 })}<span>${fmt(ui.video.badge, { duration: t(video.duration) })}</span></span>` : ''}</a>`
           : html`<a class="project__visual sheet" href="${href}" tabindex="-1" aria-hidden="true" style="view-transition-name: pv-${p.id}">${projectCover(ctx, p, `mini-${p.id}`)}</a>`;
         return html`<article class="${cx('project', `project--${kind}`, p.status === 'completed' && 'project--completed')}">
         ${visual}
