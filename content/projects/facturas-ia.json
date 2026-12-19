@@ -3,6 +3,7 @@
   "order": 5,
   "chapter": "adm",
   "workflowsLive": 0,
+  "testsPassed": 40,
   "slug": {
     "es": "facturas-de-proveedores-con-ia",
     "en": "ai-supplier-invoices"

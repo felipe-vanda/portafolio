@@ -10,7 +10,7 @@ La página de inicio, en español y en inglés, se genera desde `design/capitulo
 - El título, la descripción y la imagen para redes de cada idioma están en `COPY`, en el mismo archivo.
 - El botón «Descargar CV» usa `src/static/cv/Felipe-Marti-CV-ES.pdf` y `Felipe-Marti-CV-EN.pdf`. Para actualizar el CV, reemplaza esos archivos con el mismo nombre.
 - Las páginas de los casos de estudio usan las plantillas de `scripts/templates/` con la estética «Capítulos» (`src/css/capitulos.css`, que se suma a `main.css`). El color sale del campo `chapter` de cada proyecto: `ops`, `crm` o `mkt`.
-- Los totales de «En números» se calculan solos: sistemas (proyectos publicados + clientes), workflows que funcionan (`workflowsLive`) y cantidad de herramientas de la lista. El estado `tested` es para un proyecto con sus reglas probadas pero sin recorrido completo.
+- Los totales de «En números» se calculan solos: sistemas (proyectos publicados + clientes), workflows que funcionan (`workflowsLive`) y pruebas automáticas aprobadas (`testsPassed`). El estado `tested` es para un proyecto con sus reglas probadas pero sin recorrido completo.
 - La descripción de abajo corresponde al inicio anterior.
 
 ## Qué incluye

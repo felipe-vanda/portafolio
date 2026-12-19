@@ -74,13 +74,12 @@ export function capitulosHome(ctx) {
   });
 
   // «En números»: los totales salen de content/projects, así se actualizan solos al sumar un proyecto.
-  // Sistemas = proyectos publicados + sistemas diseñados para clientes (clientsData). Herramientas = la lista «Herramientas».
+  // Sistemas = proyectos publicados + sistemas diseñados para clientes (clientsData). Pruebas = «testsPassed» de cada proyecto.
   const clients = (src.match(/\bmono: '/g) ?? []).length;
-  const tools = (src.match(/tools: \[([^\]]*'HubSpot'[^\]]*)\]/)?.[1].match(/'[^']+'/g) ?? []).length;
   const totals = {
     sistemas: content.projects.filter((p) => p.status !== 'in-progress').length + clients,
     workflows: content.projects.reduce((sum, p) => sum + (p.workflowsLive ?? 0), 0),
-    herramientas: tools,
+    pruebas: content.projects.reduce((sum, p) => sum + (p.testsPassed ?? 0), 0),
   };
   for (const [key, value] of Object.entries(totals)) {
     const mark = new RegExp(`(data-total="${key}" style="--n:)\\d+`);
