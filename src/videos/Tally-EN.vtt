@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.850 --> 00:00:02.310
+Who approves this invoice?
+
+2
+00:00:02.700 --> 00:00:04.240
+When does the vendor get paid?
+
+3
+00:00:04.660 --> 00:00:06.310
+How much is left on the purchase order?
+
+4
+00:00:06.860 --> 00:00:08.010
+At Tallowbrook's office,
+
+5
+00:00:08.010 --> 00:00:10.550
+the same questions come in every day.
+
+6
+00:00:12.050 --> 00:00:15.650
+The answers are spread across manuals, policies and systems.
+
+7
+00:00:16.000 --> 00:00:17.871
+And every question interrupts someone
+
+8
+00:00:17.871 --> 00:00:19.540
+who was busy with something else.
+
+9
+00:00:21.250 --> 00:00:24.227
+The solution: Tally, an internal assistant
+
+10
+00:00:24.227 --> 00:00:26.890
+built with n8n, Gemini and Supabase.
+
+11
+00:00:27.240 --> 00:00:29.195
+It answers from the company's documents
+
+12
+00:00:29.195 --> 00:00:30.950
+and gets tasks done in its systems.
+
+13
+00:00:33.050 --> 00:00:34.276
+Ask it about a policy,
+
+14
+00:00:34.276 --> 00:00:36.561
+and it searches the documents by meaning,
+
+15
+00:00:36.561 --> 00:00:37.620
+not by exact words.
+
+16
+00:00:37.970 --> 00:00:39.345
+It answers in your language
+
+17
+00:00:39.345 --> 00:00:41.840
+and tells you which document and section it used.
+
+18
+00:00:45.350 --> 00:00:46.755
+Ask it about an invoice,
+
+19
+00:00:46.755 --> 00:00:49.330
+and it checks the live data from Project 05.
+
+20
+00:00:49.680 --> 00:00:51.460
+Invoice MH-3342 wasn't paid
+
+21
+00:00:51.460 --> 00:00:54.030
+because it's blocked as possible fraud.
+
+22
+00:00:57.150 --> 00:00:59.980
+It also gets things done: it logs a purchase request
+
+23
+00:00:59.980 --> 00:01:01.830
+and applies the purchasing policy.
+
+24
+00:01:02.180 --> 00:01:04.200
+It picks the approver and lets them know by email.
+
+25
+00:01:08.550 --> 00:01:11.220
+And when it doesn't know something, it doesn't make it up.
+
+26
+00:01:11.570 --> 00:01:14.280
+It says so, and passes the question to the right person,
+
+27
+00:01:14.280 --> 00:01:15.420
+with a ticket number.
+
+28
+00:01:19.150 --> 00:01:20.270
+To teach it something new,
+
+29
+00:01:20.270 --> 00:01:22.380
+just add a document to the Drive folder.
+
+30
+00:01:22.730 --> 00:01:25.330
+In under a minute, it's already using it to answer.
+
+31
+00:01:30.050 --> 00:01:32.510
+And it's measured: thirty test questions,
+
+32
+00:01:32.510 --> 00:01:34.250
+graded by an automatic judge.
+
+33
+00:01:34.640 --> 00:01:36.260
+The first runs showed what to fix.
+
+34
+00:01:36.750 --> 00:01:38.520
+The last one: thirty out of thirty.
+
+35
+00:01:40.850 --> 00:01:43.520
+Behind the scenes: six n8n workflows.
+
+36
+00:01:43.870 --> 00:01:45.285
+The agent and its tools,
+
+37
+00:01:45.285 --> 00:01:47.597
+document loading with vectors in Supabase,
+
+38
+00:01:47.597 --> 00:01:48.670
+and the evaluation.
+
+39
+00:01:50.450 --> 00:01:52.600
+Answers with sources, in seconds.
+
+40
+00:01:52.950 --> 00:01:54.000
+Tasks with rules.
+
+41
+00:01:54.350 --> 00:01:55.720
+And nothing made up.
+
+42
+00:01:58.050 --> 00:02:00.780
+Tally: an office assistant that knows where to look.

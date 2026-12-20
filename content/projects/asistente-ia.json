@@ -1,0 +1,732 @@
+{
+  "id": "asistente-ia",
+  "order": 6,
+  "chapter": "adm",
+  "workflowsLive": 5,
+  "testsPassed": 30,
+  "slug": {
+    "es": "asistente-interno-con-ia",
+    "en": "ai-internal-assistant"
+  },
+  "status": "completed",
+  "year": 2026,
+  "type": {
+    "es": "Proyecto de portafolio",
+    "en": "Portfolio project"
+  },
+  "title": {
+    "es": "Asistente interno con IA",
+    "en": "AI Internal Assistant"
+  },
+  "company": {
+    "name": "Tallowbrook Facility Services",
+    "note": {
+      "es": "empresa ficticia",
+      "en": "fictional company"
+    }
+  },
+  "category": {
+    "es": "Administración, agentes de IA y búsqueda en documentos",
+    "en": "Administration, AI agents and document search"
+  },
+  "summary": {
+    "es": "Un agente de IA para el equipo de la oficina. Responde con los documentos de la empresa y dice de dónde sacó cada respuesta, consulta facturas y órdenes en el momento y carga pedidos de compra con las reglas de la empresa. Si no sabe algo, le pasa la consulta a la persona que corresponde.",
+    "en": "An AI agent for the office team. It answers from the company's documents and says where each answer came from, looks up invoices and orders live and logs purchase requests by the company's rules. When it doesn't know something, it passes the question to the right person."
+  },
+  "seo": {
+    "title": {
+      "es": "Asistente interno con IA en n8n, Gemini y Supabase | Felipe Marti",
+      "en": "AI internal assistant with n8n, Gemini and Supabase | Felipe Marti"
+    },
+    "description": {
+      "es": "Demo de Tallowbrook: un agente con Gemini responde con documentos y fuente, consulta datos, carga pedidos y deriva. Con video y 30 preguntas de prueba.",
+      "en": "Tallowbrook demo: a Gemini agent answers from documents with sources, looks up data, logs requests and hands off. With video and 30 test questions."
+    }
+  },
+  "ogImage": {
+    "es": "og-tally-es.jpg",
+    "en": "og-tally-en.jpg"
+  },
+  "card": {
+    "image": {
+      "es": "tally-poster-es.jpg",
+      "en": "tally-poster-en.jpg"
+    },
+    "width": 1280,
+    "height": 720,
+    "video": "video"
+  },
+  "facts": [
+    {
+      "label": {
+        "es": "Workflows",
+        "en": "Workflows"
+      },
+      "value": {
+        "es": "6 en n8n",
+        "en": "6 in n8n"
+      }
+    },
+    {
+      "label": {
+        "es": "Evaluación",
+        "en": "Evaluation"
+      },
+      "value": {
+        "es": "30 de 30 preguntas",
+        "en": "30 of 30 questions"
+      }
+    },
+    {
+      "label": {
+        "es": "Entorno",
+        "en": "Environment"
+      },
+      "value": {
+        "es": "Demostración, datos de prueba",
+        "en": "Demo, test data"
+      }
+    }
+  ],
+  "stack": [
+    "n8n",
+    "Gemini",
+    "Supabase",
+    "pgvector",
+    "PostgreSQL",
+    "Google Drive",
+    "Gmail",
+    "JavaScript"
+  ],
+  "coverDiagram": "arquitectura",
+  "cta": {
+    "title": {
+      "es": "¿Tu equipo pregunta siempre lo mismo?",
+      "en": "Does your team keep asking the same questions?"
+    },
+    "text": {
+      "es": "Cuéntame dónde están hoy las respuestas (manuales, planillas o sistemas) y te propongo un asistente que conteste con esa información y derive lo que no sepa.",
+      "en": "Tell me where the answers live today (manuals, spreadsheets or systems) and I will suggest an assistant that answers from that information and hands off what it doesn't know."
+    },
+    "button": {
+      "es": "Consultar por un proyecto",
+      "en": "Discuss a project"
+    }
+  },
+  "sections": [
+    {
+      "type": "videos",
+      "id": {
+        "es": "video",
+        "en": "video"
+      },
+      "title": {
+        "es": "Video demostrativo",
+        "en": "Demo video"
+      },
+      "intro": {
+        "es": "Cinco consultas reales al asistente, de punta a punta: una política con su fuente, una factura bloqueada consultada en el momento, un pedido de compra que se carga y se avisa por mail, una pregunta sin respuesta que pasa a una persona y la misma pregunta respondida después de subir un documento nuevo. Las conversaciones, los mails y los datos que se ven salen de corridas reales del sistema; la empresa es ficticia y los datos son de prueba.",
+        "en": "Five real questions to the assistant, start to finish: a policy with its source, a blocked invoice looked up live, a purchase request logged and emailed, a question with no answer handed to a person, and the same question answered after a new document is added. The conversations, emails and data on screen come from real runs of the system; the company is fictional and the data is test data."
+      },
+      "items": [
+        {
+          "provider": "file",
+          "src": {
+            "es": "Tally-ES.mp4",
+            "en": "Tally-EN.mp4"
+          },
+          "poster": {
+            "es": "tally-poster-es.jpg",
+            "en": "tally-poster-en.jpg"
+          },
+          "captions": {
+            "es": {
+              "src": "Tally-ES.vtt",
+              "srclang": "es",
+              "label": "Español"
+            },
+            "en": {
+              "src": "Tally-EN.vtt",
+              "srclang": "en",
+              "label": "English"
+            }
+          },
+          "width": 1920,
+          "height": 1080,
+          "duration": {
+            "es": "2:07",
+            "en": "2:07"
+          },
+          "uploadDate": "2026-12-20",
+          "title": {
+            "es": "Tally, el asistente interno de Tallowbrook",
+            "en": "Tally, Tallowbrook's internal assistant"
+          },
+          "description": {
+            "es": "Respuestas con fuente, datos en vivo, pedidos con reglas, derivación con número de seguimiento y una evaluación de 30 preguntas.",
+            "en": "Answers with sources, live data, requests by the rules, handoff with a ticket number and a 30-question evaluation."
+          },
+          "meta": {
+            "es": "2:07 · Audio y subtítulos en español",
+            "en": "2:07 · English audio and captions"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": {
+        "es": "contexto",
+        "en": "context"
+      },
+      "title": {
+        "es": "Contexto empresarial",
+        "en": "Business context"
+      },
+      "body": {
+        "es": [
+          "Tallowbrook Facility Services es una empresa ficticia de mantenimiento de edificios en Texas, la misma del Proyecto 05. En su oficina, las mismas preguntas llegan todos los días: quién aprueba una factura, cuándo se le paga a un proveedor, qué dice la política de viáticos.",
+          "Las respuestas están repartidas en manuales, políticas y sistemas, y cada consulta interrumpe a alguien que estaba haciendo otra cosa."
+        ],
+        "en": [
+          "Tallowbrook Facility Services is a fictional building maintenance company in Texas, the same one as in Project 05. At its office, the same questions come in every day: who approves an invoice, when a vendor gets paid, what the travel policy says.",
+          "The answers are spread across manuals, policies and systems, and every question interrupts someone who was busy with something else."
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "id": {
+        "es": "solucion",
+        "en": "solution"
+      },
+      "title": {
+        "es": "Cómo funciona",
+        "en": "How it works"
+      },
+      "body": {
+        "es": [
+          "Tally es un agente de IA hecho en n8n con Gemini. Para políticas y procedimientos, **busca en los documentos por significado** (vectores en Supabase con pgvector) y responde en el idioma de la pregunta, con el documento y la sección de donde sacó la respuesta.",
+          "Para los datos usa herramientas: consulta facturas, órdenes de compra y cuentas a pagar del Proyecto 05 con funciones SQL, carga pedidos de compra según la política (quién aprueba, si hace falta orden de compra o dos cotizaciones) y manda mails solo a personas del directorio. **Los montos y las reglas viven en la base de datos, no en la IA.**",
+          "Si no encuentra la respuesta, no inventa: lo dice y crea una consulta con número de seguimiento para la persona que corresponde. Cuando alguien sube un documento nuevo a la carpeta de Drive, Tally lo incorpora solo en menos de un minuto."
+        ],
+        "en": [
+          "Tally is an AI agent built in n8n with Gemini. For policies and procedures, **it searches the documents by meaning** (vectors in Supabase with pgvector) and answers in the language of the question, with the document and section the answer came from.",
+          "For data it uses tools: it looks up Project 05 invoices, purchase orders and accounts payable with SQL functions, logs purchase requests by the policy (who approves, whether a purchase order or two quotes are needed) and sends emails only to people in the directory. **Amounts and rules live in the database, not in the AI.**",
+          "If it can't find the answer, it doesn't make one up: it says so and opens a question with a ticket number for the right person. When someone adds a new document to the Drive folder, Tally picks it up on its own in under a minute."
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "id": {
+        "es": "arquitectura",
+        "en": "architecture"
+      },
+      "title": {
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
+      },
+      "diagram": "arquitectura",
+      "caption": {
+        "es": "El camino de una pregunta y los workflows que intervienen. Toca un paso para ver su ficha.",
+        "en": "The path of a question and the workflows involved. Tap a step to see its details."
+      }
+    },
+    {
+      "type": "code",
+      "id": {
+        "es": "datos",
+        "en": "data"
+      },
+      "title": {
+        "es": "Un pedido de compra, por dentro",
+        "en": "A purchase request, inside"
+      },
+      "intro": {
+        "es": "El pedido del video, tal como pasó: lo que entendió el agente del mensaje y lo que devolvió la función de Supabase que aplica la política de compras.",
+        "en": "The request from the video, exactly as it ran: what the agent understood from the message and what the Supabase function that applies the purchasing policy returned."
+      },
+      "layout": "pair",
+      "blocks": [
+        {
+          "label": {
+            "es": "Lo que entendió el agente",
+            "en": "What the agent understood"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"proveedor\": \"Industrias Valderrama\",\n  \"monto\": 1860,\n  \"descripcion\": \"24 luminarias LED\",\n  \"sitio\": \"Riverside Office Park\",\n  \"para_cuando\": \"2027-01-07\",\n  \"pedido_por\": \"Luis Ortega\"\n}",
+            "en": "{\n  \"proveedor\": \"Industrias Valderrama\",\n  \"monto\": 1860,\n  \"descripcion\": \"24 LED fixtures\",\n  \"sitio\": \"Riverside Office Park\",\n  \"para_cuando\": \"2027-01-07\",\n  \"pedido_por\": \"Luis Ortega\"\n}"
+          }
+        },
+        {
+          "label": {
+            "es": "Lo que devolvió la base",
+            "en": "What the database returned"
+          },
+          "language": "json",
+          "code": {
+            "es": "{\n  \"ok\": true,\n  \"request_number\": \"REQ-1001\",\n  \"status\": \"pending_approval\",\n  \"approver\": \"Dana Whitfield, Office & AP Manager\",\n  \"needs_po\": false,\n  \"needs_two_quotes\": false,\n  \"short_notice\": false,\n  \"amount\": \"USD 1.860,00\"\n}",
+            "en": "{\n  \"ok\": true,\n  \"request_number\": \"REQ-1003\",\n  \"status\": \"pending_approval\",\n  \"approver\": \"Dana Whitfield, Office & AP Manager\",\n  \"needs_po\": false,\n  \"needs_two_quotes\": false,\n  \"short_notice\": false,\n  \"amount\": \"USD 1,860.00\"\n}"
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "id": {
+        "es": "pruebas",
+        "en": "tests"
+      },
+      "title": {
+        "es": "Qué se probó",
+        "en": "What was tested"
+      },
+      "items": {
+        "es": [
+          "**Evaluación de 30 preguntas** con su respuesta correcta: 15 sobre documentos, 4 de facturas, 4 de pedidos de compra, 2 que el asistente debe derivar y una de cada uno de estos temas: órdenes de compra, cuentas a pagar, datos bancarios, preguntas fuera de tema y aprobaciones que no le corresponden. Hay preguntas en español y en inglés.",
+          "**Juez automático:** Gemini compara cada respuesta con la esperada, y controles fijos revisan que cite la fuente, que use la herramienta correcta y que derive cuando corresponde.",
+          "**Resultado del 19 de diciembre de 2026:** la última corrida acertó 30 de 30, con 4,1 segundos de promedio por respuesta. Las corridas anteriores sirvieron para ajustar el formato de los montos, el idioma de las respuestas y las fuentes.",
+          "**Prueba de punta a punta del mismo día:** consultas en español y en inglés, una factura bloqueada, pedidos de compra con su mail al aprobador, derivaciones con número de seguimiento y un documento nuevo que el asistente ya usaba a los 24 segundos de subirlo."
+        ],
+        "en": [
+          "**A 30-question evaluation** with the correct answer for each: 15 about documents, 4 about invoices, 4 purchase requests, 2 the assistant must hand off and one each on purchase orders, accounts payable, bank details, off-topic questions and approvals it is not allowed to give. Questions come in Spanish and English.",
+          "**Automatic judge:** Gemini compares each answer with the expected one, and fixed checks make sure it cites the source, uses the right tool and hands off when it should.",
+          "**Result on December 19, 2026:** the last run got 30 of 30 right, with an average of 4.1 seconds per answer. Earlier runs were used to fix how amounts are formatted, the language of the answers and the sources.",
+          "**End-to-end test the same day:** questions in Spanish and English, a blocked invoice, purchase requests with their email to the approver, handoffs with ticket numbers and a new document the assistant was already using 24 seconds after it was added."
+        ]
+      }
+    },
+    {
+      "type": "stack",
+      "id": {
+        "es": "tecnologias",
+        "en": "technology"
+      },
+      "title": {
+        "es": "Tecnologías",
+        "en": "Technology"
+      },
+      "items": [
+        {
+          "name": "n8n",
+          "icon": "flow",
+          "role": {
+            "es": "Seis workflows: el agente y su chat, la carga de documentos desde Drive, tres herramientas (pedido de compra, mail y derivación) y la evaluación.",
+            "en": "Six workflows: the agent and its chat, document loading from Drive, three tools (purchase request, email and handoff) and the evaluation."
+          }
+        },
+        {
+          "name": "Gemini",
+          "icon": "sparkles",
+          "role": {
+            "es": "El agente (3.5 Flash-Lite, con un modelo de respaldo), los vectores de los documentos y el juez de la evaluación.",
+            "en": "The agent (3.5 Flash-Lite, with a fallback model), the document vectors and the evaluation judge."
+          }
+        },
+        {
+          "name": "Supabase",
+          "icon": "database",
+          "role": {
+            "es": "Vectores con pgvector, memoria del chat, pedidos, derivaciones, registro de conversaciones y los datos del Proyecto 05.",
+            "en": "Vectors with pgvector, chat memory, requests, handoffs, the conversation log and the Project 05 data."
+          }
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "code",
+          "role": {
+            "es": "Funciones SQL con las reglas de compras y las consultas de facturas, órdenes y cuentas a pagar.",
+            "en": "SQL functions with the purchasing rules and the invoice, order and accounts payable lookups."
+          }
+        },
+        {
+          "name": "Google Drive",
+          "icon": "file",
+          "role": {
+            "es": "La carpeta de documentos: lo que se sube ahí, el asistente lo aprende solo.",
+            "en": "The documents folder: whatever is added there, the assistant learns on its own."
+          }
+        },
+        {
+          "name": "Gmail",
+          "icon": "mail",
+          "role": {
+            "es": "Avisos a quien aprueba un pedido y a quien recibe una consulta derivada.",
+            "en": "Notices to whoever approves a request and to whoever gets a handed-off question."
+          }
+        }
+      ]
+    },
+    {
+      "type": "benefits",
+      "id": {
+        "es": "beneficios",
+        "en": "benefits"
+      },
+      "title": {
+        "es": "Beneficios esperados",
+        "en": "Expected benefits"
+      },
+      "intro": {
+        "es": "Objetivos de la automatización. La demostración usa una empresa ficticia y datos de prueba.",
+        "en": "Goals of the automation. This demonstration uses a fictional company and test data."
+      },
+      "items": [
+        {
+          "icon": "chat",
+          "title": {
+            "es": "Respuestas al momento",
+            "en": "Instant answers"
+          },
+          "text": {
+            "es": "El equipo pregunta en el chat y tiene la respuesta en segundos.",
+            "en": "The team asks in the chat and gets the answer in seconds."
+          }
+        },
+        {
+          "icon": "file",
+          "title": {
+            "es": "Con la fuente",
+            "en": "With the source"
+          },
+          "text": {
+            "es": "Cada respuesta dice de qué documento y sección sale.",
+            "en": "Every answer says which document and section it comes from."
+          }
+        },
+        {
+          "icon": "shield",
+          "title": {
+            "es": "Nada inventado",
+            "en": "Nothing made up"
+          },
+          "text": {
+            "es": "Si no está en los documentos, deriva a una persona.",
+            "en": "If it is not in the documents, it hands off to a person."
+          }
+        },
+        {
+          "icon": "listcheck",
+          "title": {
+            "es": "Reglas que se cumplen",
+            "en": "Rules that hold"
+          },
+          "text": {
+            "es": "Los pedidos siguen la política de compras.",
+            "en": "Requests follow the purchasing policy."
+          }
+        },
+        {
+          "icon": "refresh",
+          "title": {
+            "es": "Siempre al día",
+            "en": "Always up to date"
+          },
+          "text": {
+            "es": "Un documento nuevo en Drive se aprende solo.",
+            "en": "A new document in Drive is learned automatically."
+          }
+        },
+        {
+          "icon": "gauge",
+          "title": {
+            "es": "Calidad medida",
+            "en": "Measured quality"
+          },
+          "text": {
+            "es": "Una evaluación de 30 preguntas controla cada cambio.",
+            "en": "A 30-question evaluation checks every change."
+          }
+        }
+      ]
+    },
+    {
+      "type": "roadmap",
+      "id": {
+        "es": "estado",
+        "en": "status"
+      },
+      "title": {
+        "es": "Funciones implementadas",
+        "en": "Implemented features"
+      },
+      "intro": {
+        "es": "El sistema está terminado y se probó de punta a punta el 19 de diciembre de 2026. Para una empresa real, alcanza con cargar sus documentos en la carpeta de Drive y conectar sus datos.",
+        "en": "The system is finished and was tested end to end on December 19, 2026. For a real company, it is enough to load its documents into the Drive folder and connect its data."
+      },
+      "workflowLabel": {
+        "es": "Workflow",
+        "en": "Workflow"
+      },
+      "allLabel": {
+        "es": "Todos",
+        "en": "All"
+      },
+      "items": [
+        {
+          "workflow": "01",
+          "status": "done",
+          "title": {
+            "es": "Chat con el agente, memoria y modelo de respaldo",
+            "en": "Chat with the agent, memory and a fallback model"
+          }
+        },
+        {
+          "workflow": "01",
+          "status": "done",
+          "title": {
+            "es": "Búsqueda por significado con la fuente en cada respuesta",
+            "en": "Search by meaning with the source in every answer"
+          }
+        },
+        {
+          "workflow": "01",
+          "status": "done",
+          "title": {
+            "es": "Consultas de facturas, órdenes de compra y cuentas a pagar",
+            "en": "Lookups of invoices, purchase orders and accounts payable"
+          }
+        },
+        {
+          "workflow": "02",
+          "status": "done",
+          "title": {
+            "es": "Carga automática de documentos desde Drive",
+            "en": "Automatic document loading from Drive"
+          }
+        },
+        {
+          "workflow": "03",
+          "status": "done",
+          "title": {
+            "es": "Pedidos de compra con las reglas de PUR-02 y aviso por mail",
+            "en": "Purchase requests with the PUR-02 rules and an email notice"
+          }
+        },
+        {
+          "workflow": "04",
+          "status": "done",
+          "title": {
+            "es": "Mails solo a personas del directorio",
+            "en": "Emails only to people in the directory"
+          }
+        },
+        {
+          "workflow": "05",
+          "status": "done",
+          "title": {
+            "es": "Derivación con número de seguimiento",
+            "en": "Handoff with a ticket number"
+          }
+        },
+        {
+          "workflow": "06",
+          "status": "done",
+          "title": {
+            "es": "Evaluación de 30 preguntas con juez automático",
+            "en": "30-question evaluation with an automatic judge"
+          }
+        }
+      ]
+    }
+  ],
+  "diagrams": {
+    "arquitectura": {
+      "title": {
+        "es": "Arquitectura del sistema",
+        "en": "System architecture"
+      },
+      "nodes": [
+        {
+          "id": "pregunta",
+          "step": 0,
+          "lane": 0,
+          "kind": "trigger",
+          "icon": "chat",
+          "label": {
+            "es": "Llega la pregunta",
+            "en": "A question comes in"
+          },
+          "detail": {
+            "es": "Chat · Workflow 01",
+            "en": "Chat · Workflow 01"
+          },
+          "info": {
+            "es": "Desde el chat del equipo o desde otro workflow. Detecta el idioma y recuerda los últimos mensajes de la conversación.",
+            "en": "From the team chat or from another workflow. It detects the language and remembers the last messages of the conversation."
+          }
+        },
+        {
+          "id": "agente",
+          "step": 1,
+          "lane": 0,
+          "kind": "process",
+          "icon": "sparkles",
+          "label": {
+            "es": "Tally la entiende",
+            "en": "Tally reads it"
+          },
+          "detail": {
+            "es": "Agente con Gemini",
+            "en": "Gemini agent"
+          },
+          "info": {
+            "es": "Un agente con Gemini 3.5 Flash-Lite y un modelo de respaldo. Según la pregunta, elige qué herramienta usar.",
+            "en": "An agent running Gemini 3.5 Flash-Lite with a fallback model. Based on the question, it picks which tool to use."
+          }
+        },
+        {
+          "id": "busca",
+          "step": 2,
+          "lane": 0,
+          "kind": "storage",
+          "icon": "search",
+          "label": {
+            "es": "Busca y consulta",
+            "en": "Searches and looks up"
+          },
+          "detail": {
+            "es": "Documentos y datos",
+            "en": "Documents and data"
+          },
+          "info": {
+            "es": "Busca por significado entre las 55 secciones de los 7 documentos, o consulta facturas, órdenes de compra y cuentas a pagar con funciones SQL.",
+            "en": "It searches by meaning across the 55 sections of the 7 documents, or looks up invoices, purchase orders and accounts payable with SQL functions."
+          },
+          "data": {
+            "es": "{\n  \"busqueda\": \"year end payment run closing schedule\",\n  \"secciones\": [\n    \"AP-07 · 1. Last payment run of the year\",\n    \"AP-07 · 4. Office schedule\",\n    \"AP-07 · 2. Approvals\"\n  ]\n}",
+            "en": "{\n  \"query\": \"last payment run year-end close December 2026\",\n  \"sections\": [\n    \"AP-07 · 1. Last payment run of the year\",\n    \"AP-07 · 4. Office schedule\",\n    \"AP-07 · 3. Cut-off\"\n  ]\n}"
+          }
+        },
+        {
+          "id": "drive",
+          "step": 2,
+          "lane": 1,
+          "kind": "trigger",
+          "icon": "refresh",
+          "label": {
+            "es": "Documento nuevo",
+            "en": "New document"
+          },
+          "detail": {
+            "es": "Drive · Workflow 02",
+            "en": "Drive · Workflow 02"
+          },
+          "info": {
+            "es": "Cada minuto revisa la carpeta de Drive. Si hay un documento nuevo o cambiado, lo parte por secciones y guarda sus vectores. En la prueba tardó 24 segundos.",
+            "en": "Every minute it checks the Drive folder. If a document is new or changed, it splits it by section and saves its vectors. In the test it took 24 seconds."
+          }
+        },
+        {
+          "id": "decide",
+          "step": 3,
+          "lane": 0,
+          "kind": "decision",
+          "icon": "listcheck",
+          "label": {
+            "es": "¿Encontró la respuesta?",
+            "en": "Did it find the answer?"
+          },
+          "detail": {
+            "es": "Sin inventar",
+            "en": "No guessing"
+          },
+          "info": {
+            "es": "Si la respuesta no está en los documentos ni en los datos, no la inventa.",
+            "en": "If the answer is not in the documents or the data, it does not make it up."
+          }
+        },
+        {
+          "id": "responde",
+          "step": 4,
+          "lane": 0,
+          "kind": "output",
+          "icon": "send",
+          "label": {
+            "es": "Responde o hace la tarea",
+            "en": "Answers or does the task"
+          },
+          "detail": {
+            "es": "Workflows 03 y 04",
+            "en": "Workflows 03 and 04"
+          },
+          "info": {
+            "es": "Responde con el documento y la sección. Si le piden un pedido de compra, lo carga con las reglas de PUR-02 y avisa por mail a quien lo aprueba.",
+            "en": "It answers with the document and section. Asked for a purchase request, it logs it with the PUR-02 rules and emails whoever approves it."
+          },
+          "data": {
+            "es": "{\n  \"respuesta\": \"La última corrida de pagos de 2026 será el martes 29 de diciembre.\",\n  \"fuente\": \"AP-07 Year-End Close 2026, sección 1\",\n  \"segundos\": 7.9\n}",
+            "en": "{\n  \"answer\": \"The last payment run of 2026 is on Tuesday, December 29.\",\n  \"source\": \"AP-07 Year-End Close 2026, section 1\",\n  \"seconds\": 5.0\n}"
+          }
+        },
+        {
+          "id": "deriva",
+          "step": 4,
+          "lane": 1,
+          "kind": "output",
+          "icon": "users",
+          "label": {
+            "es": "Deriva a una persona",
+            "en": "Hands off to a person"
+          },
+          "detail": {
+            "es": "Workflow 05",
+            "en": "Workflow 05"
+          },
+          "info": {
+            "es": "Crea una consulta con número de seguimiento y le avisa por mail a la persona que corresponde según el tema.",
+            "en": "It opens a question with a ticket number and emails the right person for the topic."
+          },
+          "data": {
+            "es": "{\n  \"ticket\": \"C-103\",\n  \"asignada_a\": \"Priya Raman\",\n  \"puesto\": \"Accounts Payable Specialist\"\n}",
+            "en": "{\n  \"ticket\": \"C-102\",\n  \"assigned_to\": \"Priya Raman\",\n  \"role\": \"Accounts Payable Specialist\"\n}"
+          },
+          "tone": "warn"
+        }
+      ],
+      "edges": [
+        {
+          "from": "pregunta",
+          "to": "agente"
+        },
+        {
+          "from": "agente",
+          "to": "busca"
+        },
+        {
+          "from": "drive",
+          "to": "busca",
+          "dashed": true,
+          "label": {
+            "es": "lo aprende solo",
+            "en": "learned automatically"
+          }
+        },
+        {
+          "from": "busca",
+          "to": "decide"
+        },
+        {
+          "from": "decide",
+          "to": "responde",
+          "label": {
+            "es": "sí",
+            "en": "yes"
+          }
+        },
+        {
+          "from": "decide",
+          "to": "deriva",
+          "tone": "warn",
+          "dashed": true,
+          "label": {
+            "es": "no",
+            "en": "no"
+          }
+        }
+      ]
+    }
+  }
+}
