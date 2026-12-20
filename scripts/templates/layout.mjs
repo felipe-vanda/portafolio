@@ -37,8 +37,8 @@ const HOME_NAV = {
   en: [['about', 'Hello'], ['projects', 'Projects'], ['clients', 'Clients'], ['process', 'Process'], ['simulator', 'Simulator'], ['contact', 'Contact']],
 };
 const HOME_TEXT = {
-  es: { talk: 'Hablemos', tagline: 'Automatización de procesos, ventas y marketing', top: 'Volver arriba' },
-  en: { talk: "Let's talk", tagline: 'Process, sales and marketing automation', top: 'Back to top' },
+  es: { talk: 'Hablemos', tagline: 'Automatización con n8n y agentes de IA', top: 'Volver arriba' },
+  en: { talk: "Let's talk", tagline: 'n8n automation and AI agents', top: 'Back to top' },
 };
 
 const wordmark = html`<span class="brand__name">felipe<i>marti</i></span>`;

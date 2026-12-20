@@ -18,16 +18,16 @@ const BLOBS = {
 
 const COPY = {
   es: {
-    title: 'Felipe Marti | Automatización de procesos, ventas y marketing',
+    title: 'Felipe Marti | Automatización con n8n y agentes de IA',
     description:
-      'Diseño y construyo automatizaciones con n8n, Google Sheets, CRM e IA para que un negocio venda, atienda y se organice sin tareas manuales. Proyectos, clientes y forma de trabajo.',
+      'Diseño y construyo automatizaciones con n8n, agentes de IA, Supabase y CRM para que un negocio venda, atienda y se organice sin tareas manuales. Proyectos, clientes y forma de trabajo.',
     og: 'assets/img/home/og-es.jpg',
     ids: {},
   },
   en: {
-    title: 'Felipe Marti | Process, sales and marketing automation',
+    title: 'Felipe Marti | n8n automation and AI agents',
     description:
-      'I design and build automations with n8n, Google Sheets, CRMs and AI so a business can sell, look after its customers and stay organized without manual work. Projects, clients and process.',
+      'I design and build automations with n8n, AI agents, Supabase and CRMs so a business can sell, look after its customers and stay organized without manual work. Projects, clients and process.',
     og: 'assets/img/home/og-en.jpg',
     // En inglés las secciones usan ids en inglés (coinciden con los enlaces de las páginas de proyecto).
     ids: { inicio: 'top', hola: 'about', proyectos: 'projects', clientes: 'clients', proceso: 'process', simulador: 'simulator', notas: 'notes', preguntas: 'faq', contacto: 'contact' },
